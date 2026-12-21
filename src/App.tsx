@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import catalogData from './catalog.json';
 import {
   ArrowDownRight,
@@ -36,6 +36,7 @@ import {
   ChevronDown,
   PackageCheck,
   ListChecks,
+  MessagesSquare,
 } from 'lucide-react';
 
 const WHATSAPP = '918630883629';
@@ -303,7 +304,36 @@ function productProblems(pr: Product): string[] {
   return out;
 }
 
-const SEARCH_ALIASES: Record<string,string[]> = { tarbooj:['watermelon','तरबूज'], tarbuj:['watermelon'], makka:['maize','मक्का'], tamatar:['tomato','टमाटर'], aalu:['potato','आलू'], sarso:['mustard','सरसो'], gehu:['wheat','गेहूं'], dhan:['paddy','धान'], mirch:['chilli','मिर्च'], baingan:['brinjal','बैंगन'], bhindi:['okra','भिंडी'], gobhi:['cauliflower','गोभी'], pyaj:['onion','प्याज'], kheera:['cucumber','खीरा'], lauki:['bottle gourd','लौकी'], dawai:['crop protection','दवाई'], khaad:['fertilizer','खाद'], beej:['seed','बीज'], spray:['spray','स्प्रे'] };
+
+const SEASON_CROPS = ['Potato','Mustard','Wheat'];
+function seasonalRank(pr: Product): number {
+  if (pr.category === 'Crop Protection') return 0;
+  if (pr.category === 'Fertilizers' || pr.category === 'Micronutrients') return 1;
+  if (pr.category === 'Spray Machines & Tools') return 2;
+  if (/Seeds/.test(pr.category)) return 4;
+  return 3;
+}
+function seasonalProducts(): Product[] {
+  const pick = (crop: string, problem: string, names: string[]) => {
+    const named = names.map(n => allProducts.find(pr => pr.name.toLowerCase().includes(n))).filter(Boolean) as Product[];
+    const rest = allProducts.filter(pr => productCrops(pr).includes(crop) && productProblems(pr).includes(problem) && pr.image && !named.includes(pr));
+    return [...named, ...rest];
+  };
+  const groups = [
+    pick('Potato','bimari',['indofil m-45','ridomil gold','antracol','sAAF'.toLowerCase(),'uthane','taqat','blue copper']),
+    pick('Mustard','keeda',['confidor','tafgor','alika','asataf','dominant','osheen','neem oil 1500']),
+    pick('Wheat','kharpatwar',['kaiser','avtaar','axel-350','sacrip','2,4-d']),
+  ];
+  const out: Product[] = [];
+  for (let i = 0; out.length < 18; i++) {
+    let added = false;
+    for (const g of groups) if (g[i] && !out.includes(g[i])) { out.push(g[i]); added = true; }
+    if (!added) break;
+  }
+  return out.slice(0,18);
+}
+
+const SEARCH_ALIASES: Record<string,string[]> = { tarbooj:['watermelon','तरबूज'], tarbuj:['watermelon'], makka:['maize','मक्का'], tamatar:['tomato','टमाटर'], aalu:['potato','आलू'], sarso:['mustard','सरसो'], gehu:['wheat','गेहूं'], dhan:['paddy','धान'], mirch:['chilli','मिर्च'], baingan:['brinjal','बैंगन'], bhindi:['okra','भिंडी'], gobhi:['cauliflower','गोभी'], pyaj:['onion','प्याज'], kheera:['cucumber','खीरा'], lauki:['bottle gourd','लौकी'], dawai:['crop protection','दवाई'], khaad:['fertilizer','खाद'], beej:['seed','बीज'], spray:['spray','स्प्रे'], jhulsa:['bimari','fungicide','mancozeb','झुलसा'], chechak:['bimari','fungicide','चेचक'], mahu:['keeda','aphid','insecticide','माहू'], kharpatwar:['herbicide','weed','खरपतवार'] };
 function matchesQuery(text:string, query:string){ const q=query.trim().toLocaleLowerCase(); if(!q) return true; const t=text.toLocaleLowerCase(); if(t.includes(q)) return true; return (SEARCH_ALIASES[q]||[]).some(a=>t.includes(a.toLocaleLowerCase())); }
 function scrollProducts(){ document.getElementById('products')?.scrollIntoView({behavior:'smooth'}); }
 
@@ -379,9 +409,9 @@ function EnquiryLink({ children, message, className = '' }: { children: ReactNod
 function Hero({ lang, onCategory }: { lang: Lang; onCategory: (c: string) => void }) {
   const [slide, setSlide] = useState(0);
   const slides = [
-    { img:'/images/banners/banner-seeds.jpg', alt:'Premium hybrid seeds', altHi:'प्रीमियम हाइब्रिड बीज', caption:'Premium Hybrid Seeds — Shop Now', captionHi:'प्रीमियम हाइब्रिड बीज — अभी खरीदें', cat:'Vegetable Seeds' },
-    { img:'/images/banners/banner-protection.jpg', alt:'Protect your crop', altHi:'फसल की सुरक्षा करें', caption:'Protect Your Crop — Shop Now', captionHi:'फसल की सुरक्षा — दवाई देखें', cat:'Crop Protection' },
+    { img:'/images/banners/banner-protection.jpg', alt:'Potato, mustard and wheat crop protection medicines', altHi:'आलू, सरसो और गेहूं की फसल सुरक्षा दवाई', caption:'Season ki dawai — आलू · सरसो · गेहूं', captionHi:'अभी सीजन की दवाई — आलू · सरसो · गेहूं', cat:'Crop Protection' },
     { img:'/images/banners/banner-tools.jpg', alt:'Tools and equipment', altHi:'औज़ार और स्प्रे मशीन', caption:'Tools & Equipment — Shop Now', captionHi:'स्प्रे मशीन और औज़ार — अभी देखें', cat:'Spray Machines & Tools' },
+    { img:'/images/banners/banner-seeds.jpg', alt:'Premium hybrid vegetable seeds', altHi:'प्रीमियम हाइब्रिड सब्जी बीज', caption:'Premium Hybrid Seeds — Shop Now', captionHi:'प्रीमियम हाइब्रिड सब्जी बीज — अभी खरीदें', cat:'Vegetable Seeds' },
   ];
   useEffect(()=>{ const t=setInterval(()=>setSlide(v=>(v+1)%slides.length),4500); return ()=>clearInterval(t); },[]);
   return (
@@ -407,8 +437,8 @@ function CategoryTiles({ lang, category, onCategory }: { lang: Lang; category: s
     { cat: 'Crop Protection', en: 'Crop Protection', hi: 'फसल सुरक्षा', img: '/images/banners/cat-insecticide.jpg' },
     { cat: 'Fertilizers', en: 'Crop Nutrition', hi: 'फसल पोषण', img: '/images/banners/cat-nutrition.jpg' },
     { cat: 'Spray Machines & Tools', en: 'Farming Tools', hi: 'स्प्रे मशीन', img: '/images/banners/cat-tools.jpg' },
-    { cat: 'Watermelon Seeds', en: 'Watermelon', hi: 'तरबूज बीज', img: '/images/banners/banner-seeds.jpg' },
-    { cat: 'Maize Seeds', en: 'Maize', hi: 'मक्का बीज', img: '/images/dekalb-dkc-9208.png' },
+    { cat: 'Watermelon Seeds', en: 'Watermelon', hi: 'तरबूज बीज', img: '/images/crops/watermelon.jpg' },
+    { cat: 'Maize Seeds', en: 'Maize', hi: 'मक्का बीज', img: '/images/crops/maize.jpg' },
   ];
   return (
     <section className="shop-categories" aria-label="Categories">
@@ -757,8 +787,10 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
   const visibleProducts = [...filtered].sort((a,b)=>{
     if (sort==='name') return a.name.localeCompare(b.name);
     if (sort==='category') return a.category.localeCompare(b.category)||a.name.localeCompare(b.name);
-    // crop view: that crop's own seeds first, then photo products
-    if (crop) { const seedScore=(p:Product)=>/Seeds/.test(p.category)&&p.crop===crop?0:1; const d=seedScore(a)-seedScore(b); if(d) return d; }
+    // December season: dawai/khaad before beej, especially aalu/sarso/gehu.
+    const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
+    const seasonCrop = (p:Product)=>productCrops(p).some(c=>SEASON_CROPS.includes(c))?0:1;
+    const sd = seasonCrop(a)-seasonCrop(b); if (sd) return sd;
     return (b.image?1:0)-(a.image?1:0);
   });
   useEffect(() => { setVisible(48); }, [query, category, crop, problem, sort]);
@@ -775,7 +807,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
       <div className="catalog-tools">
         <label className="catalog-search"><Search size={17} /><span className="sr-only">{lang === 'en' ? 'Search products' : 'उत्पाद खोजें'}</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={lang === 'en' ? 'Search tomato, tarbooj, makka, spray…' : 'टमाटर, तरबूज, मक्का, स्प्रे खोजें…'} /></label>
         <select className="sort-select" value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort">
-          <option value="popular">{lang==='en'?'Sort: Photo first':'क्रम: फोटो वाले पहले'}</option>
+          <option value="popular">{lang==='en'?'Sort: Season first':'क्रम: सीजन के उत्पाद पहले'}</option>
           <option value="name">{lang==='en'?'Sort: Name A-Z':'क्रम: नाम A-Z'}</option>
           <option value="category">{lang==='en'?'Sort: Category':'क्रम: श्रेणी'}</option>
         </select>
@@ -806,7 +838,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
 }
 
 function ShopBy({ lang, setCrop, setProblem }: { lang:Lang; setCrop:(v:string)=>void; setProblem:(v:string)=>void }) {
-  const crops=[['Potato','आलू','/images/products/indofil.jpg'],['Mustard','सरसो','/images/products/saaf.jpg'],['Wheat','गेहूं','/images/products/kaiser.jpg'],['Tomato','टमाटर','/images/banners/cat-seeds.jpg'],['Watermelon','तरबूज','/images/banners/banner-seeds.jpg'],['Maize','मक्का','/images/dekalb-dkc-9208.png'],['Paddy','धान','/images/products/coragen.jpg'],['Bajra','बाजरा','/images/pioneer-bajra-86m90.jpg'],['Cucumber','खीरा','/images/products/vnr-sana-cucumber.jpg'],['Bottle Gourd','लौकी','/images/products/ankur-golu.jpg']];
+  const crops=[['Potato','आलू','/images/crops/potato.jpg'],['Mustard','सरसो','/images/crops/mustard.jpg'],['Wheat','गेहूं','/images/crops/wheat.jpg'],['Tomato','टमाटर','/images/crops/tomato.jpg'],['Watermelon','तरबूज','/images/crops/watermelon.jpg'],['Maize','मक्का','/images/crops/maize.jpg'],['Paddy','धान','/images/crops/paddy.jpg'],['Bajra','बाजरा','/images/pioneer-bajra-86m90.jpg'],['Cucumber','खीरा','/images/crops/cucumber.jpg'],['Bottle Gourd','लौकी','/images/crops/bottle-gourd.jpg']];
   return <section className="shop-by"><div className="shop-by-inner">
     <h2 className="center-heading">{lang==='en'?'Shop by Crop':'फसल के हिसाब से खरीदें'}</h2>
     <div className="crop-circles">{crops.map(([en,hi,img])=><button key={en} onClick={()=>{setCrop(en);scrollProducts();}}><span className="crop-circle"><img src={img} alt={lang==='en'?`${en} products at Atul Beej Agency Kathfori`:`${hi} के उत्पाद — अतुल बीज एजेंसी कठफोरी`} loading="lazy" decoding="async"/></span><span>{lang==='en'?en:hi}</span></button>)}</div>
@@ -899,7 +931,7 @@ function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Pr
             <div className="detail-actions"><a className="button button-dark" href={callLink()}><Phone size={17} /> {lang === 'en' ? 'Call the shop' : 'दुकान पर कॉल करें'}</a><EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="button button-outline"><MessageCircle size={17} /> {lang === 'en' ? 'Ask on WhatsApp' : 'व्हाट्सऐप पर पूछें'}</EnquiryLink></div>
           </div>
         </div>
-        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
+        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort((a,b)=>seasonalRank(a)-seasonalRank(b)||(b.image?1:0)-(a.image?1:0)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
         <EnquiryForm lang={lang} product={product} />
       </div>
     </section>
@@ -976,6 +1008,81 @@ function Footer({ lang }: { lang: Lang }) {
   );
 }
 
+
+type ChatMsg = { from: 'bot' | 'user'; text: string; actionLabel?: string; action?: MenuAction; whatsapp?: string };
+function botAnswer(raw: string): ChatMsg {
+  const q = raw.toLowerCase();
+  const has = (...words: string[]) => words.some(w => q.includes(w));
+  if (has('dose','dosage','matra','मात्रा','कितना डाल','kitna dal','kitni dawai','per acre','प्रति एकड़','spray kitna'))
+    return { from:'bot', text:'दवाई की सही मात्रा फसल, बीमारी और पैक के लेबल पर निर्भर करती है — मैं अंदाज़े से मात्रा नहीं बताऊंगा। फसल की फोटो WhatsApp पर भेजो, दुकान से सही मात्रा पक्की करके बताएंगे।', whatsapp:'Namaste, mujhe dawai ki sahi matra janna hai. Meri fasal aur samasya main likh raha hu, photo bhi bhej raha hu.' };
+  if (has('jhulsa','झुलसा','late blight','pacheti','पछेती'))
+    return { from:'bot', text:'कोहरे और नमी में आलू में झुलसा तेज़ी से फैलता है। पत्ती के किनारे भूरे-काले धब्बे और नीचे सफेद फफूंद दिखे तो देर मत करो। Mancozeb जैसी सुरक्षा दवाई लेबल के अनुसार उपयोग होती है। नीचे आलू की झुलसा दवाई देखो, और फोटो भेजकर पक्का भी कर लो।', actionLabel:'आलू झुलसा दवाई देखें', action:{crop:'Potato',problem:'bimari'}, whatsapp:'Namaste, mere aalu mein jhulsa dikh raha hai. Photo bhej raha hu, sahi dawai aur matra bata dijiye.' };
+  if (has('chechak','चेचक','scab'))
+    return { from:'bot', text:'आलू में चेचक दिखे तो पहले फोटो भेजो — कितने दिन की फसल है और मिट्टी में नमी कैसी है, ये जानना ज़रूरी है। हर हालत में एक ही दवाई काम नहीं करती, इसलिए दुकान से सलाह लेकर ही आगे बढ़ो।', actionLabel:'आलू के उत्पाद देखें', action:{crop:'Potato'}, whatsapp:'Namaste, mere aalu mein chechak aa raha hai. Fasal kitne din ki hai aur photo bhej raha hu, salah dijiye.' };
+  if (has('mahu','माहू','chepa','चेपा','aphid','sarso mein keeda','सरसो में कीड़ा'))
+    return { from:'bot', text:'सरसो में माहू ऊपर की टहनियों और फूलों पर जमा होता है, रस चूसता है और फूल गिरने लगते हैं। रोज़ ऊपर की टहनी देखो। स्प्रे का सही समय और दवाई फोटो देखकर पक्का करना बेहतर है, क्योंकि फूल पर मधुमक्खी भी आती है।', actionLabel:'सरसो माहू दवाई देखें', action:{crop:'Mustard',problem:'keeda'}, whatsapp:'Namaste, meri sarso mein mahu dikh raha hai. Photo bhej raha hu, sahi dawai aur spray ka samay bata dijiye.' };
+  if (has('kharpatwar','खरपतवार','weed','gehu mein ghaas','गेहूं में घास'))
+    return { from:'bot', text:'गेहूं में खरपतवार के लिए KAISER, Avtaar, Axel-350 जैसी दवाई चलती है। कौन-सी सही रहेगी, ये खरपतवार की किस्म और गेहूं की उम्र पर निर्भर करता है। नीचे गेहूं की खरपतवार दवाई देखो।', actionLabel:'गेहूं खरपतवार दवाई देखें', action:{crop:'Wheat',problem:'kharpatwar'}, whatsapp:'Namaste, mere gehu mein kharpatwar hai. Photo bhej raha hu, sahi dawai bata dijiye.' };
+  if (has('rate','रेट','price','daam','दाम','kitne ka','कितने का','cost'))
+    return { from:'bot', text:'वेबसाइट पर रेट नहीं लिखा है, क्योंकि रेट बदलता रहता है। उत्पाद का नाम WhatsApp पर भेजो, मौजूदा रेट और उपलब्धता 8630883629 से पक्की बता देंगे।', whatsapp:'Namaste, mujhe product ka rate aur availability janna hai.' };
+  if (has('delivery','डिलीवरी','bhej','भेज','courier','transport','ghar tak'))
+    return { from:'bot', text:'All India delivery है — छोटे-बड़े सब किसानों के लिए। नाम, गांव/शहर, PIN code और उत्पाद WhatsApp पर भेजो। भेजने से पहले रेट, उपलब्धता और डिलीवरी की जानकारी पक्की की जाएगी।', whatsapp:'Namaste, mujhe online order karna hai. Mera naam, gaon/shahar aur PIN code bhej raha hu.' };
+  if (has('order','ऑर्डर','kaise kharid','कैसे खरीद','mangwana','मंगवाना'))
+    return { from:'bot', text:'ऑर्डर आसान है: उत्पाद कार्ट में डालो, फिर WhatsApp पर सूची भेज दो। या सीधे उत्पाद का नाम WhatsApp कर दो। पहले रेट और उपलब्धता पक्की होगी, फिर सामान भेजा जाएगा।', actionLabel:'उत्पाद देखें', action:{}, whatsapp:'Namaste, mujhe order karna hai.' };
+  if (has('address','पता','kahan','कहां','location','dukaan kaha','दुकान कह'))
+    return { from:'bot', text:'दुकान: अतुल बीज एजेंसी, आगरा–इटावा हाईवे रोड, कठफोरी, फिरोजाबाद, उत्तर प्रदेश 283142। फोन/WhatsApp: 8630883629।', whatsapp:'Namaste, mujhe dukaan ka rasta janna hai.' };
+  if (has('timing','समय','khulti','खुलती','band','बंद','kab khul'))
+    return { from:'bot', text:'दुकान के समय की पक्की जानकारी के लिए 8630883629 पर कॉल या WhatsApp कर लो, ताकि आने पर इंतज़ार न करना पड़े।', whatsapp:'Namaste, dukaan kitne baje tak khuli hai?' };
+  if (has('spray machine','स्प्रे मशीन','sprayer','pump','पंप'))
+    return { from:'bot', text:'स्प्रे मशीन और नोज़ल नीचे देखो। बैटरी वाली या हाथ वाली — कौन-सी चाहिए, WhatsApp पर बता दो, रेट पक्का कर देंगे।', actionLabel:'स्प्रे मशीन देखें', action:{category:'Spray Machines & Tools'}, whatsapp:'Namaste, mujhe spray machine ka rate janna hai.' };
+  if (has('aalu','आलू','potato'))
+    return { from:'bot', text:'अभी आलू में झुलसा/चेचक की दवाई और पोषण का सीजन है। नीचे आलू के सीजन वाले उत्पाद पहले दिखेंगे। फसल की फोटो भेजोगे तो सही सलाह भी मिलेगी।', actionLabel:'आलू के उत्पाद देखें', action:{crop:'Potato'}, whatsapp:'Namaste, mujhe aalu ki dawai ke baare mein salah chahiye. Photo bhej raha hu.' };
+  if (has('sarso','सरसो','mustard'))
+    return { from:'bot', text:'अभी सरसो में माहू पर ध्यान रखो। नीचे सरसो के उत्पाद देखो, माहू दिखे तो फोटो WhatsApp कर दो।', actionLabel:'सरसो के उत्पाद देखें', action:{crop:'Mustard'}, whatsapp:'Namaste, mujhe sarso ki dawai ke baare mein salah chahiye.' };
+  if (has('gehu','गेहूं','wheat'))
+    return { from:'bot', text:'अभी गेहूं में खरपतवार की दवाई का समय चल रहा है। नीचे गेहूं के उत्पाद देखो।', actionLabel:'गेहूं के उत्पाद देखें', action:{crop:'Wheat'}, whatsapp:'Namaste, mujhe gehu ki dawai ke baare mein salah chahiye.' };
+  if (has('beej','बीज','seed'))
+    return { from:'bot', text:'बीज की जानकारी के लिए फसल का नाम बताओ — सब्जी, तरबूज, मक्का या फसल बीज। नीचे बीज की श्रेणी खोल देता हूं।', actionLabel:'बीज देखें', action:{category:'Vegetable Seeds'}, whatsapp:'Namaste, mujhe beej ki jaankari chahiye.' };
+  if (has('khaad','खाद','fertilizer','dap','urea','यूरिया','potash','पोटाश'))
+    return { from:'bot', text:'खाद/पोषण के उत्पाद नीचे देखो। कौन-सी खाद कितनी डालनी है, ये फसल और मिट्टी पर निर्भर करता है — WhatsApp पर फसल बताकर पक्का कर लो।', actionLabel:'खाद देखें', action:{category:'Fertilizers'}, whatsapp:'Namaste, mujhe khaad ki jaankari chahiye. Meri fasal main likh raha hu.' };
+  if (has('namaste','नमस्ते','hello','hi','ram ram','राम राम'))
+    return { from:'bot', text:'नमस्ते किसान भाई 🙏 मैं अतुल बीज एजेंसी का सहायक हूं। आलू झुलसा, सरसो माहू, गेहूं खरपतवार, रेट या डिलीवरी — जो पूछना है लिखो, या नीचे के सवाल दबाओ।' };
+  return { from:'bot', text:'ये सवाल मैं पक्का नहीं बता पाऊंगा — गलत सलाह से फसल का नुकसान हो सकता है। अपना सवाल और फसल की फोटो WhatsApp पर भेज दो, दुकान से सही जवाब मिलेगा।', whatsapp:`Namaste, mera sawal hai: ${raw}` };
+}
+function FarmerChatbot({ lang, onAction }: { lang: Lang; onAction: (a: MenuAction) => void }) {
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState('');
+  const [msgs, setMsgs] = useState<ChatMsg[]>([{ from:'bot', text:'नमस्ते किसान भाई 🙏 मैं अतुल बीज एजेंसी, कठफोरी का सहायक हूं। आलू झुलसा, सरसो माहू, गेहूं खरपतवार, रेट या डिलीवरी — पूछो, मैं आसान भाषा में बताऊंगा।' }]);
+  const endRef = useRef<HTMLDivElement>(null);
+  useEffect(()=>{ endRef.current?.scrollIntoView({behavior:'smooth'}); },[msgs,open]);
+  useEffect(()=>{ const onKey=(e:KeyboardEvent)=>{ if(e.key==='Escape') setOpen(false); }; document.addEventListener('keydown',onKey); return ()=>document.removeEventListener('keydown',onKey); },[]);
+  const ask = (text: string) => { const t=text.trim(); if(!t) return; setMsgs(m=>[...m,{from:'user',text:t},botAnswer(t)]); setInput(''); };
+  const quick = ['आलू में झुलसा है','सरसो में माहू है','गेहूं में खरपतवार है','रेट कैसे पता चलेगा?','डिलीवरी होती है क्या?','दुकान कहां है?'];
+  return <>
+    <button type="button" className="chat-fab" onClick={()=>setOpen(!open)} aria-label={open?'Chat band karein':'Kisan sahayak chat kholein'} aria-expanded={open}>
+      {open ? <X size={24}/> : <MessagesSquare size={24}/>}
+      {!open && <span>{lang==='en'?'Ask':'पूछें'}</span>}
+    </button>
+    {open && <div className="chat-panel" role="dialog" aria-label="Kisan sahayak chatbot">
+      <div className="chat-head"><img src="/images/atul-logo.jpeg" alt=""/><div><strong>किसान सहायक</strong><small>अतुल बीज एजेंसी · कठफोरी</small></div><button type="button" onClick={()=>setOpen(false)} aria-label="Chat band karein"><X size={20}/></button></div>
+      <div className="chat-body">
+        {msgs.map((m,i)=><div key={i} className={`chat-msg ${m.from==='user'?'chat-user':'chat-bot'}`}>
+          <p>{m.text}</p>
+          {m.action && <button type="button" className="chat-action" onClick={()=>{onAction(m.action!);setOpen(false);}}>{m.actionLabel}</button>}
+          {m.whatsapp && <a className="chat-wa" href={waLink(m.whatsapp)} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp पर पूछें · 8630883629</a>}
+        </div>)}
+        <div ref={endRef}/>
+      </div>
+      <div className="chat-quick">{quick.map(q=><button type="button" key={q} onClick={()=>ask(q)}>{q}</button>)}</div>
+      <form className="chat-form" onSubmit={(e)=>{e.preventDefault();ask(input);}}>
+        <input value={input} onChange={e=>setInput(e.target.value)} placeholder="अपना सवाल लिखें… जैसे: आलू में झुलसा" aria-label="Apna sawal likhein" />
+        <button type="submit" aria-label="Bhejein"><Send size={18}/></button>
+      </form>
+      <p className="chat-disclaimer">सामान्य जानकारी के लिए है। दवाई की मात्रा हमेशा पैक के लेबल और दुकान की सलाह से पक्की करें।</p>
+    </div>}
+  </>;
+}
+
 function FloatingActions({ lang, cartCount, onCart, onMenu }: { lang: Lang; cartCount:number; onCart:()=>void; onMenu:()=>void }) {
   return (
     <nav className="bottom-nav" aria-label="Mobile">
@@ -1018,7 +1125,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'hi' ? 'अतुल बीज एजेंसी · कठफोरी, फिरोजाबाद' : 'Atul Beej Agency · Kathfori, Firozabad';
+    document.title = lang === 'hi' ? 'अतुल बीज एजेंसी कठफोरी फिरोजाबाद | आलू बीज, सब्जी बीज, खाद, दवाई, स्प्रे मशीन' : 'Atul Beej Agency Kathfori Firozabad | Seeds, Fertilizers, Crop Protection';
     const description = lang === 'hi'
       ? 'कठफोरी, फिरोजाबाद स्थित अतुल बीज एजेंसी में बीज, उर्वरक और फसल सुरक्षा उत्पादों की जानकारी लें।'
       : 'Ask Atul Beej Agency in Kathfori, Firozabad about seeds, fertilizers and crop-protection products.';
@@ -1037,15 +1144,16 @@ export default function App() {
         {selectedProduct ? <ProductDetail product={selectedProduct} lang={lang} qty={cart[productSlug(selectedProduct)]??0} onAdd={addToCart} onQty={setQty} cart={cart} /> : <>
           <Hero lang={lang} onCategory={setCategory} />
           <TrustStrip lang={lang} />
+          <ProductRail lang={lang} title="In season now — potato, mustard, wheat medicine" titleHi="अभी सीजन में — आलू झुलसा · सरसो माहू · गेहूं खरपतवार" items={seasonalProducts()} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
           <CategoryTiles lang={lang} category={category} onCategory={setCategory} />
           <ShopBy lang={lang} setCrop={setCrop} setProblem={setProblem} />
-          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={allProducts.filter(p=>p.image).slice(0,14)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
-          <ProductRail lang={lang} title="Vegetable Seeds" titleHi="सब्जी बीज" items={allProducts.filter(p=>p.category==='Vegetable Seeds').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Vegetable Seeds');scrollProducts();}} />
-          <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा" items={allProducts.filter(p=>p.category==='Crop Protection').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
+          <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा दवाई" items={allProducts.filter(p=>p.category==='Crop Protection').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
+          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={seasonalProducts().slice(0,14)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
           <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
           <BrandsRail lang={lang} setQuery={setQuery} />
           <FasalSalah lang={lang} />
           <ProductsSection lang={lang} query={query} setQuery={setQuery} category={category} setCategory={setCategory} crop={crop} setCrop={setCrop} problem={problem} setProblem={setProblem} cart={cart} onAdd={addToCart} onQty={setQty} />
+          <ProductRail lang={lang} title="Vegetable Seeds" titleHi="सब्जी बीज" items={allProducts.filter(p=>p.category==='Vegetable Seeds').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Vegetable Seeds');scrollProducts();}} />
           <RecentlyViewed lang={lang} slugs={recent} cart={cart} onAdd={addToCart} onQty={setQty} />
           <DeliverySection lang={lang} />
           <HowToOrder lang={lang} />
@@ -1058,6 +1166,7 @@ export default function App() {
       <FloatingActions lang={lang} cartCount={cartCount} onCart={()=>setCartOpen(true)} onMenu={()=>setMenuOpen(true)} />
       <MenuDrawer lang={lang} open={menuOpen} onClose={()=>setMenuOpen(false)} onAction={menuAction} onBrand={menuBrand} />
       <BackToTop lang={lang} />
+      <FarmerChatbot lang={lang} onAction={menuAction} />
       <CartDrawer lang={lang} cart={cart} open={cartOpen} onClose={()=>setCartOpen(false)} onQty={setQty} onClear={()=>setCart({})} />
     </div>
   );
