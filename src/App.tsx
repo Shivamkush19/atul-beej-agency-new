@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import catalogData from './catalog.json';
 import {
   ArrowDownRight,
   ArrowRight,
@@ -16,6 +17,20 @@ import {
   Send,
   Sprout,
   X,
+  Home,
+  LayoutGrid,
+  ShieldCheck,
+  Wheat,
+  SprayCan,
+  Camera,
+  BadgeCheck,
+  Truck,
+  ShoppingCart,
+  Plus,
+  Minus,
+  Trash2,
+  Bug,
+  BugOff,
 } from 'lucide-react';
 
 const WHATSAPP = '918630883629';
@@ -170,6 +185,40 @@ const products: Product[] = [
   },
 ];
 
+const packImages: Record<string, string> = {
+  'SAAF Carbendazim+Mancozeb': '/images/products/saaf.jpg',
+  'Lihocin Chlormequat': '/images/products/lihocin.jpg',
+  'Hymatic Knapsack Sprayer 16L': '/images/products/hymatic.jpg',
+  'Bavistin Carbendazim': '/images/products/bavistin.jpg',
+  'Black++ Gold Humic': '/images/products/black-gold.jpg',
+  'Blue Copper': '/images/products/blue-copper.jpg',
+  'Carbendazim 50% WP': '/images/products/carbendazim.jpg',
+  'Bhagam Bhag': '/images/products/bhagam-bhag.jpg',
+  'TAQAT Captan+Hexaconazole': '/images/products/taqat.jpg',
+  'Antracol Propineb': '/images/products/antracol.jpg',
+  'KAISER Sulfosulfuron': '/images/products/kaiser.jpg',
+  'Avtaar Herbicide': '/images/products/avtaar.jpg',
+  'Biovita X Granules': '/images/products/biovita-x.jpg',
+  'Indofil M-45 Mancozeb': '/images/products/indofil.jpg',
+  'FertiMAX HD NPK': '/images/products/fertimax.jpg',
+  'Uthane M-45': '/images/products/uthane.jpg',
+  'Axel-350': '/images/products/axel.jpg',
+  'Gromor Nano DAP': '/images/products/gromor.jpg',
+};
+
+const catalogProducts: Product[] = (catalogData as Array<{name:string;hindi:string;category:string;categoryHindi:string;crop:string;cropHindi:string;image?:string}>)
+  .filter((item) => !products.some((p) => p.name.toLowerCase() === item.name.toLowerCase()))
+  .map((item) => ({
+    ...item,
+    description: `${item.name} — rate aur availability ke liye WhatsApp par poochhein. Pack par diye nirdesh padhein.`,
+    descriptionHindi: `${item.hindi} — रेट और उपलब्धता के लिए व्हाट्सऐप पर पूछें। पैक पर दिए निर्देश पढ़ें।`,
+    image: packImages[item.name] ?? item.image ?? '',
+    alt: item.hindi,
+    message: `Mujhe ${item.name} ka rate aur availability janna hai.`,
+    messageHindi: `मुझे ${item.hindi} का रेट और उपलब्धता जाननी है।`,
+  }));
+const allProducts: Product[] = [...products, ...catalogProducts];
+
 const brands = [
   { name: 'Bayer', mark: 'B', tone: 'bayer' },
   { name: 'Syngenta', mark: 'S', tone: 'syngenta' },
@@ -194,6 +243,31 @@ function productSlug(product: Product) {
   return product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+type Cart = Record<string, number>;
+const PROBLEMS = [
+  { id:'keeda', en:'Insects / pests', hi:'कीड़ा-मकोड़ा', icon:'keeda' },
+  { id:'bimari', en:'Disease / fungus', hi:'बीमारी / झुलसा', icon:'bimari' },
+  { id:'kharpatwar', en:'Weeds', hi:'खरपतवार', icon:'kharpatwar' },
+  { id:'poshan', en:'Growth / nutrition', hi:'ग्रोथ / पोषण', icon:'poshan' },
+  { id:'beej', en:'Seeds / sowing', hi:'बीज / बुवाई', icon:'beej' },
+  { id:'spray', en:'Spraying', hi:'स्प्रे करना', icon:'spray' },
+];
+function productProblems(pr: Product): string[] {
+  const t = `${pr.name} ${pr.category}`.toLowerCase(); const out: string[] = [];
+  if (/insect|keet|aphid|mahu|borer|thrips|whitefly|larva|cartap|regent|confidor|tafgor|bhagam/.test(t)) out.push('keeda');
+  if (/fung|mancozeb|carbendazim|propineb|hexaconazole|copper|blight|jhulsa|saaf|antracol|bavistin|indofil|uthane|taqat|ridomil|contras/.test(t)) out.push('bimari');
+  if (/herbicide|weed|sulfosulfuron|glyphosate|metsulfuron|kaiser|avtaar|roundup|sacrip|axel/.test(t)) out.push('kharpatwar');
+  if (/fertilizer|nutrition|micronutrient|npk|dap|potash|zinc|boron|humic|biovita|fertimax|gromor|sulphur|magnesium|growth/.test(t)) out.push('poshan');
+  if (/seed/.test(t)) out.push('beej');
+  if (/spray|nozzle|knapsack|pump/.test(t)) out.push('spray');
+  if (pr.category==='Crop Protection' && !out.length) out.push('keeda','bimari');
+  return out;
+}
+
+const SEARCH_ALIASES: Record<string,string[]> = { tarbooj:['watermelon','तरबूज'], tarbuj:['watermelon'], makka:['maize','मक्का'], tamatar:['tomato','टमाटर'], aalu:['potato','आलू'], sarso:['mustard','सरसो'], gehu:['wheat','गेहूं'], dhan:['paddy','धान'], mirch:['chilli','मिर्च'], baingan:['brinjal','बैंगन'], bhindi:['okra','भिंडी'], gobhi:['cauliflower','गोभी'], pyaj:['onion','प्याज'], kheera:['cucumber','खीरा'], lauki:['bottle gourd','लौकी'], dawai:['crop protection','दवाई'], khaad:['fertilizer','खाद'], beej:['seed','बीज'], spray:['spray','स्प्रे'] };
+function matchesQuery(text:string, query:string){ const q=query.trim().toLocaleLowerCase(); if(!q) return true; const t=text.toLocaleLowerCase(); if(t.includes(q)) return true; return (SEARCH_ALIASES[q]||[]).some(a=>t.includes(a.toLocaleLowerCase())); }
+function scrollProducts(){ document.getElementById('products')?.scrollIntoView({behavior:'smooth'}); }
+
 function SectionKicker({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
     <p className={`section-kicker ${light ? 'section-kicker-light' : ''}`}>
@@ -205,7 +279,7 @@ function SectionKicker({ children, light = false }: { children: ReactNode; light
 
 function LanguageSwitch({ lang, toggle }: { lang: Lang; toggle: () => void }) {
   return (
-    <button className="language-switch" onClick={toggle} aria-label="Switch language">
+    <button className="language-switch" onClick={toggle} aria-label={lang==='en'?'Switch language':'भाषा बदलें'}>
       <span className={lang === 'en' ? 'language-active' : ''}>EN</span>
       <span className="language-divider">/</span>
       <span className={lang === 'hi' ? 'language-active' : ''}>हिंदी</span>
@@ -213,7 +287,7 @@ function LanguageSwitch({ lang, toggle }: { lang: Lang; toggle: () => void }) {
   );
 }
 
-function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
+function Header({ lang, toggle, query, setQuery, cartCount, onCart }: { lang: Lang; toggle: () => void; query: string; setQuery: (v: string) => void; cartCount: number; onCart: () => void }) {
   const [open, setOpen] = useState(false);
   const nav = [
     ['#home', lang === 'en' ? 'Home' : 'होम'],
@@ -228,8 +302,8 @@ function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
         <a href="#home" className="brand-lockup" onClick={() => setOpen(false)} aria-label="Atul Beej Agency home">
           <img src="/images/atul-logo.jpeg" alt="Atul Beej Agency" className="header-logo" />
           <span className="brand-copy">
-            <strong>Atul Beej Agency</strong>
-            <span>अतुल बीज एजेंसी</span>
+            <strong>{lang==='en'?'Atul Beej Agency':'अतुल बीज एजेंसी'}</strong>
+            <span>{lang==='en'?'अतुल बीज एजेंसी':'कठफोरी, फिरोजाबाद'}</span>
           </span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -239,11 +313,20 @@ function Header({ lang, toggle }: { lang: Lang; toggle: () => void }) {
         </nav>
         <div className="header-actions">
           <LanguageSwitch lang={lang} toggle={toggle} />
+          <button type="button" className="header-cart" onClick={onCart} aria-label={lang==='en'?'Cart':'कार्ट'}><ShoppingCart size={19} />{cartCount>0 && <span className="cart-badge">{cartCount}</span>}</button>
           <a className="header-call" href={callLink()}><Phone size={15} /> <span>{lang === 'en' ? 'Call the shop' : 'दुकान को कॉल करें'}</span></a>
           <button className="menu-button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
+      </div>
+      <div className="search-wrap">
+      <div className="top-search">
+        <input value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })} placeholder={lang === 'en' ? 'Search seeds, dawai, khaad, spray machine…' : 'बीज, दवाई, खाद, स्प्रे मशीन खोजें…'} aria-label={lang==='en'?'Search products':'उत्पाद खोजें'} />
+        {query && <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
+        <button type="button" className="search-go" aria-label="Search" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}><Search size={19} /></button>
+      </div>
+      {query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi}`,q)).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>setQuery('')}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
       </div>
       {open && (
         <nav className="mobile-nav" aria-label="Mobile navigation">
@@ -265,32 +348,67 @@ function EnquiryLink({ children, message, className = '' }: { children: ReactNod
   );
 }
 
-function Hero({ lang }: { lang: Lang }) {
+function Hero({ lang, onCategory }: { lang: Lang; onCategory: (c: string) => void }) {
+  const [slide, setSlide] = useState(0);
+  const slides = [
+    { img:'/images/banners/banner-seeds.jpg', alt:'Premium hybrid seeds', altHi:'प्रीमियम हाइब्रिड बीज', caption:'Premium Hybrid Seeds — Shop Now', captionHi:'प्रीमियम हाइब्रिड बीज — अभी खरीदें', cat:'Vegetable Seeds' },
+    { img:'/images/banners/banner-protection.jpg', alt:'Protect your crop', altHi:'फसल की सुरक्षा करें', caption:'Protect Your Crop — Shop Now', captionHi:'फसल की सुरक्षा — दवाई देखें', cat:'Crop Protection' },
+    { img:'/images/banners/banner-tools.jpg', alt:'Tools and equipment', altHi:'औज़ार और स्प्रे मशीन', caption:'Tools & Equipment — Shop Now', captionHi:'स्प्रे मशीन और औज़ार — अभी देखें', cat:'Spray Machines & Tools' },
+  ];
+  useEffect(()=>{ const t=setInterval(()=>setSlide(v=>(v+1)%slides.length),4500); return ()=>clearInterval(t); },[]);
   return (
-    <section className="hero" id="home">
-      <div className="hero-texture" />
-      <div className="hero-inner">
-        <div className="hero-visual reveal">
-          <div className="hero-image-frame">
-            <img src="/images/brand-banner.png" alt={lang === 'en' ? 'Atul Beej Agency welcome banner' : 'अतुल बीज एजेंसी का स्वागत बैनर'} />
-          </div>
-        </div>
-        <div className="hero-copy reveal">
-          <div className="eyebrow-pill"><span className="eyebrow-dot" /> Kathfori · कठफोरी · Firozabad</div>
-          <h1>{lang === 'en' ? <>Your next<br /><em>field decision,</em><br />made closer.</> : <>अच्छी खेती की शुरुआत,<br /><em>सही बीज और सही सलाह से।</em></>}</h1>
-          <p className="hero-intro">
-            {lang === 'en'
-              ? 'Seeds, crop protection and farm equipment from a local shop farmers can reach, call and ask before they travel.'
-              : 'अतुल बीज एजेंसी में बीज, उर्वरक, फसल सुरक्षा उत्पाद और खेती के दूसरे जरूरी सामान की जानकारी लें।'}
-          </p>
-          <div className="hero-buttons">
-            <a href="#products" className="button button-dark">{lang === 'en' ? 'Explore products' : 'उत्पाद देखें'} <ArrowDownRight size={18} /></a>
-            <EnquiryLink message="I want to enquire about a farm product. Please help me confirm current availability." className="button button-outline"><MessageCircle size={18} /> {lang === 'en' ? 'Ask on WhatsApp' : 'हमसे संपर्क करें'}</EnquiryLink>
-          </div>
-          <div className="hero-note"><span className="note-rule" /> {lang === 'en' ? 'Your local agricultural shop in Kathfori, Firozabad.' : 'कठफोरी, फिरोजाबाद में आपकी स्थानीय कृषि दुकान।'}</div>
-        </div>
+    <section className="hero-carousel" id="home" aria-label="Offers">
+      <div className="hero-track" style={{transform:`translateX(-${slide*100}%)`}}>
+        {slides.map((sl,i)=>(
+          <button type="button" className="hero-banner-slide" key={sl.img} onClick={()=>{onCategory(sl.cat);scrollProducts();}} aria-label={lang==='en'?sl.alt:sl.altHi}>
+            <img src={sl.img} alt={lang==='en'?sl.alt:sl.altHi} loading={i===0?'eager':'lazy'} />
+            <span className="hero-caption">{lang==='en'?sl.caption:sl.captionHi}</span>
+          </button>
+        ))}
       </div>
-      <div className="hero-scroll"><span>{lang === 'en' ? 'Scroll to explore' : 'आगे देखें'}</span><ArrowDownRight size={15} /></div>
+      <button type="button" className="hero-arrow hero-prev" aria-label="Previous" onClick={()=>setSlide((slide+slides.length-1)%slides.length)}><ChevronLeft size={20}/></button>
+      <button type="button" className="hero-arrow hero-next" aria-label="Next" onClick={()=>setSlide((slide+1)%slides.length)}><ChevronRight size={20}/></button>
+      <div className="hero-dots">{slides.map((_,i)=><button type="button" key={i} aria-label={`Slide ${i+1}`} className={i===slide?'dot-active':''} onClick={()=>setSlide(i)} />)}</div>
+    </section>
+  );
+}
+
+function CategoryTiles({ lang, category, onCategory }: { lang: Lang; category: string; onCategory: (c: string) => void }) {
+  const tiles = [
+    { cat: 'Vegetable Seeds', en: 'Seeds', hi: 'बीज', img: '/images/banners/cat-seeds.jpg' },
+    { cat: 'Crop Protection', en: 'Crop Protection', hi: 'फसल सुरक्षा', img: '/images/banners/cat-insecticide.jpg' },
+    { cat: 'Fertilizers', en: 'Crop Nutrition', hi: 'फसल पोषण', img: '/images/banners/cat-nutrition.jpg' },
+    { cat: 'Spray Machines & Tools', en: 'Farming Tools', hi: 'स्प्रे मशीन', img: '/images/banners/cat-tools.jpg' },
+    { cat: 'Watermelon Seeds', en: 'Watermelon', hi: 'तरबूज बीज', img: '/images/products/ankur-golu.jpg' },
+    { cat: 'Maize Seeds', en: 'Maize', hi: 'मक्का बीज', img: '/images/dekalb-dkc-9208.png' },
+  ];
+  return (
+    <section className="shop-categories" aria-label="Categories">
+      <h2 className="center-heading">{lang === 'en' ? 'Shop by Categories' : 'श्रेणी के हिसाब से खरीदें'}</h2>
+      <div className="category-grid">
+        {tiles.map((t) => (
+          <button type="button" key={t.cat} className={`category-tile ${category === t.cat ? 'category-tile-active' : ''}`} onClick={() => { onCategory(category === t.cat ? '' : t.cat); scrollProducts(); }}>
+            <span className="category-circle"><img src={t.img} alt="" loading="lazy" /></span>
+            <span className="category-label">{lang === 'en' ? t.en : t.hi}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function FasalSalah({ lang }: { lang: Lang }) {
+  return (
+    <section className="fasal-salah" id="fasal-salah">
+      <div className="fasal-salah-inner">
+        <div className="fasal-salah-icon"><Camera size={34} /></div>
+        <div>
+          <SectionKicker light>{lang === 'en' ? 'Free crop advice' : 'मुफ़्त फसल सलाह'}</SectionKicker>
+          <h2>{lang === 'en' ? 'Fasal Salah — send a photo, get advice' : 'फसल सलाह — फोटो भेजो, सलाह पाओ'}</h2>
+          <p>{lang === 'en' ? 'Leaf yellow, spots, insects or growth stopped? Send a clear photo of your crop on WhatsApp with your village and crop name. We will tell you the likely problem and the right product — no guesswork.' : 'पत्ती पीली, धब्बे, कीड़ा या ग्रोथ रुकी है? फसल की साफ फोटो WhatsApp पर गांव और फसल के नाम के साथ भेजो। हम समस्या और सही उत्पाद बताएंगे — अंदाज़ा नहीं, सही सलाह।'}</p>
+        </div>
+        <EnquiryLink message="Namaste, meri fasal ki photo bhej raha hu. Gaon aur fasal ka naam bhi likh raha hu, kripya salah dein." className="button button-gold"><MessageCircle size={17} /> {lang === 'en' ? 'Send crop photo' : 'फसल की फोटो भेजें'}</EnquiryLink>
+      </div>
     </section>
   );
 }
@@ -330,32 +448,65 @@ function SeasonFeature({ lang }: { lang: Lang }) {
   );
 }
 
-function ProductCard({ product, lang, index }: { product: Product; lang: Lang; index: number }) {
+function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Product; lang: Lang; index: number; qty: number; onAdd: (p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void }) {
+  const [selQty, setSelQty] = useState(1);
   return (
     <article className="product-card">
-      <div className="product-image">
-        <img src={product.image} alt={product.alt} loading="lazy" />
-        <span className="product-index">{String(index + 1).padStart(2, '0')}</span>
-        <span className="product-availability">{lang === 'en' ? 'Confirm availability' : 'उपलब्धता पूछें'}</span>
-      </div>
+      <a className="product-image" href={`#product/${productSlug(product)}`} aria-label={product.name}>
+        {product.image ? <img src={product.image} alt={product.alt} loading="lazy" /> : <div className="product-placeholder"><Sprout size={36} /><strong>{product.hindi}</strong><span>{product.categoryHindi}</span></div>}
+      </a>
       <div className="product-card-body">
-        <div className="product-meta"><span>{lang === 'en' ? product.category : product.categoryHindi}</span><span>{lang === 'en' ? product.crop : product.cropHindi}</span></div>
-        <h3>{lang === 'en' ? product.name : product.hindi}</h3>
-        <p className="hindi-line">{lang === 'en' ? product.hindi : product.name}</p>
-        <p className="product-description">{lang === 'en' ? product.description : product.descriptionHindi}</p>
-        <div className="product-card-actions">
-          <a className="product-details-link" href={`#product/${productSlug(product)}`}>{lang === 'en' ? 'View details' : 'विवरण देखें'} <ArrowRight size={15} /></a>
-          <EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="product-enquire"><span>{lang === 'en' ? 'Ask on WhatsApp' : 'व्हाट्सऐप पर पूछें'}</span><MessageCircle size={15} /></EnquiryLink>
+        <span className="product-cat">{lang === 'en' ? product.category : product.categoryHindi}</span>
+        <h3><a href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
+        <p className="product-rate">{lang === 'en' ? 'Rate on WhatsApp' : 'रेट WhatsApp पर'} <span>· 8630883629</span></p>
+        <div className="size-row">
+          <label className="size-select">
+            <span>{lang === 'en' ? 'Qty' : 'मात्रा'}</span>
+            <select value={selQty} onChange={(e)=>setSelQty(Number(e.target.value))} aria-label="Quantity">
+              {[1,2,3,4,5,10].map(n=><option key={n} value={n}>{n}</option>)}
+            </select>
+          </label>
+          <span className="pack-note">{lang === 'en' ? 'Pack size: confirm on WhatsApp' : 'पैक साइज़: WhatsApp पर पक्का करें'}</span>
         </div>
+        {qty>0 ? <div className="qty-stepper"><button type="button" onClick={()=>onQty(product,qty-1)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
+        : <button type="button" className="add-cart-btn" onClick={()=>onAdd(product,selQty)}><ShoppingCart size={16}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}</button>}
+        <EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="product-enquire"><MessageCircle size={15} /><span>{lang === 'en' ? 'WhatsApp par rate poochhein' : 'WhatsApp पर रेट पूछें'}</span></EnquiryLink>
       </div>
     </article>
+  );
+}
+
+function ProductRail({ lang, title, titleHi, items, cart, onAdd, onQty, onSeeAll }: { lang:Lang; title:string; titleHi:string; items:Product[]; cart:Cart; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void; onSeeAll?:()=>void }) {
+  if(!items.length) return null;
+  return (
+    <section className="product-rail-section">
+      <div className="rail-head">
+        <h2>{lang==='en'?title:titleHi}</h2>
+        {onSeeAll && <button type="button" className="rail-seeall" onClick={onSeeAll}>{lang==='en'?'See all':'सभी देखें'} <ChevronRight size={16}/></button>}
+      </div>
+      <div className="product-rail">
+        {items.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty} />)}
+      </div>
+    </section>
+  );
+}
+
+function BrandsRail({ lang, setQuery }: { lang:Lang; setQuery:(v:string)=>void }) {
+  const names=['Bayer','Syngenta','UPL','BASF','FMC','Dhanuka','Tata Rallis','PI Industries','Coromandel','IFFCO','VNR','Seminis','Ankur','Crystal','Indofil','Multiplex'];
+  return (
+    <section className="brands-rail-section" id="brands">
+      <h2 className="center-heading">{lang==='en'?'Shop by Brands':'ब्रांड के हिसाब से खरीदें'}</h2>
+      <div className="brands-rail">
+        {names.map(n=><button type="button" key={n} className="brand-tile" onClick={()=>{setQuery(n);scrollProducts();}}>{n}</button>)}
+      </div>
+    </section>
   );
 }
 
 function EnquiryForm({ lang, product }: { lang: Lang; product?: Product }) {
   const [whatsAppUrl, setWhatsAppUrl] = useState('');
   const [formError, setFormError] = useState('');
-  const categories = [...new Set(products.map((item) => item.category))];
+  const categories = [...new Set(allProducts.map((item) => item.category))];
   const cropPrefill = product && !['For crop nutrition', 'Read label before use', 'Boron 10.5%', 'Zinc and sulphur', 'Granular formulation'].includes(product.crop)
     ? (lang === 'en' ? product.crop : product.cropHindi)
     : '';
@@ -387,7 +538,7 @@ function EnquiryForm({ lang, product }: { lang: Lang; product?: Product }) {
         <label>{lang === 'en' ? 'Mobile number *' : 'मोबाइल नंबर *'}<input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={10} pattern="[6-9][0-9]{9}" title={lang === 'en' ? 'Enter a valid 10-digit Indian mobile number' : '10 अंकों का भारतीय मोबाइल नंबर दर्ज करें'} required /></label>
         <label>{lang === 'en' ? 'Village or town *' : 'गाँव या शहर *'}<input name="village" autoComplete="address-level2" required /></label>
         <label>{lang === 'en' ? 'Crop *' : 'फसल *'}<input name="crop" defaultValue={cropPrefill} required /></label>
-        <label>{lang === 'en' ? 'Product category' : 'उत्पाद श्रेणी'}<select name="category" defaultValue={product?.category ?? ''}><option value="">{lang === 'en' ? 'Choose a category' : 'श्रेणी चुनें'}</option>{categories.map((item) => <option value={item} key={item}>{lang === 'en' ? item : products.find((entry) => entry.category === item)?.categoryHindi}</option>)}</select></label>
+        <label>{lang === 'en' ? 'Product category' : 'उत्पाद श्रेणी'}<select name="category" defaultValue={product?.category ?? ''}><option value="">{lang === 'en' ? 'Choose a category' : 'श्रेणी चुनें'}</option>{categories.map((item) => <option value={item} key={item}>{lang === 'en' ? item : allProducts.find((entry) => entry.category === item)?.categoryHindi}</option>)}</select></label>
         <label>{lang === 'en' ? 'Product name' : 'उत्पाद का नाम'}<input name="product" defaultValue={product ? (lang === 'en' ? product.name : product.hindi) : ''} /></label>
         <label>{lang === 'en' ? 'Required quantity or pack size' : 'मात्रा या पैक का आकार'}<input name="quantity" /></label>
         <label>{lang === 'en' ? 'Preferred contact' : 'संपर्क का पसंदीदा तरीका'}<select name="preferredContact" defaultValue="whatsapp"><option value="whatsapp">WhatsApp</option><option value="phone">{lang === 'en' ? 'Phone call' : 'फोन कॉल'}</option></select></label>
@@ -403,83 +554,108 @@ function EnquiryForm({ lang, product }: { lang: Lang; product?: Product }) {
   );
 }
 
-function ProductsSection({ lang }: { lang: Lang }) {
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [activeProduct, setActiveProduct] = useState(0);
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('');
-  const [crop, setCrop] = useState('');
-  const [season, setSeason] = useState('');
-  const [sort, setSort] = useState('listed');
-  const categories = [...new Set(products.map((product) => product.category))];
-  const crops = [...new Set(products.map((product) => product.crop))];
-  const seasons = [
-    { id: '', en: 'All products', hi: 'सभी उत्पाद' },
-    { id: 'rabi', en: 'Rabi', hi: 'रबी' },
-    { id: 'kharif', en: 'Kharif', hi: 'खरीफ' },
-    { id: 'zaid', en: 'Zaid / Summer', hi: 'जायद / गर्मी' },
-  ];
-  const visibleProducts = products
-    .filter((product) => {
-      const searchText = `${product.name} ${product.hindi} ${product.category} ${product.categoryHindi} ${product.crop} ${product.cropHindi}`.toLocaleLowerCase();
-      return (!query || searchText.includes(query.trim().toLocaleLowerCase()))
-        && (!category || product.category === category)
-        && (!crop || product.crop === crop)
-        && (!season || product.seasons?.includes(season));
-    })
-    .sort((first, second) => sort === 'name' ? first.name.localeCompare(second.name) : products.indexOf(first) - products.indexOf(second));
-
-  useEffect(() => {
-    carouselRef.current?.scrollTo({ left: 0 });
-    setActiveProduct(0);
-  }, [query, category, crop, season, sort]);
-
-  function scrollProducts(direction: number) {
-    const carousel = carouselRef.current;
-    const firstCard = carousel?.querySelector<HTMLElement>('.product-card');
-    if (!carousel || !firstCard) return;
-
-    const gap = Number.parseFloat(getComputedStyle(carousel).columnGap) || 18;
-    carousel.scrollBy({ left: direction * (firstCard.offsetWidth + gap), behavior: 'smooth' });
-  }
-
+function ProductsSection({ lang, query, setQuery, category, setCategory, crop, setCrop, problem, setProblem, cart, onAdd, onQty }: { lang: Lang; query: string; setQuery: (v: string) => void; category: string; setCategory: (v: string) => void; crop: string; setCrop:(v:string)=>void; problem:string; setProblem:(v:string)=>void; cart:Cart; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void }) {
+  const [visible, setVisible] = useState(48);
+  const [sort, setSort] = useState('popular');
+  const categories = [...new Set(allProducts.map((product) => product.category))];
+  const crops = [...new Map(allProducts.filter(pr=>!['Read label before use','Crop nutrition','Farm equipment'].includes(pr.crop)).map(pr=>[pr.crop,pr])).values()];
+  const filtered = allProducts.filter((product) => {
+    const searchText = `${product.name} ${product.hindi} ${product.category} ${product.categoryHindi} ${product.crop} ${product.cropHindi}`.toLocaleLowerCase();
+    return (!query || matchesQuery(searchText,query)) && (!category || product.category === category) && (!crop || product.crop===crop) && (!problem || productProblems(product).includes(problem));
+  });
+  const visibleProducts = [...filtered].sort((a,b)=> sort==='name' ? a.name.localeCompare(b.name) : sort==='category' ? a.category.localeCompare(b.category)||a.name.localeCompare(b.name) : (b.image?1:0)-(a.image?1:0));
+  useEffect(() => { setVisible(48); }, [query, category, crop, problem, sort]);
   return (
     <section className="products-section" id="products">
       <div className="products-heading">
         <div>
           <SectionKicker>{lang === 'en' ? 'Products at Atul Beej Agency' : 'अतुल बीज एजेंसी के उत्पाद'}</SectionKicker>
-          <h2>{lang === 'en' ? <>For your field,<br /><em>all in one place.</em></> : <>बीज, खाद और<br /><em>कृषि उत्पाद।</em></>}</h2>
-          <p className="products-intro">{lang === 'en' ? 'Browse listed seeds, fertilizers and crop-protection products. Ask the shop to confirm current availability and check the product label before use.' : 'यहां सूचीबद्ध बीज, उर्वरक और फसल सुरक्षा उत्पाद देखें। सही उपयोग के लिए पैक पर दिए निर्देश पढ़ें।'}</p>
+          <h2>{lang === 'en' ? <>For your field,<br /><em>all in one place.</em></> : <>बीज, खाद, दवाई और<br /><em>स्प्रे मशीन।</em></>}</h2>
+          <p className="products-intro">{lang === 'en' ? `${allProducts.length}+ products: vegetable seeds, watermelon, maize, fertilizers, crop protection and spray machines. Rate on WhatsApp.` : `${allProducts.length}+ उत्पाद: सब्जी बीज, तरबूज, मक्का, खाद, दवाई और स्प्रे मशीन। रेट WhatsApp पर पूछें।`}</p>
         </div>
-        <div className="carousel-controls">
-          <span aria-live="polite">{visibleProducts.length ? String(activeProduct + 1).padStart(2, '0') : '00'}<i>/</i>{String(visibleProducts.length).padStart(2, '0')}</span>
-          <button type="button" onClick={() => scrollProducts(-1)} disabled={activeProduct === 0 || visibleProducts.length === 0} aria-label={lang === 'en' ? 'Previous product' : 'पिछला उत्पाद'}><ChevronLeft size={19} /></button>
-          <button type="button" onClick={() => scrollProducts(1)} disabled={activeProduct >= visibleProducts.length - 1 || visibleProducts.length === 0} aria-label={lang === 'en' ? 'Next product' : 'अगला उत्पाद'}><ChevronRight size={19} /></button>
-        </div>
+        <div className="catalog-count" aria-live="polite"><strong>{visibleProducts.length}</strong><span>{lang === 'en' ? 'products' : 'उत्पाद'}</span></div>
       </div>
       <div className="catalog-tools">
-        <label className="catalog-search"><Search size={17} /><span className="sr-only">{lang === 'en' ? 'Search products' : 'उत्पाद खोजें'}</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={lang === 'en' ? 'Search products' : 'उत्पाद का नाम खोजें'} /></label>
-        <label className="catalog-select"><span>{lang === 'en' ? 'Category' : 'श्रेणी'}</span><select value={category} onChange={(event) => setCategory(event.target.value)}><option value="">{lang === 'en' ? 'All categories' : 'सभी श्रेणियां'}</option>{categories.map((item) => <option value={item} key={item}>{lang === 'en' ? item : products.find((product) => product.category === item)?.categoryHindi}</option>)}</select></label>
-        <label className="catalog-select"><span>{lang === 'en' ? 'Crop / use' : 'फसल / उपयोग'}</span><select value={crop} onChange={(event) => setCrop(event.target.value)}><option value="">{lang === 'en' ? 'All crops and uses' : 'सभी फसलें और उपयोग'}</option>{crops.map((item) => <option value={item} key={item}>{lang === 'en' ? item : products.find((product) => product.crop === item)?.cropHindi}</option>)}</select></label>
-        <label className="catalog-select"><span>{lang === 'en' ? 'Order' : 'क्रम'}</span><select value={sort} onChange={(event) => setSort(event.target.value)}><option value="listed">{lang === 'en' ? 'Shop listing' : 'दुकान की सूची'}</option><option value="name">{lang === 'en' ? 'Name A-Z' : 'नाम के अनुसार'}</option></select></label>
+        <label className="catalog-search"><Search size={17} /><span className="sr-only">{lang === 'en' ? 'Search products' : 'उत्पाद खोजें'}</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={lang === 'en' ? 'Search tomato, tarbooj, makka, spray…' : 'टमाटर, तरबूज, मक्का, स्प्रे खोजें…'} /></label>
+        <select className="sort-select" value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort">
+          <option value="popular">{lang==='en'?'Sort: Photo first':'क्रम: फोटो वाले पहले'}</option>
+          <option value="name">{lang==='en'?'Sort: Name A-Z':'क्रम: नाम A-Z'}</option>
+          <option value="category">{lang==='en'?'Sort: Category':'क्रम: श्रेणी'}</option>
+        </select>
       </div>
-      <div className="season-filters" role="group" aria-label={lang === 'en' ? 'Filter by season' : 'फसल के मौसम के अनुसार छांटें'}>
-        {seasons.map((item) => <button type="button" key={item.id || 'all'} className={season === item.id ? 'season-filter-active' : ''} onClick={() => setSeason(item.id)}>{lang === 'en' ? item.en : item.hi}</button>)}
+      {(category||crop||problem||query) && <div className="active-filters"><span>{lang==='en'?'Showing:':'दिखा रहे हैं:'}</span>{category&&<button onClick={()=>setCategory('')}>{lang==='en'?category:allProducts.find(p=>p.category===category)?.categoryHindi} ×</button>}{crop&&<button onClick={()=>setCrop('')}>{lang==='en'?crop:allProducts.find(p=>p.crop===crop)?.cropHindi} ×</button>}{problem&&<button onClick={()=>setProblem('')}>{lang==='en'?PROBLEMS.find(x=>x.id===problem)?.en:PROBLEMS.find(x=>x.id===problem)?.hi} ×</button>}{query&&<button onClick={()=>setQuery('')}>“{query}” ×</button>}<button className="clear-all" onClick={()=>{setCategory('');setCrop('');setProblem('');setQuery('');}}>{lang==='en'?'Clear all':'सब हटाएं'}</button></div>}
+      <div className="season-filters category-chips" role="group" aria-label="Category">
+        <button type="button" className={!category ? 'season-filter-active' : ''} onClick={() => setCategory('')}>{lang === 'en' ? 'All' : 'सभी'}</button>
+        {categories.map((item) => <button type="button" key={item} className={category === item ? 'season-filter-active' : ''} onClick={() => setCategory(item)}>{lang === 'en' ? item : allProducts.find((p) => p.category === item)?.categoryHindi}</button>)}
       </div>
-      <div className="carousel-window">
-        <div className="product-carousel" ref={carouselRef} tabIndex={0} role="region" aria-roledescription="carousel" aria-label={lang === 'en' ? 'Products' : 'उत्पाद'} onScroll={(event) => {
-          const carousel = event.currentTarget;
-          const firstCard = carousel.querySelector<HTMLElement>('.product-card');
-          if (!firstCard) return;
-          const gap = Number.parseFloat(getComputedStyle(carousel).columnGap) || 18;
-          const index = Math.round(carousel.scrollLeft / (firstCard.offsetWidth + gap));
-          setActiveProduct(Math.min(index, visibleProducts.length - 1));
-        }}>
-          {visibleProducts.map((product, index) => <ProductCard product={product} lang={lang} index={index} key={product.name} />)}
-        </div>
-        {visibleProducts.length === 0 && <p className="catalog-empty">{lang === 'en' ? 'No listed products match these filters. Ask the shop about other products.' : 'इन विकल्पों से मेल खाने वाला कोई उत्पाद नहीं मिला। दूसरे उत्पादों की जानकारी के लिए हमसे संपर्क करें।'}</p>}
+      <div className="filter-label">{lang==='en'?'Shop by crop':'फसल के हिसाब से'}</div>
+      <div className="season-filters category-chips crop-chips" role="group" aria-label="Crop">
+        <button type="button" className={!crop ? 'season-filter-active' : ''} onClick={() => setCrop('')}>{lang === 'en' ? 'All crops' : 'सभी फसल'}</button>
+        {crops.map((pr) => <button type="button" key={pr.crop} className={crop === pr.crop ? 'season-filter-active' : ''} onClick={() => setCrop(pr.crop)}>{lang === 'en' ? pr.crop : pr.cropHindi}</button>)}
       </div>
-      <p className="products-stock-note">{lang === 'en' ? 'Season tags are shown only where a crop season is identified. Listings do not confirm current stock or pack availability.' : 'फसल का मौसम वहीं दिखाया गया है जहां इसकी जानकारी उपलब्ध है। यह सूची मौजूदा स्टॉक या पैक की उपलब्धता नहीं बताती।'}</p>
+      <div className="filter-label">{lang==='en'?'Shop by problem':'समस्या के हिसाब से'}</div>
+      <div className="season-filters category-chips" role="group" aria-label="Problem">
+        <button type="button" className={!problem ? 'season-filter-active' : ''} onClick={() => setProblem('')}>{lang === 'en' ? 'All' : 'सभी'}</button>
+        {PROBLEMS.map((pr) => <button type="button" key={pr.id} className={problem === pr.id ? 'season-filter-active' : ''} onClick={() => setProblem(pr.id)}>{lang === 'en' ? pr.en : pr.hi}</button>)}
+      </div>
+      <div className="product-grid">
+        {visibleProducts.slice(0, visible).map((product, index) => <ProductCard product={product} lang={lang} index={index} key={product.name} qty={cart[productSlug(product)]??0} onAdd={onAdd} onQty={onQty} />)}
+      </div>
+      {visibleProducts.length === 0 && <p className="catalog-empty">{lang === 'en' ? 'No products match. Ask on WhatsApp.' : 'कोई उत्पाद नहीं मिला। WhatsApp पर पूछें।'}</p>}
+      {visible < visibleProducts.length && <div className="load-more"><button type="button" className="button button-dark" onClick={() => setVisible(visible + 48)}>{lang === 'en' ? 'Show more products' : 'और उत्पाद देखें'} ({visibleProducts.length - visible})</button></div>}
+      <p className="products-stock-note">{lang === 'en' ? 'Listings do not confirm stock. Rate and availability on WhatsApp: 8630883629.' : 'सूची स्टॉक की पुष्टि नहीं करती। रेट और उपलब्धता WhatsApp पर: 8630883629।'}</p>
+    </section>
+  );
+}
+
+function ShopBy({ lang, setCrop, setProblem }: { lang:Lang; setCrop:(v:string)=>void; setProblem:(v:string)=>void }) {
+  const crops=[['Potato','आलू','/images/products/indofil.jpg'],['Mustard','सरसो','/images/products/saaf.jpg'],['Wheat','गेहूं','/images/products/kaiser.jpg'],['Tomato','टमाटर','/images/products/vnr-sana-cucumber.jpg'],['Watermelon','तरबूज','/images/products/ankur-golu.jpg'],['Maize','मक्का','/images/dekalb-dkc-9208.png'],['Paddy','धान','/images/products/avtaar.jpg'],['Bajra','बाजरा','/images/pioneer-bajra-86m90.jpg'],['Cucumber','खीरा','/images/products/vnr-sana-cucumber.jpg'],['Bottle Gourd','लौकी','/images/products/ankur-golu.jpg']];
+  return <section className="shop-by"><div className="shop-by-inner">
+    <h2 className="center-heading">{lang==='en'?'Shop by Crop':'फसल के हिसाब से खरीदें'}</h2>
+    <div className="crop-circles">{crops.map(([en,hi,img])=><button key={en} onClick={()=>{setCrop(en);scrollProducts();}}><span className="crop-circle"><img src={img} alt="" loading="lazy"/></span><span>{lang==='en'?en:hi}</span></button>)}</div>
+    <h2 className="center-heading">{lang==='en'?'Shop by Problem':'समस्या के हिसाब से खरीदें'}</h2>
+    <div className="problem-tiles">{PROBLEMS.map(pr=><button key={pr.id} onClick={()=>{setProblem(pr.id);scrollProducts();}}><span className="problem-icon">{pr.id==='keeda'?<Bug size={24}/>:pr.id==='spray'?<SprayCan size={24}/>:pr.id==='poshan'?<Wheat size={24}/>:pr.id==='beej'?<Sprout size={24}/>:pr.id==='kharpatwar'?<Leaf size={24}/>:<ShieldCheck size={24}/>}</span><span>{lang==='en'?pr.en:pr.hi}</span></button>)}</div>
+  </div></section>;
+}
+function CartDrawer({ lang, cart, open, onClose, onQty, onClear }: { lang:Lang; cart:Cart; open:boolean; onClose:()=>void; onQty:(p:Product,q:number)=>void; onClear:()=>void }) {
+  const [name,setName]=useState(''); const [village,setVillage]=useState(''); const [pin,setPin]=useState('');
+  if(!open) return null;
+  const items=Object.entries(cart).map(([slug,qty])=>({product:allProducts.find(p=>productSlug(p)===slug)!,qty})).filter(x=>x.product);
+  const total=items.reduce((a,x)=>a+x.qty,0);
+  const lines=items.map((x,i)=>`${i+1}. ${x.product.name} (${x.product.hindi}) × ${x.qty}`).join('\n');
+  const msg=lang==='en'?`I want to order:\n${lines}\nTotal items: ${total}\nName: ${name||'-'}\nVillage/City: ${village||'-'}\nPIN: ${pin||'-'}\nPlease share rate, availability and delivery details.`:`मुझे यह ऑर्डर करना है:\n${lines}\nकुल आइटम: ${total}\nनाम: ${name||'-'}\nगांव/शहर: ${village||'-'}\nपिन कोड: ${pin||'-'}\nकृपया रेट, उपलब्धता और डिलीवरी की जानकारी दें।`;
+  return <div className="cart-overlay" onClick={onClose}><aside className="cart-drawer" onClick={e=>e.stopPropagation()} aria-label={lang==='en'?'Cart':'कार्ट'}>
+    <div className="cart-head"><h2><ShoppingCart size={20}/> {lang==='en'?'Your cart':'आपकी कार्ट'} ({total})</h2><button onClick={onClose} aria-label="Band karein"><X size={20}/></button></div>
+    {items.length===0 ? <div className="cart-empty"><ShoppingCart size={44}/><p>{lang==='en'?'Cart is empty. Add products first.':'कार्ट खाली है। पहले उत्पाद डालें।'}</p><button className="button button-dark" onClick={()=>{onClose();scrollProducts();}}>{lang==='en'?'See products':'उत्पाद देखें'}</button></div>
+    : <><div className="cart-items">{items.map(({product,qty})=><div className="cart-item" key={product.name}>
+        {product.image?<img src={product.image} alt=""/>:<span className="cart-ph"><Sprout size={22}/></span>}
+        <div className="cart-item-copy"><strong>{lang==='en'?product.name:product.hindi}</strong><small>{lang==='en'?product.category:product.categoryHindi} · {lang==='en'?'Rate on WhatsApp':'रेट WhatsApp पर'}</small>
+        <div className="qty-stepper small"><button onClick={()=>onQty(product,qty-1)}><Minus size={14}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1)}><Plus size={14}/></button></div></div>
+        <button className="cart-remove" onClick={()=>onQty(product,0)} aria-label="Hatayein"><Trash2 size={17}/></button></div>)}</div>
+      <div className="cart-form">
+        <input value={name} onChange={e=>setName(e.target.value)} placeholder={lang==='en'?'Your name':'आपका नाम'} />
+        <input value={village} onChange={e=>setVillage(e.target.value)} placeholder={lang==='en'?'Village / city':'गांव / शहर'} />
+        <input value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,'').slice(0,6))} inputMode="numeric" placeholder={lang==='en'?'PIN code':'पिन कोड'} />
+      </div>
+      <p className="cart-note">{lang==='en'?'No online payment. Rate, availability and delivery will be confirmed on WhatsApp before dispatch.':'ऑनलाइन पेमेंट नहीं है। रेट, उपलब्धता और डिलीवरी WhatsApp पर पक्की होगी, फिर सामान भेजा जाएगा।'}</p>
+      <a className="button cart-order-btn" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle size={18}/> {lang==='en'?'Order on WhatsApp':'WhatsApp पर ऑर्डर करें'} · 8630883629</a>
+      <button className="cart-clear" onClick={onClear}>{lang==='en'?'Clear cart':'कार्ट खाली करें'}</button></>}
+  </aside></div>;
+}
+function RecentlyViewed({ lang, slugs, cart, onAdd, onQty }: { lang:Lang; slugs:string[]; cart:Cart; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void }) {
+  const items=slugs.map(sl=>allProducts.find(p=>productSlug(p)===sl)).filter(Boolean) as Product[];
+  if(!items.length) return null;
+  return <section className="recent-section"><div className="recent-inner"><h2>{lang==='en'?'Recently viewed':'हाल में देखे उत्पाद'}</h2><div className="recent-row">{items.slice(0,8).map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div></section>;
+}
+function DeliverySection({ lang }: { lang: Lang }) {
+  return (
+    <section className="delivery-section" id="delivery">
+      <div className="delivery-inner">
+        <SectionKicker>{lang === 'en' ? 'Online order' : 'ऑनलाइन ऑर्डर'}</SectionKicker>
+        <h2>{lang === 'en' ? <>All India delivery —<br /><em>small or big farmer, for everyone.</em></> : <>All India delivery —<br /><em>छोटे-बड़े सब किसानों के लिए।</em></>}</h2>
+        <p>{lang === 'en' ? 'Order on WhatsApp. Share your name, village/city, PIN code and product. We will confirm rate, availability and delivery details before dispatch.' : 'WhatsApp पर ऑर्डर करें। नाम, गांव/शहर, PIN code और उत्पाद भेजें। भेजने से पहले रेट, उपलब्धता और डिलीवरी की जानकारी पक्की की जाएगी।'}</p>
+        <EnquiryLink message="Mujhe online order karna hai. Mera gaon/shahar aur PIN code main bhej raha hu." className="button button-dark"><MessageCircle size={17} /> {lang === 'en' ? 'Order on WhatsApp' : 'WhatsApp पर ऑर्डर करें'}</EnquiryLink>
+      </div>
     </section>
   );
 }
@@ -499,14 +675,14 @@ function EnquirySection({ lang }: { lang: Lang }) {
   );
 }
 
-function ProductDetail({ product, lang }: { product: Product; lang: Lang }) {
+function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Product; lang: Lang; qty:number; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void; cart:Cart }) {
   const details = lang === 'en' ? product.description : product.descriptionHindi;
   return (
     <section className="product-detail-section">
       <div className="product-detail-inner">
         <a className="detail-back" href="#products"><ChevronLeft size={17} /> {lang === 'en' ? 'Back to products' : 'सभी उत्पादों पर जाएं'}</a>
         <div className="product-detail-layout">
-          <div className="detail-image"><img src={product.image} alt={product.alt} /></div>
+          <div className="detail-image">{product.image ? <img src={product.image} alt={product.alt} /> : <div className="product-placeholder detail-placeholder"><Sprout size={56} /><strong>{product.hindi}</strong><span>{product.categoryHindi}</span></div>}</div>
           <div className="detail-copy">
             <SectionKicker>{lang === 'en' ? product.category : product.categoryHindi}</SectionKicker>
             <h1>{lang === 'en' ? product.name : product.hindi}</h1>
@@ -518,9 +694,15 @@ function ProductDetail({ product, lang }: { product: Product; lang: Lang }) {
               <div><dt>{lang === 'en' ? 'Pack and availability' : 'पैक और उपलब्धता'}</dt><dd>{lang === 'en' ? 'Please confirm with the shop' : 'दुकान से पुष्टि करें'}</dd></div>
             </dl>
             <p className="detail-label-note">{lang === 'en' ? 'Follow the instructions on the original product label. Ask the shop to confirm current product details.' : 'उत्पाद के पैक पर दिए निर्देशों का पालन करें। जानकारी के लिए दुकान से संपर्क करें।'}</p>
+            <p className="product-rate detail-rate">{lang==='en'?'Rate on WhatsApp':'रेट WhatsApp पर पूछें'} · 8630883629</p>
+            <div className="detail-cart-row">
+              {qty>0 ? <div className="qty-stepper"><button onClick={()=>onQty(product,qty-1)}><Minus size={16}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1)}><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
+              : <button type="button" className="add-cart-btn detail-add" onClick={()=>onAdd(product)}><ShoppingCart size={17}/> {lang==='en'?'Add to cart':'कार्ट में डालें'}</button>}
+            </div>
             <div className="detail-actions"><a className="button button-dark" href={callLink()}><Phone size={17} /> {lang === 'en' ? 'Call the shop' : 'दुकान पर कॉल करें'}</a><EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="button button-outline"><MessageCircle size={17} /> {lang === 'en' ? 'Ask on WhatsApp' : 'व्हाट्सऐप पर पूछें'}</EnquiryLink></div>
           </div>
         </div>
+        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(p.crop===product.crop||p.category===product.category)).sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
         <EnquiryForm lang={lang} product={product} />
       </div>
     </section>
@@ -561,7 +743,7 @@ function VisitSection({ lang }: { lang: Lang }) {
         <div className="visit-card">
           <SectionKicker>{lang === 'en' ? 'Come by the shop' : 'दुकान पर आएं'}</SectionKicker>
           <h2>{lang === 'en' ? <>Find us at<br /><em>Kathfori.</em></> : <>दुकान का<br /><em>पता।</em></>}</h2>
-          <p className="address">Agra–Etawah Highway Road,<br />Kathfori, Firozabad,<br />Uttar Pradesh 283142</p>
+          {lang==='en'?<p className="address">Agra–Etawah Highway Road,<br />Kathfori, Firozabad,<br />Uttar Pradesh 283142</p>:<p className="address">आगरा–इटावा हाईवे रोड,<br />कठफोरी, फिरोजाबाद,<br />उत्तर प्रदेश 283142</p>}
           <div className="visit-links">
             <a href={MAPS} target="_blank" rel="noreferrer"><MapPin size={17} /> {lang === 'en' ? 'Open directions' : 'Google Maps में रास्ता देखें'} <ExternalLink size={14} /></a>
             <a href={`mailto:${EMAIL}`}><Mail size={17} /> {EMAIL}</a>
@@ -573,7 +755,7 @@ function VisitSection({ lang }: { lang: Lang }) {
           <div className="map-grid" />
           <div className="map-road road-one" /><div className="map-road road-two" /><div className="map-road road-three" />
           <div className="map-pin"><MapPin size={24} /></div>
-          <div className="map-label"><strong>Atul Beej Agency</strong><span>Kathfori · कठफोरी</span><small>Open in Google Maps <ExternalLink size={12} /></small></div>
+          <div className="map-label"><strong>{lang==='en'?'Atul Beej Agency':'अतुल बीज एजेंसी'}</strong><span>{lang==='en'?'Kathfori · कठफोरी':'कठफोरी, फिरोजाबाद'}</span><small>{lang==='en'?'Open in Google Maps':'Google Maps में खोलें'} <ExternalLink size={12} /></small></div>
         </a>
       </div>
     </section>
@@ -591,27 +773,43 @@ function Footer({ lang }: { lang: Lang }) {
         <div className="footer-column"><span className="footer-label">{lang === 'en' ? 'Navigate' : 'वेबसाइट पर जाएं'}</span><a href="#products">{lang === 'en' ? 'Product examples' : 'उत्पाद'}</a><a href="#brands">{lang === 'en' ? 'Brands' : 'ब्रांड'}</a><a href="#visit">{lang === 'en' ? 'Visit the shop' : 'दुकान का पता'}</a></div>
         <div className="footer-column"><span className="footer-label">{lang === 'en' ? 'Contact' : 'संपर्क'}</span><a href={callLink()}><Phone size={14} /> 8630883629</a><a href={waLink('I want to enquire about a farm product.')}><MessageCircle size={14} /> 8630883629 WhatsApp</a><a href={`mailto:${EMAIL}`}><Mail size={14} /> {EMAIL}</a></div>
       </div>
-      <div className="footer-bottom"><span>© Atul Beej Agency · Kathfori, Uttar Pradesh</span><span>{lang === 'en' ? 'Product examples are not a live stock list.' : 'उत्पाद सूची मौजूदा स्टॉक की पुष्टि नहीं करती।'}</span></div>
+      <div className="footer-bottom"><span>{lang==='en'?'© Atul Beej Agency · Kathfori, Uttar Pradesh':'© अतुल बीज एजेंसी · कठफोरी, उत्तर प्रदेश'}</span><span>{lang === 'en' ? 'Product examples are not a live stock list.' : 'उत्पाद सूची मौजूदा स्टॉक की पुष्टि नहीं करती।'}</span></div>
     </footer>
   );
 }
 
-function FloatingActions({ lang }: { lang: Lang }) {
+function FloatingActions({ lang, cartCount, onCart }: { lang: Lang; cartCount:number; onCart:()=>void }) {
   return (
-    <>
-      <a className="floating-whatsapp" href={waLink('I want to enquire about a farm product. Please help me confirm current availability.')} target="_blank" rel="noreferrer" aria-label={lang === 'en' ? 'Message Atul Beej Agency on WhatsApp' : 'व्हाट्सऐप पर संदेश भेजें'}><MessageCircle size={24} /></a>
-      <div className="mobile-contact-bar"><a href={callLink()}><Phone size={16} /> {lang === 'en' ? 'Call shop' : 'कॉल करें'}</a><a href={waLink('I want to enquire about a farm product.')}><MessageCircle size={16} /> WhatsApp</a></div>
-    </>
+    <nav className="bottom-nav" aria-label="Mobile">
+      <a href="#home"><Home size={20} /><span>{lang === 'en' ? 'Home' : 'होम'}</span></a>
+      <a href="#products"><LayoutGrid size={20} /><span>{lang === 'en' ? 'Categories' : 'श्रेणी'}</span></a>
+      <button type="button" onClick={onCart} className="bottom-nav-cart"><ShoppingCart size={20} /><span>{lang==='en'?'Cart':'कार्ट'}</span>{cartCount>0&&<em className="cart-badge nav-badge">{cartCount}</em>}</button>
+      <a href={waLink('Mujhe product ka rate janna hai.')} target="_blank" rel="noreferrer" className="bottom-nav-wa"><MessageCircle size={20} /><span>WhatsApp</span></a>
+    </nav>
   );
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('hi');
+  const [lang, setLang] = useState<Lang>(()=>{ try{ const v=localStorage.getItem('aba-lang'); return v==='en'||v==='hi'?v:'hi'; }catch{ return 'hi'; } });
+  useEffect(()=>{ try{ localStorage.setItem('aba-lang',lang); }catch{} },[lang]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('');
+  const [crop, setCrop] = useState('');
+  const [problem, setProblem] = useState('');
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cart, setCart] = useState<Cart>(()=>{ try{ return JSON.parse(localStorage.getItem('aba-cart')||'{}'); }catch{ return {}; } });
+  const [recent, setRecent] = useState<string[]>(()=>{ try{ return JSON.parse(localStorage.getItem('aba-recent')||'[]'); }catch{ return []; } });
+  useEffect(()=>{ localStorage.setItem('aba-cart', JSON.stringify(cart)); },[cart]);
+  const cartCount = Object.values(cart).reduce((a,b)=>a+b,0);
+  const setQty = (p:Product,q:number)=> setCart(prev=>{ const n={...prev}; const sl=productSlug(p); if(q<=0) delete n[sl]; else n[sl]=Math.min(q,99); return n; });
+  const addToCart = (p:Product,q=1)=>{ setQty(p,(cart[productSlug(p)]??0)+q); setCartOpen(true); };
   useEffect(() => {
     const syncProductRoute = () => {
       const route = window.location.hash.startsWith('#product/') ? window.location.hash.slice('#product/'.length) : '';
-      setSelectedProduct(products.find((product) => productSlug(product) === route) ?? null);
+      const found = allProducts.find((product) => productSlug(product) === route) ?? null;
+      setSelectedProduct(found);
+      if(found){ setRecent(prev=>{ const n=[route,...prev.filter(x=>x!==route)].slice(0,8); localStorage.setItem('aba-recent',JSON.stringify(n)); return n; }); window.scrollTo({top:0}); }
     };
     syncProductRoute();
     window.addEventListener('hashchange', syncProductRoute);
@@ -633,20 +831,28 @@ export default function App() {
   }, [lang]);
   return (
     <div className="app-shell">
-      <Header lang={lang} toggle={() => setLang(lang === 'en' ? 'hi' : 'en')} />
+      <Header lang={lang} toggle={() => setLang(lang === 'en' ? 'hi' : 'en')} query={query} setQuery={setQuery} cartCount={cartCount} onCart={()=>setCartOpen(true)} />
       <main>
-        {selectedProduct ? <ProductDetail product={selectedProduct} lang={lang} /> : <>
-          <Hero lang={lang} />
-          <ProductsSection lang={lang} />
-          <IntroStrip lang={lang} />
-          <SeasonFeature lang={lang} />
-          <BrandsSection lang={lang} />
+        {selectedProduct ? <ProductDetail product={selectedProduct} lang={lang} qty={cart[productSlug(selectedProduct)]??0} onAdd={addToCart} onQty={setQty} cart={cart} /> : <>
+          <Hero lang={lang} onCategory={setCategory} />
+          <CategoryTiles lang={lang} category={category} onCategory={setCategory} />
+          <ShopBy lang={lang} setCrop={setCrop} setProblem={setProblem} />
+          <ProductRail lang={lang} title="Popular Products" titleHi="लोकप्रिय उत्पाद" items={allProducts.filter(p=>p.image).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
+          <ProductRail lang={lang} title="Vegetable Seeds" titleHi="सब्जी बीज" items={allProducts.filter(p=>p.category==='Vegetable Seeds').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Vegetable Seeds');scrollProducts();}} />
+          <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा" items={allProducts.filter(p=>p.category==='Crop Protection').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
+          <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
+          <BrandsRail lang={lang} setQuery={setQuery} />
+          <FasalSalah lang={lang} />
+          <ProductsSection lang={lang} query={query} setQuery={setQuery} category={category} setCategory={setCategory} crop={crop} setCrop={setCrop} problem={problem} setProblem={setProblem} cart={cart} onAdd={addToCart} onQty={setQty} />
+          <RecentlyViewed lang={lang} slugs={recent} cart={cart} onAdd={addToCart} onQty={setQty} />
+          <DeliverySection lang={lang} />
           <EnquirySection lang={lang} />
           <VisitSection lang={lang} />
         </>}
       </main>
       <Footer lang={lang} />
-      <FloatingActions lang={lang} />
+      <FloatingActions lang={lang} cartCount={cartCount} onCart={()=>setCartOpen(true)} />
+      <CartDrawer lang={lang} cart={cart} open={cartOpen} onClose={()=>setCartOpen(false)} onQty={setQty} onClear={()=>setCart({})} />
     </div>
   );
 }
