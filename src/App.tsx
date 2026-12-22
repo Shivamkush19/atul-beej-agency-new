@@ -408,28 +408,48 @@ function EnquiryLink({ children, message, className = '' }: { children: ReactNod
   );
 }
 
-function Hero({ lang, onCategory }: { lang: Lang; onCategory: (c: string) => void }) {
+function Hero({ lang, onAction }: { lang: Lang; onAction: (a: MenuAction) => void }) {
   const [slide, setSlide] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const pausedUntil = useRef(0);
+  const dragX = useRef<number | null>(null);
+  const dragged = useRef(false);
   const slides = [
-    { img:'/images/banners/hero-banner-aalu.jpg', alt:'Potato late blight protection — Indofil, Antracol, SAAF, Biovita X', altHi:'आलू झुलसा से बचाव — इंडोफिल, एंट्राकोल, साफ, बायोविटा', caption:'Aalu jhulsa se bachav — abhi kharidein', captionHi:'आलू झुलसा से बचाव — अभी खरीदें', cat:'Crop Protection' },
-    { img:'/images/banners/hero-banner-spray.jpg', alt:'Spray machines — battery, power and mechanical', altHi:'स्प्रे मशीन — बैटरी, पावर, मैकेनिकल', caption:'Spray Machine — rate poochhein', captionHi:'स्प्रे मशीन — रेट पूछें', cat:'Spray Machines & Tools' },
-    { img:'/images/banners/hero-banner-year-end-sale.jpg', alt:'Year end sale — seeds, fertilizer, medicine, spray machine', altHi:'साल के अंत की सेल — बीज, खाद, दवाई, स्प्रे मशीन', caption:'Year End Sale — abhi order karein', captionHi:'साल के अंत की सेल — अभी ऑर्डर करें', cat:'Crop Protection' },
-    { img:'/images/banners/banner-seeds.jpg', alt:'Premium hybrid vegetable seeds', altHi:'प्रीमियम हाइब्रिड सब्जी बीज', caption:'Premium Hybrid Seeds — Shop Now', captionHi:'प्रीमियम हाइब्रिड सब्जी बीज — अभी खरीदें', cat:'Vegetable Seeds' },
+    { img:'/images/banners/hero-banner-aalu.jpg', alt:'Crop protection — all brand medicine available', altHi:'फसल सुरक्षा — सभी ब्रांड की दवाई उपलब्ध', cat:'Crop Protection' },
+    { img:'/images/banners/hero-banner-spray.jpg', alt:'Spray machines — battery, power and mechanical', altHi:'स्प्रे मशीन — बैटरी, पावर, मैकेनिकल', cat:'Spray Machines & Tools' },
+    { img:'/images/banners/hero-banner-year-end-sale.jpg', alt:'Year end sale — seeds, fertilizer, medicine, spray machine', altHi:'साल के अंत की सेल — बीज, खाद, दवाई, स्प्रे मशीन', cat:'' },
+    { img:'/images/banners/banner-seeds.jpg', alt:'Premium hybrid vegetable seeds', altHi:'प्रीमियम हाइब्रिड सब्जी बीज', cat:'Vegetable Seeds' },
   ];
-  useEffect(()=>{ const t=setInterval(()=>setSlide(v=>(v+1)%slides.length),4500); return ()=>clearInterval(t); },[]);
+  const goTo = (i: number) => {
+    const el = trackRef.current; if (!el) return;
+    const next = (i + slides.length) % slides.length;
+    el.scrollTo({ left: next * el.clientWidth, behavior: 'smooth' });
+    setSlide(next);
+  };
+  useEffect(()=>{
+    const t=setInterval(()=>{
+      if (Date.now() < pausedUntil.current) return;
+      setSlide(v=>{ const n=(v+1)%slides.length; const el=trackRef.current; if(el) el.scrollTo({left:n*el.clientWidth,behavior:'smooth'}); return n; });
+    },4500);
+    return ()=>clearInterval(t);
+  },[]);
+  const pause = () => { pausedUntil.current = Date.now() + 7000; };
   return (
     <section className="hero-carousel" id="home" aria-label="Offers">
-      <div className="hero-track" style={{transform:`translateX(-${slide*100}%)`}}>
+      <div className="hero-track" ref={trackRef}
+        onScroll={(e)=>{ const el=e.currentTarget; const i=Math.round(el.scrollLeft/Math.max(1,el.clientWidth)); if(i!==slide && i>=0 && i<slides.length) setSlide(i); }}
+        onTouchStart={(e)=>{ pause(); dragX.current=e.touches[0].clientX; dragged.current=false; }}
+        onTouchMove={(e)=>{ if(dragX.current!==null && Math.abs(e.touches[0].clientX-dragX.current)>12) dragged.current=true; }}
+        onMouseEnter={pause} onFocus={pause}>
         {slides.map((sl,i)=>(
-          <button type="button" className="hero-banner-slide" key={sl.img} onClick={()=>{onCategory(sl.cat);scrollProducts();}} aria-label={lang==='en'?sl.alt:sl.altHi}>
-            <img src={sl.img} alt={lang==='en'?sl.alt:sl.altHi} loading={i===0?'eager':'lazy'} decoding="async" fetchPriority={i===0?'high':'auto'} />
-            <span className="hero-caption">{lang==='en'?sl.caption:sl.captionHi}</span>
+          <button type="button" className="hero-banner-slide" key={sl.img} onClick={()=>{ if(dragged.current){dragged.current=false;return;} onAction({category:sl.cat}); }} aria-label={lang==='en'?sl.alt:sl.altHi}>
+            <img src={sl.img} alt={lang==='en'?sl.alt:sl.altHi} loading={i===0?'eager':'lazy'} decoding="async" fetchPriority={i===0?'high':'auto'} draggable={false} />
           </button>
         ))}
       </div>
-      <button type="button" className="hero-arrow hero-prev" aria-label="Previous" onClick={()=>setSlide((slide+slides.length-1)%slides.length)}><ChevronLeft size={20}/></button>
-      <button type="button" className="hero-arrow hero-next" aria-label="Next" onClick={()=>setSlide((slide+1)%slides.length)}><ChevronRight size={20}/></button>
-      <div className="hero-dots">{slides.map((_,i)=><button type="button" key={i} aria-label={`Slide ${i+1}`} className={i===slide?'dot-active':''} onClick={()=>setSlide(i)} />)}</div>
+      <button type="button" className="hero-arrow hero-prev" aria-label="Previous" onClick={()=>{pause();goTo(slide-1);}}><ChevronLeft size={20}/></button>
+      <button type="button" className="hero-arrow hero-next" aria-label="Next" onClick={()=>{pause();goTo(slide+1);}}><ChevronRight size={20}/></button>
+      <div className="hero-dots">{slides.map((_,i)=><button type="button" key={i} aria-label={`Slide ${i+1}`} className={i===slide?'dot-active':''} onClick={()=>{pause();goTo(i);}} />)}</div>
     </section>
   );
 }
@@ -1154,7 +1174,7 @@ export default function App() {
       <Header lang={lang} toggle={() => setLang(lang === 'en' ? 'hi' : 'en')} query={query} setQuery={setQuery} cartCount={cartCount} onCart={()=>setCartOpen(true)} onMenu={()=>setMenuOpen(true)} />
       <main>
         {selectedProduct ? <ProductDetail product={selectedProduct} lang={lang} qty={cart[productSlug(selectedProduct)]??0} onAdd={addToCart} onQty={setQty} cart={cart} /> : <>
-          <Hero lang={lang} onCategory={setCategory} />
+          <Hero lang={lang} onAction={menuAction} />
           <TrustStrip lang={lang} />
           <ProductRail lang={lang} title="In season now — potato, mustard, wheat medicine" titleHi="अभी सीजन में — आलू झुलसा · सरसो माहू · गेहूं खरपतवार" items={seasonalProducts()} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
           <CategoryTiles lang={lang} category={category} onCategory={setCategory} />
