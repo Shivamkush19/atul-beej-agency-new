@@ -924,3 +924,16 @@ img{max-width:100%}
 .signup-note{text-align:center;color:#718579;font-size:11.5px}
 .signup-success{display:grid;justify-items:center;gap:10px;padding:18px 0;color:#14532d}.signup-success span{color:#52665a;font-size:14px}
 @media(max-width:560px){.header-signup span{display:none}.header-signup{padding:8px 10px}.signup-strip{flex-direction:column;align-items:stretch;text-align:center}.signup-strip button{justify-content:center}}
+/* Farmer account */
+.header-account{padding:5px 12px 5px 6px;max-width:150px}
+.farmer-avatar{width:26px;height:26px;border-radius:50%;background:#f59e0b;color:#14532d;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.farmer-first-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-avatar-big{width:72px;height:72px;margin:2px auto 8px;border-radius:50%;background:#14532d;color:#fff;display:grid;place-items:center;font-size:34px;font-weight:900;border:4px solid #f59e0b}
+.account-details{display:grid;gap:0;text-align:left;margin:16px 0;border:1px solid #dbe7d5;border-radius:14px;overflow:hidden}
+.account-details div{display:grid;grid-template-columns:42% 58%;gap:10px;padding:11px 13px;background:#f7fbf5}
+.account-details div:nth-child(even){background:#fff}
+.account-details dt{font-size:12.5px;font-weight:800;color:#5b7263}
+.account-details dd{margin:0;font-size:14.5px;font-weight:700;color:#1d3526;overflow-wrap:anywhere}
+.account-logout{margin:12px auto 4px;display:flex;align-items:center;gap:7px;background:none;border:0;color:#b42318;font:inherit;font-weight:800;cursor:pointer;padding:10px 14px}
+.form-success{background:#e7f6e9;color:#14532d;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px}
+@media(max-width:560px){.header-account{padding:4px 9px 4px 4px;max-width:112px}.header-account .farmer-first-name{display:block;font-size:12.5px}.farmer-avatar{width:24px;height:24px;font-size:13px}.account-details div{grid-template-columns:38% 62%;padding:10px 11px}}
