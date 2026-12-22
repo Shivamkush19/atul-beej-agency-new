@@ -782,10 +782,10 @@ body{background:#fff}
  .brand-copy strong{font-size:16.5px}
 }
 .hero-banner-slide{flex:0 0 100%;min-width:0;border:0;padding:0;background:#0e5c2a;cursor:pointer;display:block}
-.hero-banner-slide img{display:block;width:100%;height:auto;aspect-ratio:1600/480;object-fit:cover}
-@media(max-width:760px){.hero-banner-slide img{aspect-ratio:16/8.2}}
+.hero-banner-slide img{display:block;width:100%;height:auto;aspect-ratio:1200/675;object-fit:contain}
+@media(max-width:760px){.hero-banner-slide img{aspect-ratio:1200/675;object-fit:contain}}
 
-.hero-banner-slide{position:relative}.hero-caption{position:absolute;left:14px;bottom:14px;background:#14532d;color:#fff;font-weight:700;padding:8px 14px;border-radius:999px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hero-banner-slide{position:relative}.hero-caption{display:none}
 
 /* ===== Free-hand upgrade: menu drawer, trust, how-to-order, FAQ ===== */
 html{scroll-padding-top:132px}
