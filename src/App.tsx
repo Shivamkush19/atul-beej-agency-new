@@ -49,8 +49,10 @@ const MAPS = 'https://maps.app.goo.gl/JD3uxwWw1GaZF4Jt6';
 const EMAIL = 'atulbeejagency@gmail.com';
 const SUPABASE_URL = 'https://yqxieivyamajhwohrfvl.supabase.co';
 const SUPABASE_KEY = 'sb_publishable__KZfMSJBpHyLhXdOlqxtWg_udxVMAPo';
-type FarmerProfile = { name:string; mobile:string; email?:string; village?:string; crop?:string; consent:boolean };
-function loadFarmer(): FarmerProfile | null { try { const v=JSON.parse(localStorage.getItem('aba-farmer')||'null'); if(v && typeof v.name==='string' && v.name.trim() && /^[6-9]\d{9}$/.test(String(v.mobile||''))) return { name:v.name.trim(), mobile:String(v.mobile), email:v.email||'', village:v.village||'', crop:v.crop||'', consent:v.consent!==false }; } catch {} return null; }
+type FarmerProfile = { name:string; mobile:string; email?:string; village?:string; crop?:string; consent:boolean; verificationCode?:string; verified?:boolean };
+function makeVerificationCode(){ const n = globalThis.crypto?.getRandomValues ? globalThis.crypto.getRandomValues(new Uint32Array(1))[0] % 10000 : Math.floor(Math.random()*10000); return `ABA-${String(n).padStart(4,'0')}`; }
+function verificationWhatsAppLink(profile:FarmerProfile){ const parts=[`Namaste, main ${profile.name}`,`mera number confirm code ${profile.verificationCode||''}`,`mera mobile ${profile.mobile}`]; if(profile.village) parts.push(`gaon ${profile.village}`); if(profile.crop) parts.push(`fasal ${profile.crop}`); return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(parts.join(', ')+'.')}`; }
+function loadFarmer(): FarmerProfile | null { try { const v=JSON.parse(localStorage.getItem('aba-farmer')||'null'); if(v && typeof v.name==='string' && v.name.trim() && /^[6-9]\d{9}$/.test(String(v.mobile||''))) return { name:v.name.trim(), mobile:String(v.mobile), email:v.email||'', village:v.village||'', crop:v.crop||'', consent:v.consent===true, verificationCode:/^ABA-\d{4}$/.test(String(v.verificationCode||''))?String(v.verificationCode):makeVerificationCode(), verified:v.verified===true }; } catch {} return null; }
 function saveFarmer(profile:FarmerProfile|null){ try{ if(profile) localStorage.setItem('aba-farmer',JSON.stringify(profile)); else localStorage.removeItem('aba-farmer'); }catch{} }
 
 type Lang = 'en' | 'hi';
@@ -368,6 +370,8 @@ function LanguageSwitch({ lang, toggle }: { lang: Lang; toggle: () => void }) {
 }
 
 function Header({ lang, toggle, query, setQuery, cartCount, onCart, onMenu, onSignup, farmer }: { lang: Lang; toggle: () => void; query: string; setQuery: (v: string) => void; cartCount: number; onCart: () => void; onMenu: () => void; onSignup: () => void; farmer: FarmerProfile | null }) {
+  const [showSuggest, setShowSuggest] = useState(false);
+  const applySearch = () => { setShowSuggest(false); document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' }); };
   const nav = [
     ['#home', lang === 'en' ? 'Home' : 'होम'],
     ['#products', lang === 'en' ? 'Products' : 'उत्पाद'],
@@ -400,11 +404,11 @@ function Header({ lang, toggle, query, setQuery, cartCount, onCart, onMenu, onSi
       </div>
       <div className="search-wrap">
       <div className="top-search">
-        <input value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })} placeholder={lang === 'en' ? 'Search seeds, dawai, khaad, spray machine…' : 'बीज, दवाई, खाद, स्प्रे मशीन खोजें…'} aria-label={lang==='en'?'Search products':'उत्पाद खोजें'} />
-        {query && <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
-        <button type="button" className="search-go" aria-label="Search" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}><Search size={19} /></button>
+        <input value={query} onChange={(e) => { setQuery(e.target.value); setShowSuggest(true); }} onFocus={() => setShowSuggest(true)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); applySearch(); } }} enterKeyHint="search" placeholder={lang === 'en' ? 'Search seeds, dawai, khaad, spray machine…' : 'बीज, दवाई, खाद, स्प्रे मशीन खोजें…'} aria-label={lang==='en'?'Search products':'उत्पाद खोजें'} />
+        {query && <button type="button" className="search-clear" onClick={() => { setQuery(''); setShowSuggest(false); }} aria-label="Clear search"><X size={16} /></button>}
+        <button type="button" className="search-go" aria-label="Search" onClick={applySearch}><Search size={19} /></button>
       </div>
-      {query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')}`,q)).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>setQuery('')}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
+      {showSuggest && query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')}`,q)).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>{setQuery('');setShowSuggest(false);}}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
       </div>
     </header>
   );
@@ -711,7 +715,7 @@ function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Pro
       </a>
       <div className="product-card-body">
         <span className="product-cat">{product.brand ? `${product.brand} · ` : ''}{lang === 'en' ? product.category : product.categoryHindi}</span>
-        <h3><a href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
+        <h3><a className="product-name-link" href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
         <p className="product-rate">{lang === 'en' ? 'Rate on WhatsApp' : 'रेट WhatsApp पर'} <span>· 8630883629</span></p>
         <div className="size-row">
           <label className="size-select">
@@ -839,7 +843,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
         <div className="catalog-count" aria-live="polite"><strong>{visibleProducts.length}</strong><span>{lang === 'en' ? 'products' : 'उत्पाद'}</span></div>
       </div>
       <div className="catalog-tools">
-        <label className="catalog-search"><Search size={17} /><span className="sr-only">{lang === 'en' ? 'Search products' : 'उत्पाद खोजें'}</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={lang === 'en' ? 'Search tomato, tarbooj, makka, spray…' : 'टमाटर, तरबूज, मक्का, स्प्रे खोजें…'} /></label>
+        <label className="catalog-search"><Search size={17} /><span className="sr-only">{lang === 'en' ? 'Search products' : 'उत्पाद खोजें'}</span><input value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); document.querySelector('.product-grid')?.scrollIntoView({ behavior: 'smooth' }); } }} enterKeyHint="search" placeholder={lang === 'en' ? 'Search tomato, tarbooj, makka, spray…' : 'टमाटर, तरबूज, मक्का, स्प्रे खोजें…'} /></label>
         <select className="sort-select" value={sort} onChange={e=>setSort(e.target.value)} aria-label="Sort">
           <option value="popular">{lang==='en'?'Sort: Season first':'क्रम: सीजन के उत्पाद पहले'}</option>
           <option value="name">{lang==='en'?'Sort: Name A-Z':'क्रम: नाम A-Z'}</option>
@@ -1127,7 +1131,7 @@ function FarmerChatbot({ lang, onAction }: { lang: Lang; onAction: (a: MenuActio
 
 
 function FarmerSignup({ lang, open, onClose, farmer, onSave, onLogout }: { lang: Lang; open: boolean; onClose: () => void; farmer: FarmerProfile | null; onSave: (p: FarmerProfile) => void; onLogout: () => void }) {
-  const [status, setStatus] = useState<'idle'|'sending'|'done'|'duplicate'|'error'>('idle');
+  const [status, setStatus] = useState<'idle'|'sending'|'done'|'duplicate'|'error'|'invalid-mobile'>('idle');
   const [editing, setEditing] = useState(false);
   useEffect(()=>{ if(open){ setStatus('idle'); setEditing(false); } const onKey=(e:KeyboardEvent)=>{ if(e.key==='Escape') onClose(); }; document.addEventListener('keydown',onKey); return ()=>document.removeEventListener('keydown',onKey); },[open,onClose]);
   if (!open) return null;
@@ -1142,7 +1146,8 @@ function FarmerSignup({ lang, open, onClose, farmer, onSave, onLogout }: { lang:
       crop: String(f.get('crop')||'').trim(),
       consent: f.get('consent')==='on',
     };
-    if (!profile.name || !/^[6-9]\d{9}$/.test(profile.mobile)) { setStatus('error'); return; }
+    if (!/^[6-9]\d{9}$/.test(profile.mobile)) { setStatus('invalid-mobile'); return; }
+    if (!profile.name) { setStatus('error'); return; }
     if (profile.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) { setStatus('error'); return; }
     setStatus('sending');
     try {
@@ -1180,13 +1185,14 @@ function FarmerSignup({ lang, open, onClose, farmer, onSave, onLogout }: { lang:
       {status==='done' && !farmer ? <div className="signup-success"><BadgeCheck size={42}/><strong>{lang==='en'?'Done! You are registered.':'हो गया! आपका पंजीकरण हो गया।'}</strong><span>{lang==='en'?'Your name now shows at the top of the website.':'अब आपका नाम website के ऊपर दिखेगा।'}</span><button type="button" className="button button-dark" onClick={onClose}>{lang==='en'?'Close':'बंद करें'}</button></div>
       : <form onSubmit={submit} className="signup-form">
         <label>{lang==='en'?'Your name *':'आपका नाम *'}<input name="name" autoComplete="name" required defaultValue={farmer?.name||''} placeholder={lang==='en'?'e.g. Ramesh Kumar':'जैसे: रमेश कुमार'}/></label>
-        <label>{lang==='en'?'Mobile / WhatsApp number *':'मोबाइल / WhatsApp नंबर *'}<input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={13} pattern="[0-9+ ]{10,13}" required defaultValue={farmer?.mobile||''} placeholder="98XXXXXXXX"/></label>
+        <label>{lang==='en'?'Mobile / WhatsApp number *':'मोबाइल / WhatsApp नंबर *'}<input name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" maxLength={14} pattern="(\+91[ -]?)?[6-9][0-9]{9}" title={lang==='en'?'Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9':'6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का मोबाइल नंबर दर्ज करें'} required defaultValue={farmer?.mobile||''} placeholder="98XXXXXXXX"/></label>
         <label>{lang==='en'?'Email (optional)':'ईमेल (चाहो तो)'}<input name="email" type="email" autoComplete="email" defaultValue={farmer?.email||''} placeholder="name@gmail.com"/></label>
         <div className="signup-row">
           <label>{lang==='en'?'Village (optional)':'गांव (चाहो तो)'}<input name="village" autoComplete="address-level2" defaultValue={farmer?.village||''}/></label>
           <label>{lang==='en'?'Crop (optional)':'फसल (चाहो तो)'}<input name="crop" defaultValue={farmer?.crop||''} placeholder={lang==='en'?'Potato / Mustard':'आलू / सरसो'}/></label>
         </div>
-        <label className="consent-check"><input name="consent" type="checkbox" defaultChecked={farmer?farmer.consent:true}/><span>{lang==='en'?'Send me offers, holiday wishes and weather information on WhatsApp.':'मुझे ऑफर, त्योहार की शुभकामनाएं और मौसम की जानकारी WhatsApp पर भेजें।'}</span></label>
+        <label className="consent-check"><input name="consent" type="checkbox" defaultChecked={farmer?farmer.consent:false}/><span>{lang==='en'?'Send me offers, holiday wishes and weather information on WhatsApp.':'मुझे ऑफर, त्योहार की शुभकामनाएं और मौसम की जानकारी WhatsApp पर भेजें।'}</span></label>
+        {status==='invalid-mobile' && <p className="form-error">{lang==='en'?'Mobile number must be 10 digits and start with 6, 7, 8 or 9.':'मोबाइल नंबर 10 अंकों का होना चाहिए और 6, 7, 8 या 9 से शुरू होना चाहिए।'}</p>}
         {status==='error' && <p className="form-error">{lang==='en'?'Could not save right now. Check name/mobile, or WhatsApp us on 8630883629.':'अभी सेव नहीं हो पाया। नाम/मोबाइल जांचें, या 8630883629 पर WhatsApp करें।'}</p>}
         <button type="submit" className="button button-dark signup-submit" disabled={status==='sending'}>{farmer?<Pencil size={17}/>:<UserPlus size={17}/>} {status==='sending'?(lang==='en'?'Saving…':'सेव हो रहा है…'):(farmer?(lang==='en'?'Save details':'जानकारी सेव करें'):(lang==='en'?'Register':'पंजीकरण करें'))}</button>
         {farmer && <button type="button" className="account-logout" onClick={()=>setEditing(false)}>{lang==='en'?'Cancel':'रद्द करें'}</button>}
