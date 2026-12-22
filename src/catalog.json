@@ -1,5 +1,499 @@
 [
  {
+  "name": "Indofil M-45 Mancozeb 75% WP",
+  "hindi": "इंडोफिल M-45 मैंकोज़ेब",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Tomato",
+   "Onion",
+   "Mustard"
+  ],
+  "brand": "Indofil",
+  "problem": "bimari",
+  "image": "/images/products/indofil.jpg",
+  "detail": {
+   "composition": "Mancozeb 75% WP",
+   "kaam": "स्पर्शीय (contact) फफूंदनाशक है — पत्तों पर सुरक्षा परत बनाकर फफूंद के बीजाणुओं को जमने से रोकता है। बीमारी आने से पहले बचाव में सबसे अच्छा काम करता है।",
+   "samasya": "झुलसा (पछेती/अगेती), पत्ती धब्बा और अन्य फफूंद रोगों से बचाव",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Contact protectant fungicide — forms a protective layer on leaves and stops fungal spores from establishing. Works best as prevention before disease appears.",
+   "samasyaEn": "Blight and leaf-spot fungal diseases (preventive)",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "Syngenta Ridomil Gold Fungicide",
+  "hindi": "सिंजेंटा रिडोमिल गोल्ड",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Tomato",
+   "Onion",
+   "Cucumber"
+  ],
+  "brand": "Syngenta",
+  "problem": "bimari",
+  "image": "/images/products/ridomil-gold.jpg",
+  "detail": {
+   "composition": "Metalaxyl-M 4% + Mancozeb 64% WP",
+   "kaam": "दोहरा असर वाला फफूंदनाशक — अंदर से और बाहर से दोनों तरफ से फफूंद रोकता है। कोहरे-नमी के मौसम में झुलसा के लिए खास इस्तेमाल होता है।",
+   "samasya": "आलू-टमाटर का पछेती झुलसा, डाउनी मिल्ड्यू",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Dual-action fungicide working inside and on the surface of the leaf; widely used for late blight in foggy, humid weather.",
+   "samasyaEn": "Late blight of potato/tomato, downy mildew",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "Bayer Antracol Propineb 70% WP",
+  "hindi": "बायर एंट्राकोल",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Tomato",
+   "Chilli",
+   "Onion"
+  ],
+  "brand": "Bayer",
+  "problem": "bimari",
+  "image": "/images/products/antracol.jpg",
+  "detail": {
+   "composition": "Propineb 70% WP",
+   "kaam": "स्पर्शीय बचाव वाला फफूंदनाशक, पत्तों को झुलसा और धब्बा रोग से बचाता है। इसमें जिंक भी होता है जो पत्तों की हरियाली में मदद करता है।",
+   "samasya": "झुलसा, पत्ती धब्बा, फल सड़न से बचाव",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Contact protectant fungicide against blight and leaf spots; also supplies zinc for leaf greenness.",
+   "samasyaEn": "Blight, leaf spot and fruit rot prevention",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "UPL SAAF Carbendazim + Mancozeb",
+  "hindi": "UPL साफ",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Mustard",
+   "Tomato",
+   "Wheat"
+  ],
+  "brand": "UPL",
+  "problem": "bimari",
+  "image": "/images/products/saaf.jpg",
+  "detail": {
+   "composition": "Mancozeb 75% WP",
+   "kaam": "स्पर्शीय (contact) फफूंदनाशक है — पत्तों पर सुरक्षा परत बनाकर फफूंद के बीजाणुओं को जमने से रोकता है। बीमारी आने से पहले बचाव में सबसे अच्छा काम करता है।",
+   "samasya": "झुलसा (पछेती/अगेती), पत्ती धब्बा और अन्य फफूंद रोगों से बचाव",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Contact protectant fungicide — forms a protective layer on leaves and stops fungal spores from establishing. Works best as prevention before disease appears.",
+   "samasyaEn": "Blight and leaf-spot fungal diseases (preventive)",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "Bayer Aliette Fungicide 500g",
+  "hindi": "बायर एलियेट",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Cucumber",
+   "Tomato"
+  ],
+  "brand": "Bayer",
+  "problem": "bimari",
+  "detail": {
+   "composition": "Fosetyl-Aluminium 80% WP",
+   "kaam": "पौधे की रोग-रोक शक्ति बढ़ाने वाला फफूंदनाशक, जड़ और तना सड़न में काम आता है।",
+   "samasya": "जड़ सड़न, तना सड़न, डाउनी मिल्ड्यू",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Fungicide that also boosts plant defence; used for root and stem rots.",
+   "samasyaEn": "Root rot, stem rot, downy mildew",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "image": "/images/products/aliette.jpg",
+  "featured": true
+ },
+ {
+  "name": "Krishi Rasayan Krilaxyl Power Metalaxyl 35% WS",
+  "hindi": "क्रिलैक्सिल पावर (मेटालैक्सिल 35%)",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Mustard",
+   "Maize",
+   "Vegetables"
+  ],
+  "brand": "Krishi Rasayan",
+  "problem": "bimari",
+  "image": "/images/products/krilaxyl-power.jpg",
+  "detail": {
+   "composition": "Metalaxyl 35% WS (बीज उपचार)",
+   "kaam": "बीज उपचार वाली फफूंदनाशक दवाई — बीज और शुरुआती पौधे को मिट्टी/बीज से आने वाली फफूंद बीमारी (जैसे डाउनी मिल्ड्यू, सड़न) से बचाती है।",
+   "samasya": "बीज/मिट्टी से होने वाली फफूंद बीमारी, शुरुआती सड़न",
+   "istemal": "बुवाई से पहले बीज उपचार के लिए। मात्रा लेबल के हिसाब से, दुकान से पक्की करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें। सही मात्रा के लिए दुकान पर WhatsApp करें। दस्ताने-मास्क पहनें, फसल कटाई से पहले लेबल पर दिया अंतराल (PHI) देखें।",
+   "kaamEn": "Seed-treatment fungicide protecting seed and young plants from soil/seed-borne fungal diseases like downy mildew and rot.",
+   "samasyaEn": "Seed/soil-borne fungal disease, early rot",
+   "istemalEn": "Seed treatment before sowing. Confirm label dose with shop.",
+   "savdhaniEn": "Follow label dose. WhatsApp the shop for correct dose. Wear gloves-mask and follow label PHI before harvest."
+  },
+  "featured": true
+ },
+ {
+  "name": "Krishi Rasayan Kvistin Carbendazim 50% WP",
+  "hindi": "क्विस्टिन कार्बेन्डाजिम 50% WP",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Mustard",
+   "Vegetables",
+   "Paddy"
+  ],
+  "brand": "Krishi Rasayan",
+  "problem": "bimari",
+  "image": "/images/products/kvistin.jpg",
+  "detail": {
+   "composition": "Carbendazim 50% WP",
+   "kaam": "सिस्टमिक फफूंदनाशक — पौधे के अंदर जाकर कई फफूंद बीमारियों (झुलसा, धब्बा, सड़न) को रोकती है, बीज उपचार में भी काम आती है।",
+   "samasya": "फफूंद बीमारी, धब्बा, सड़न",
+   "istemal": "बीमारी दिखने पर या बचाव के लिए स्प्रे/बीज उपचार, लेबल मात्रा से।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें। सही मात्रा के लिए दुकान पर WhatsApp करें। दस्ताने-मास्क पहनें, फसल कटाई से पहले लेबल पर दिया अंतराल (PHI) देखें।",
+   "kaamEn": "Systemic fungicide controlling many fungal diseases (blight, spots, rot); also used for seed treatment.",
+   "samasyaEn": "Fungal disease, spots, rot",
+   "istemalEn": "Spray or seed treatment at label dose.",
+   "savdhaniEn": "Follow label dose. WhatsApp the shop for correct dose. Wear gloves-mask and follow label PHI before harvest."
+  },
+  "featured": true
+ },
+ {
+  "name": "BASF Bavistin Carbendazim 50% WP",
+  "hindi": "BASF बाविस्टिन",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Paddy",
+   "Vegetables"
+  ],
+  "brand": "BASF",
+  "problem": "bimari",
+  "image": "/images/products/bavistin.jpg",
+  "detail": {
+   "composition": "Carbendazim 50% WP",
+   "kaam": "पौधे के अंदर जाने वाला (systemic) फफूंदनाशक — जड़ सड़न, उकठा और पत्ती रोगों में काम आता है, बीज उपचार में भी इस्तेमाल होता है।",
+   "samasya": "उकठा (wilt), जड़/तना सड़न, पत्ती धब्बा",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Systemic fungicide absorbed by the plant; also used for seed treatment.",
+   "samasyaEn": "Wilt, root/stem rot, leaf spots",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "Blue Copper Fungicide",
+  "hindi": "ब्लू कॉपर फफूंदनाशक",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Tomato",
+   "Chilli"
+  ],
+  "brand": "Indofil",
+  "problem": "bimari",
+  "image": "/images/products/blue-copper.jpg",
+  "detail": {
+   "composition": "Copper Oxychloride 50% WP",
+   "kaam": "तांबा आधारित स्पर्शीय फफूंदनाशक — फफूंद और कुछ जीवाणु (bacterial) रोगों से बचाव करता है।",
+   "samasya": "झुलसा, पत्ती धब्बा, जीवाणु रोग से बचाव",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Copper-based contact fungicide protecting against fungal and some bacterial diseases.",
+   "samasyaEn": "Blight, leaf spot, bacterial disease prevention",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "Dhanuka KAISER Sulfosulfuron 75% WG",
+  "hindi": "धानुका कैसर",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Wheat",
+  "cropHindi": "गेहूं",
+  "crops": [
+   "Wheat"
+  ],
+  "brand": "Dhanuka",
+  "problem": "kharpatwar",
+  "image": "/images/products/kaiser.jpg",
+  "detail": {
+   "composition": "Sulfosulfuron 75% WG",
+   "kaam": "गेहूं का चुनिंदा खरपतवारनाशक — मंडूसी (गुल्ली डंडा) और चौड़ी पत्ती वाले खरपतवार मारता है, गेहूं को नुकसान नहीं।",
+   "samasya": "मंडूसी, जंगली जई, बथुआ आदि खरपतवार",
+   "istemal": "खरपतवार की सही अवस्था पर, नमी वाली मिट्टी में छिड़काव करें। फ्लैट-फैन नोज़ल और पर्याप्त पानी रखें ताकि दवाई एकसमान पड़े।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Selective wheat herbicide killing Phalaris and broadleaf weeds without harming wheat.",
+   "samasyaEn": "Phalaris minor, wild oat, broadleaf weeds",
+   "istemalEn": "Spray at correct weed stage on moist soil with flat-fan nozzle and enough water for uniform coverage.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "BASF Lihocin Chlormequat Chloride",
+  "hindi": "BASF लिहोसिन",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Vegetables"
+  ],
+  "brand": "BASF",
+  "problem": "poshan",
+  "image": "/images/products/lihocin.jpg",
+  "detail": {
+   "composition": "Chlormequat Chloride 50% SL",
+   "kaam": "पौधे की बेकार बढ़वार रोककर तना मजबूत करने वाला वृद्धि नियामक — आलू-गेहूं में गिरने से बचाव।",
+   "samasya": "अधिक बढ़वार, फसल गिरना (lodging)",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Growth regulator checking excess vegetative growth and lodging.",
+   "samasyaEn": "Excess growth, lodging",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "Bhagam Bhag Wild Boar Repellent",
+  "hindi": "भागम भाग",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Field Crops"
+  ],
+  "brand": "",
+  "problem": "keeda",
+  "image": "/images/products/bhagam-bhag.jpg",
+  "detail": {
+   "composition": "Wild boar repellent (गंध आधारित)",
+   "kaam": "जंगली सूअर भगाने वाला उत्पाद — गंध से सूअर खेत से दूर रहता है। फसल पर ज़हर नहीं, सिर्फ भगाना है।",
+   "samasya": "जंगली सूअर से फसल बचाव",
+   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Odour-based wild boar repellent; keeps boars away without poison on the crop.",
+   "samasyaEn": "Wild boar damage protection",
+   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
+   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
+  },
+  "featured": true
+ },
+ {
+  "name": "PI Biovita X Granules",
+  "hindi": "PI बायोविटा X दानेदार",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Vegetables",
+   "Field Crops"
+  ],
+  "brand": "PI Industries",
+  "problem": "poshan",
+  "image": "/images/products/biovita-x.jpg",
+  "detail": {
+   "composition": "Seaweed / Amino Acid Biostimulant",
+   "kaam": "फसल की बढ़वार, फूल-फल और तनाव सहनशीलता बढ़ाने वाला जैव-उत्तेजक (खाद का विकल्प नहीं, साथ में काम करता है)।",
+   "samasya": "कमजोर बढ़वार, मौसम का तनाव, कम फूल-फल",
+   "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
+   "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
+   "kaamEn": "Biostimulant improving growth, flowering and stress tolerance (works with fertilizer, not instead of it).",
+   "samasyaEn": "Weak growth, weather stress, poor flowering",
+   "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
+   "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
+  },
+  "featured": true
+ },
+ {
+  "name": "Black++ Gold Humic 98% WSG",
+  "hindi": "ब्लैक++ गोल्ड ह्यूमिक",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Vegetables"
+  ],
+  "brand": "",
+  "problem": "poshan",
+  "image": "/images/products/black-gold.jpg",
+  "detail": {
+   "composition": "Humic Acid 98% WSG",
+   "kaam": "मिट्टी में डालने से जड़ बढ़ती है और खाद का असर बेहतर मिलता है।",
+   "samasya": "कमजोर जड़, खाद का कम असर",
+   "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
+   "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
+   "kaamEn": "Soil-applied humic acid improving roots and fertilizer efficiency.",
+   "samasyaEn": "Weak roots, poor fertilizer response",
+   "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
+   "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
+  },
+  "featured": true
+ },
+ {
+  "name": "Coromandel Gromor Nano DAP",
+  "hindi": "कोरोमंडल ग्रोमोर नैनो डीएपी",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसलें",
+  "crops": [
+   "Field Crops"
+  ],
+  "brand": "Coromandel",
+  "problem": "poshan",
+  "image": "/images/products/gromor.jpg",
+  "detail": {
+   "composition": "Nano DAP (तरल N+P)",
+   "kaam": "बीज उपचार और छिड़काव से फॉस्फोरस-नाइट्रोजन देने वाला तरल उर्वरक।",
+   "samasya": "जड़ की कमजोरी, फॉस्फोरस कमी",
+   "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
+   "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
+   "kaamEn": "Liquid N+P for seed treatment and foliar spray.",
+   "samasyaEn": "Weak roots, phosphorus deficiency",
+   "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
+   "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
+  },
+  "featured": true
+ },
+ {
+  "name": "Hymatic Battery Sprayer 12V 8AH",
+  "hindi": "हाइमैटिक बैटरी स्प्रे मशीन 12V 8AH",
+  "category": "Spray Machines & Tools",
+  "categoryHindi": "स्प्रे मशीन और औज़ार",
+  "crop": "",
+  "cropHindi": "",
+  "crops": [],
+  "brand": "Hymatic",
+  "problem": "spray",
+  "image": "/images/products/hymatic-blue.jpg",
+  "detail": {
+   "composition": "12V 8AH बैटरी मॉडल",
+   "kaam": "बैटरी वाली स्प्रे मशीन — बिना पंप मारे एकसमान स्प्रे, रोज़ के छिड़काव के लिए किफायती और आसान।",
+   "samasya": "स्प्रे करना — दवाई छिड़काव",
+   "istemal": "चार्ज करके इस्तेमाल करें, बैटरी खाली करके न रखें। रेट WhatsApp पर पूछें।",
+   "savdhani": "दवाई भरते समय दस्ताने पहनें, इस्तेमाल के बाद टंकी धोएं।",
+   "kaamEn": "12V 8AH battery sprayer — uniform spray without manual pumping, economical for everyday spraying.",
+   "samasyaEn": "Spraying pesticide",
+   "istemalEn": "Charge before use, do not store battery empty. Ask rate on WhatsApp.",
+   "savdhaniEn": "Wear gloves, wash tank after use."
+  },
+  "featured": true
+ },
+ {
+  "name": "GR Agro Crown Knapsack Power Sprayer 4-Stroke",
+  "hindi": "GR एग्रो पावर स्प्रे मशीन (4-स्ट्रोक)",
+  "category": "Spray Machines & Tools",
+  "categoryHindi": "स्प्रे मशीन और औज़ार",
+  "crop": "",
+  "cropHindi": "",
+  "crops": [],
+  "brand": "GR Agro",
+  "problem": "spray",
+  "image": "/images/products/gr-agro-power-sprayer.jpg",
+  "detail": {
+   "composition": "4-स्ट्रोक पेट्रोल इंजन, पीठ पर टांगने वाली पावर स्प्रेयर",
+   "kaam": "इंजन वाली पावर स्प्रे मशीन — तेज़ दबाव से दवाई दूर तक और एकसमान पड़ती है, बड़े खेत में समय बचता है।",
+   "samasya": "स्प्रे करना — दवाई/खरपतवारनाशक छिड़काव",
+   "istemal": "पेट्रोल-तेल सही अनुपात में, इस्तेमाल के बाद टंकी-नोज़ल साफ करें। रेट और वारंटी WhatsApp पर पूछें।",
+   "savdhani": "इंजन गर्म होने पर पेट्रोल न भरें। दवाई भरते समय दस्ताने पहनें।",
+   "kaamEn": "4-stroke petrol knapsack power sprayer — high pressure, uniform spray, saves time on large fields.",
+   "samasyaEn": "Spraying pesticide/herbicide",
+   "istemalEn": "Use correct fuel-oil mix, clean tank/nozzle after use. Ask rate/warranty on WhatsApp.",
+   "savdhaniEn": "Do not refuel hot engine. Wear gloves while filling chemical."
+  },
+  "featured": true
+ },
+ {
+  "name": "Hymatic Knapsack Sprayer 16L",
+  "hindi": "हाइमैटिक नैपसैक स्प्रेयर 16L",
+  "category": "Spray Machines & Tools",
+  "categoryHindi": "स्प्रे मशीन / औजार",
+  "crop": "",
+  "cropHindi": "",
+  "crops": [],
+  "brand": "Hymatic",
+  "problem": "spray",
+  "image": "/images/products/hymatic.jpg",
+  "detail": {
+   "composition": "Knapsack Sprayer 16L",
+   "kaam": "पीठ पर टांगकर हाथ से पंप करने वाली स्प्रे मशीन, छोटे-बीच के खेत के लिए।",
+   "samasya": "दवाई छिड़काव",
+   "istemal": "उपयोग के बाद साफ पानी से धोकर रखें, नोज़ल बंद हो तो साफ करें।",
+   "savdhani": "दवाई भरते समय दस्ताने-मास्क पहनें, बच्चों से दूर रखें।",
+   "kaamEn": "पीठ पर टांगकर हाथ से पंप करने वाली स्प्रे मशीन, छोटे-बीच के खेत के लिए।",
+   "samasyaEn": "दवाई छिड़काव",
+   "istemalEn": "Wash with clean water after use; clean clogged nozzle.",
+   "savdhaniEn": "Wear gloves/mask while filling chemical; keep away from children."
+  },
+  "featured": true
+ },
+ {
   "name": "VNR Java 713 F1 Hybrid Okra Seeds",
   "hindi": "VNR जावा 713 भिंडी बीज",
   "category": "Vegetable Seeds",
@@ -375,34 +869,6 @@
   }
  },
  {
-  "name": "Indofil M-45 Mancozeb 75% WP",
-  "hindi": "इंडोफिल M-45 मैंकोज़ेब",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Tomato",
-   "Onion",
-   "Mustard"
-  ],
-  "brand": "Indofil",
-  "problem": "bimari",
-  "image": "/images/products/indofil.jpg",
-  "detail": {
-   "composition": "Mancozeb 75% WP",
-   "kaam": "स्पर्शीय (contact) फफूंदनाशक है — पत्तों पर सुरक्षा परत बनाकर फफूंद के बीजाणुओं को जमने से रोकता है। बीमारी आने से पहले बचाव में सबसे अच्छा काम करता है।",
-   "samasya": "झुलसा (पछेती/अगेती), पत्ती धब्बा और अन्य फफूंद रोगों से बचाव",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Contact protectant fungicide — forms a protective layer on leaves and stops fungal spores from establishing. Works best as prevention before disease appears.",
-   "samasyaEn": "Blight and leaf-spot fungal diseases (preventive)",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
   "name": "Uthane M-45 Mancozeb",
   "hindi": "यूथेन M-45 मैंकोज़ेब",
   "category": "Crop Protection",
@@ -430,118 +896,6 @@
   }
  },
  {
-  "name": "Syngenta Ridomil Gold Fungicide",
-  "hindi": "सिंजेंटा रिडोमिल गोल्ड",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Tomato",
-   "Onion",
-   "Cucumber"
-  ],
-  "brand": "Syngenta",
-  "problem": "bimari",
-  "image": "/images/products/ridomil-gold.jpg",
-  "detail": {
-   "composition": "Metalaxyl-M 4% + Mancozeb 64% WP",
-   "kaam": "दोहरा असर वाला फफूंदनाशक — अंदर से और बाहर से दोनों तरफ से फफूंद रोकता है। कोहरे-नमी के मौसम में झुलसा के लिए खास इस्तेमाल होता है।",
-   "samasya": "आलू-टमाटर का पछेती झुलसा, डाउनी मिल्ड्यू",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Dual-action fungicide working inside and on the surface of the leaf; widely used for late blight in foggy, humid weather.",
-   "samasyaEn": "Late blight of potato/tomato, downy mildew",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
-  "name": "Bayer Antracol Propineb 70% WP",
-  "hindi": "बायर एंट्राकोल",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Tomato",
-   "Chilli",
-   "Onion"
-  ],
-  "brand": "Bayer",
-  "problem": "bimari",
-  "image": "/images/products/antracol.jpg",
-  "detail": {
-   "composition": "Propineb 70% WP",
-   "kaam": "स्पर्शीय बचाव वाला फफूंदनाशक, पत्तों को झुलसा और धब्बा रोग से बचाता है। इसमें जिंक भी होता है जो पत्तों की हरियाली में मदद करता है।",
-   "samasya": "झुलसा, पत्ती धब्बा, फल सड़न से बचाव",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Contact protectant fungicide against blight and leaf spots; also supplies zinc for leaf greenness.",
-   "samasyaEn": "Blight, leaf spot and fruit rot prevention",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
-  "name": "UPL SAAF Carbendazim + Mancozeb",
-  "hindi": "UPL साफ",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Mustard",
-   "Tomato",
-   "Wheat"
-  ],
-  "brand": "UPL",
-  "problem": "bimari",
-  "image": "/images/products/saaf.jpg",
-  "detail": {
-   "composition": "Mancozeb 75% WP",
-   "kaam": "स्पर्शीय (contact) फफूंदनाशक है — पत्तों पर सुरक्षा परत बनाकर फफूंद के बीजाणुओं को जमने से रोकता है। बीमारी आने से पहले बचाव में सबसे अच्छा काम करता है।",
-   "samasya": "झुलसा (पछेती/अगेती), पत्ती धब्बा और अन्य फफूंद रोगों से बचाव",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Contact protectant fungicide — forms a protective layer on leaves and stops fungal spores from establishing. Works best as prevention before disease appears.",
-   "samasyaEn": "Blight and leaf-spot fungal diseases (preventive)",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
-  "name": "BASF Bavistin Carbendazim 50% WP",
-  "hindi": "BASF बाविस्टिन",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Wheat",
-   "Paddy",
-   "Vegetables"
-  ],
-  "brand": "BASF",
-  "problem": "bimari",
-  "image": "/images/products/bavistin.jpg",
-  "detail": {
-   "composition": "Carbendazim 50% WP",
-   "kaam": "पौधे के अंदर जाने वाला (systemic) फफूंदनाशक — जड़ सड़न, उकठा और पत्ती रोगों में काम आता है, बीज उपचार में भी इस्तेमाल होता है।",
-   "samasya": "उकठा (wilt), जड़/तना सड़न, पत्ती धब्बा",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Systemic fungicide absorbed by the plant; also used for seed treatment.",
-   "samasyaEn": "Wilt, root/stem rot, leaf spots",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
   "name": "Tata Rallis TAQAT Captan + Hexaconazole",
   "hindi": "टाटा रैलिस ताकत",
   "category": "Crop Protection",
@@ -564,33 +918,6 @@
    "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
    "kaamEn": "Combination fungicide giving contact protection plus systemic action.",
    "samasyaEn": "Blight, leaf spot and sheath blight",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
-  "name": "Blue Copper Fungicide",
-  "hindi": "ब्लू कॉपर फफूंदनाशक",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Tomato",
-   "Chilli"
-  ],
-  "brand": "Indofil",
-  "problem": "bimari",
-  "image": "/images/products/blue-copper.jpg",
-  "detail": {
-   "composition": "Copper Oxychloride 50% WP",
-   "kaam": "तांबा आधारित स्पर्शीय फफूंदनाशक — फफूंद और कुछ जीवाणु (bacterial) रोगों से बचाव करता है।",
-   "samasya": "झुलसा, पत्ती धब्बा, जीवाणु रोग से बचाव",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Copper-based contact fungicide protecting against fungal and some bacterial diseases.",
-   "samasyaEn": "Blight, leaf spot, bacterial disease prevention",
    "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
    "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
   }
@@ -1135,57 +1462,6 @@
   }
  },
  {
-  "name": "Bhagam Bhag Wild Boar Repellent",
-  "hindi": "भागम भाग",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Field Crops"
-  ],
-  "brand": "",
-  "problem": "keeda",
-  "image": "/images/products/bhagam-bhag.jpg",
-  "detail": {
-   "composition": "Wild boar repellent (गंध आधारित)",
-   "kaam": "जंगली सूअर भगाने वाला उत्पाद — गंध से सूअर खेत से दूर रहता है। फसल पर ज़हर नहीं, सिर्फ भगाना है।",
-   "samasya": "जंगली सूअर से फसल बचाव",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Odour-based wild boar repellent; keeps boars away without poison on the crop.",
-   "samasyaEn": "Wild boar damage protection",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
-  "name": "Dhanuka KAISER Sulfosulfuron 75% WG",
-  "hindi": "धानुका कैसर",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Wheat",
-  "cropHindi": "गेहूं",
-  "crops": [
-   "Wheat"
-  ],
-  "brand": "Dhanuka",
-  "problem": "kharpatwar",
-  "image": "/images/products/kaiser.jpg",
-  "detail": {
-   "composition": "Sulfosulfuron 75% WG",
-   "kaam": "गेहूं का चुनिंदा खरपतवारनाशक — मंडूसी (गुल्ली डंडा) और चौड़ी पत्ती वाले खरपतवार मारता है, गेहूं को नुकसान नहीं।",
-   "samasya": "मंडूसी, जंगली जई, बथुआ आदि खरपतवार",
-   "istemal": "खरपतवार की सही अवस्था पर, नमी वाली मिट्टी में छिड़काव करें। फ्लैट-फैन नोज़ल और पर्याप्त पानी रखें ताकि दवाई एकसमान पड़े।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Selective wheat herbicide killing Phalaris and broadleaf weeds without harming wheat.",
-   "samasyaEn": "Phalaris minor, wild oat, broadleaf weeds",
-   "istemalEn": "Spray at correct weed stage on moist soil with flat-fan nozzle and enough water for uniform coverage.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
   "name": "UPL Avtaar Herbicide",
   "hindi": "UPL अवतार",
   "category": "Crop Protection",
@@ -1339,33 +1615,6 @@
   }
  },
  {
-  "name": "BASF Lihocin Chlormequat Chloride",
-  "hindi": "BASF लिहोसिन",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Wheat",
-   "Vegetables"
-  ],
-  "brand": "BASF",
-  "problem": "poshan",
-  "image": "/images/products/lihocin.jpg",
-  "detail": {
-   "composition": "Chlormequat Chloride 50% SL",
-   "kaam": "पौधे की बेकार बढ़वार रोककर तना मजबूत करने वाला वृद्धि नियामक — आलू-गेहूं में गिरने से बचाव।",
-   "samasya": "अधिक बढ़वार, फसल गिरना (lodging)",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Growth regulator checking excess vegetative growth and lodging.",
-   "samasyaEn": "Excess growth, lodging",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
   "name": "Bayer Ethrel Ethephon Growth Regulator",
   "hindi": "बायर इथ्रेल",
   "category": "Crop Protection",
@@ -1418,31 +1667,6 @@
   }
  },
  {
-  "name": "Coromandel Gromor Nano DAP",
-  "hindi": "कोरोमंडल ग्रोमोर नैनो डीएपी",
-  "category": "Fertilizers",
-  "categoryHindi": "खाद / उर्वरक",
-  "crop": "Field Crops",
-  "cropHindi": "खेत फसलें",
-  "crops": [
-   "Field Crops"
-  ],
-  "brand": "Coromandel",
-  "problem": "poshan",
-  "image": "/images/products/gromor.jpg",
-  "detail": {
-   "composition": "Nano DAP (तरल N+P)",
-   "kaam": "बीज उपचार और छिड़काव से फॉस्फोरस-नाइट्रोजन देने वाला तरल उर्वरक।",
-   "samasya": "जड़ की कमजोरी, फॉस्फोरस कमी",
-   "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
-   "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
-   "kaamEn": "Liquid N+P for seed treatment and foliar spray.",
-   "samasyaEn": "Weak roots, phosphorus deficiency",
-   "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
-   "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
-  }
- },
- {
   "name": "Aries FertiMAX HD NPK",
   "hindi": "एरीज फर्टीमैक्स HD NPK",
   "category": "Fertilizers",
@@ -1463,59 +1687,6 @@
    "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
    "kaamEn": "Balanced fertilizer giving N, P and K together.",
    "samasyaEn": "Balanced nutrition deficiency",
-   "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
-   "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
-  }
- },
- {
-  "name": "PI Biovita X Granules",
-  "hindi": "PI बायोविटा X दानेदार",
-  "category": "Fertilizers",
-  "categoryHindi": "खाद / उर्वरक",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Vegetables",
-   "Field Crops"
-  ],
-  "brand": "PI Industries",
-  "problem": "poshan",
-  "image": "/images/products/biovita-x.jpg",
-  "detail": {
-   "composition": "Seaweed / Amino Acid Biostimulant",
-   "kaam": "फसल की बढ़वार, फूल-फल और तनाव सहनशीलता बढ़ाने वाला जैव-उत्तेजक (खाद का विकल्प नहीं, साथ में काम करता है)।",
-   "samasya": "कमजोर बढ़वार, मौसम का तनाव, कम फूल-फल",
-   "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
-   "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
-   "kaamEn": "Biostimulant improving growth, flowering and stress tolerance (works with fertilizer, not instead of it).",
-   "samasyaEn": "Weak growth, weather stress, poor flowering",
-   "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
-   "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
-  }
- },
- {
-  "name": "Black++ Gold Humic 98% WSG",
-  "hindi": "ब्लैक++ गोल्ड ह्यूमिक",
-  "category": "Fertilizers",
-  "categoryHindi": "खाद / उर्वरक",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Vegetables"
-  ],
-  "brand": "",
-  "problem": "poshan",
-  "image": "/images/products/black-gold.jpg",
-  "detail": {
-   "composition": "Humic Acid 98% WSG",
-   "kaam": "मिट्टी में डालने से जड़ बढ़ती है और खाद का असर बेहतर मिलता है।",
-   "samasya": "कमजोर जड़, खाद का कम असर",
-   "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
-   "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
-   "kaamEn": "Soil-applied humic acid improving roots and fertilizer efficiency.",
-   "samasyaEn": "Weak roots, poor fertilizer response",
    "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
    "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
   }
@@ -1697,29 +1868,6 @@
    "samasyaEn": "सूक्ष्म तत्व कमी",
    "istemalEn": "Apply in soil or as spray at label dose, on deficiency symptoms or at sowing.",
    "savdhaniEn": "Micronutrients harm in excess — do not exceed label dose."
-  }
- },
- {
-  "name": "Hymatic Knapsack Sprayer 16L",
-  "hindi": "हाइमैटिक नैपसैक स्प्रेयर 16L",
-  "category": "Spray Machines & Tools",
-  "categoryHindi": "स्प्रे मशीन / औजार",
-  "crop": "",
-  "cropHindi": "",
-  "crops": [],
-  "brand": "Hymatic",
-  "problem": "spray",
-  "image": "/images/products/hymatic.jpg",
-  "detail": {
-   "composition": "Knapsack Sprayer 16L",
-   "kaam": "पीठ पर टांगकर हाथ से पंप करने वाली स्प्रे मशीन, छोटे-बीच के खेत के लिए।",
-   "samasya": "दवाई छिड़काव",
-   "istemal": "उपयोग के बाद साफ पानी से धोकर रखें, नोज़ल बंद हो तो साफ करें।",
-   "savdhani": "दवाई भरते समय दस्ताने-मास्क पहनें, बच्चों से दूर रखें।",
-   "kaamEn": "पीठ पर टांगकर हाथ से पंप करने वाली स्प्रे मशीन, छोटे-बीच के खेत के लिए।",
-   "samasyaEn": "दवाई छिड़काव",
-   "istemalEn": "Wash with clean water after use; clean clogged nozzle.",
-   "savdhaniEn": "Wear gloves/mask while filling chemical; keep away from children."
   }
  },
  {
@@ -4795,32 +4943,6 @@
   }
  },
  {
-  "name": "Bayer Aliette Fungicide",
-  "hindi": "बायर एलियेट",
-  "category": "Crop Protection",
-  "categoryHindi": "फसल सुरक्षा / दवाई",
-  "crop": "Potato",
-  "cropHindi": "आलू",
-  "crops": [
-   "Potato",
-   "Cucumber",
-   "Tomato"
-  ],
-  "brand": "Bayer",
-  "problem": "bimari",
-  "detail": {
-   "composition": "Fosetyl-Aluminium 80% WP",
-   "kaam": "पौधे की रोग-रोक शक्ति बढ़ाने वाला फफूंदनाशक, जड़ और तना सड़न में काम आता है।",
-   "samasya": "जड़ सड़न, तना सड़न, डाउनी मिल्ड्यू",
-   "istemal": "समस्या दिखने की शुरुआत में छिड़काव करें, पत्तों के दोनों तरफ फुहार पहुंचाएं। सुबह/शाम छिड़काव बेहतर, तेज हवा-धूप में न करें।",
-   "savdhani": "मात्रा लेबल के हिसाब से ही रखें — अंदाज़ से न डालें। दस्ताने-मास्क पहनें, कटाई से पहले का अंतराल (PHI) मानें, मधुमक्खियों के समय (फूल पर) छिड़काव से बचें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Fungicide that also boosts plant defence; used for root and stem rots.",
-   "samasyaEn": "Root rot, stem rot, downy mildew",
-   "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
-   "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
   "name": "Syngenta Amistar Fungicide",
   "hindi": "सिंजेंटा एमिस्टार",
   "category": "Crop Protection",
@@ -7492,7 +7614,8 @@
    "samasyaEn": "बड़े क्षेत्र में छिड़काव",
    "istemalEn": "Wash with clean water after use; clean clogged nozzle.",
    "savdhaniEn": "Wear gloves/mask while filling chemical; keep away from children."
-  }
+  },
+  "image": "/images/products/gr-agro-power-sprayer.jpg"
  },
  {
   "name": "Hand Compression Sprayer",
