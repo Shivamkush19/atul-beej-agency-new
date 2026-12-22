@@ -62,6 +62,7 @@ type Product = {
   brand?: string;
   crops?: string[];
   problem?: string;
+  detail?: { composition:string; kaam:string; samasya:string; istemal:string; savdhani:string; kaamEn:string; samasyaEn:string; istemalEn:string; savdhaniEn:string };
 };
 
 const products: Product[] = [
@@ -242,7 +243,7 @@ const packImages: Record<string, string> = {
   'Gromor Nano DAP': '/images/products/gromor.jpg',
 };
 
-const catalogProducts: Product[] = (catalogData as Array<{name:string;hindi:string;category:string;categoryHindi:string;crop:string;cropHindi:string;image?:string;brand?:string;crops?:string[];problem?:string}>)
+const catalogProducts: Product[] = (catalogData as Array<{name:string;hindi:string;category:string;categoryHindi:string;crop:string;cropHindi:string;image?:string;brand?:string;crops?:string[];problem?:string;detail?:Product['detail']}>)
   .filter((item) => !products.some((p) => p.name.toLowerCase() === item.name.toLowerCase()))
   .map((item) => ({
     ...item,
@@ -253,7 +254,7 @@ const catalogProducts: Product[] = (catalogData as Array<{name:string;hindi:stri
     message: `Mujhe ${item.name} ka rate aur availability janna hai.`,
     messageHindi: `मुझे ${item.hindi} का रेट और उपलब्धता जाननी है।`,
   }));
-const allProducts: Product[] = [...products, ...catalogProducts];
+const allProducts: Product[] = [...products.map(p=>({...p,detail:p.detail??{composition:p.brand||p.category,kaam:p.descriptionHindi,samasya:p.cropHindi+' की फसल के लिए',istemal:'पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।',savdhani:'मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।',kaamEn:p.description,samasyaEn:'For '+p.crop+' crop',istemalEn:'Use as per pack directions and shop advice.',savdhaniEn:'Follow label dose; WhatsApp the shop for exact guidance.'}})), ...catalogProducts];
 
 const brands = [
   { name: 'Bayer', mark: 'B', tone: 'bayer' },
@@ -916,10 +917,18 @@ function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Pr
             <SectionKicker>{lang === 'en' ? product.category : product.categoryHindi}</SectionKicker>
             <h1>{lang === 'en' ? product.name : product.hindi}</h1>
             {lang === 'en' && <p className="detail-hindi-name">{product.hindi}</p>}
-            <p className="detail-description">{details}</p>
+            <p className="detail-description">{product.detail ? (lang==='en'?product.detail.kaamEn:product.detail.kaam) : details}</p>
+            {product.detail && <div className="detail-sections">
+              <div className="detail-sec"><h3>{lang==='en'?'What problem it solves':'किस समस्या में काम आता है'}</h3><p>{lang==='en'?product.detail.samasyaEn:product.detail.samasya}</p></div>
+              <div className="detail-sec"><h3>{lang==='en'?'For which crop':'किस फसल के लिए'}</h3><p>{lang==='en'?(product.crops?.join(', ')||product.crop):product.cropHindi}</p></div>
+              <div className="detail-sec"><h3>{lang==='en'?'Composition / type':'इसमें क्या है (Composition)'}</h3><p>{product.detail.composition}</p></div>
+              <div className="detail-sec"><h3>{lang==='en'?'How & when to use':'इस्तेमाल कब और कैसे करें'}</h3><p>{lang==='en'?product.detail.istemalEn:product.detail.istemal}</p></div>
+              <div className="detail-sec detail-warn"><h3>{lang==='en'?'Caution':'सावधानी'}</h3><p>{lang==='en'?product.detail.savdhaniEn:product.detail.savdhani}</p></div>
+            </div>}
             <dl className="detail-facts">
               <div><dt>{lang === 'en' ? 'Category' : 'श्रेणी'}</dt><dd>{lang === 'en' ? product.category : product.categoryHindi}</dd></div>
               <div><dt>{lang === 'en' ? 'Crop / use' : 'फसल / उपयोग'}</dt><dd>{lang === 'en' ? product.crop : product.cropHindi}</dd></div>
+              {product.brand && <div><dt>{lang === 'en' ? 'Company / brand' : 'कंपनी / ब्रांड'}</dt><dd>{product.brand}</dd></div>}
               <div><dt>{lang === 'en' ? 'Pack and availability' : 'पैक और उपलब्धता'}</dt><dd>{lang === 'en' ? 'Please confirm with the shop' : 'दुकान से पुष्टि करें'}</dd></div>
             </dl>
             <p className="detail-label-note">{lang === 'en' ? 'Follow the instructions on the original product label. Ask the shop to confirm current product details.' : 'उत्पाद के पैक पर दिए निर्देशों का पालन करें। जानकारी के लिए दुकान से संपर्क करें।'}</p>
