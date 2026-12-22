@@ -62,6 +62,7 @@ type Product = {
   brand?: string;
   crops?: string[];
   problem?: string;
+  featured?: boolean;
   detail?: { composition:string; kaam:string; samasya:string; istemal:string; savdhani:string; kaamEn:string; samasyaEn:string; istemalEn:string; savdhaniEn:string };
 };
 
@@ -321,7 +322,7 @@ function seasonalProducts(): Product[] {
     return [...named, ...rest];
   };
   const groups = [
-    pick('Potato','bimari',['indofil m-45','ridomil gold','antracol','sAAF'.toLowerCase(),'uthane','taqat','blue copper']),
+    pick('Potato','bimari',['indofil m-45','ridomil gold','antracol','saaf','aliette','krilaxyl','kvistin','bavistin','blue copper','uthane','taqat']),
     pick('Mustard','keeda',['confidor','tafgor','alika','asataf','dominant','osheen','neem oil 1500']),
     pick('Wheat','kharpatwar',['kaiser','avtaar','axel-350','sacrip','2,4-d']),
   ];
@@ -410,8 +411,9 @@ function EnquiryLink({ children, message, className = '' }: { children: ReactNod
 function Hero({ lang, onCategory }: { lang: Lang; onCategory: (c: string) => void }) {
   const [slide, setSlide] = useState(0);
   const slides = [
-    { img:'/images/banners/banner-protection.jpg', alt:'Potato, mustard and wheat crop protection medicines', altHi:'आलू, सरसो और गेहूं की फसल सुरक्षा दवाई', caption:'Season ki dawai — आलू · सरसो · गेहूं', captionHi:'अभी सीजन की दवाई — आलू · सरसो · गेहूं', cat:'Crop Protection' },
-    { img:'/images/banners/banner-tools.jpg', alt:'Tools and equipment', altHi:'औज़ार और स्प्रे मशीन', caption:'Tools & Equipment — Shop Now', captionHi:'स्प्रे मशीन और औज़ार — अभी देखें', cat:'Spray Machines & Tools' },
+    { img:'/images/banners/hero-banner-aalu.jpg', alt:'Potato late blight protection — Indofil, Antracol, SAAF, Biovita X', altHi:'आलू झुलसा से बचाव — इंडोफिल, एंट्राकोल, साफ, बायोविटा', caption:'Aalu jhulsa se bachav — abhi kharidein', captionHi:'आलू झुलसा से बचाव — अभी खरीदें', cat:'Crop Protection' },
+    { img:'/images/banners/hero-banner-spray.jpg', alt:'Spray machines — battery, power and mechanical', altHi:'स्प्रे मशीन — बैटरी, पावर, मैकेनिकल', caption:'Spray Machine — rate poochhein', captionHi:'स्प्रे मशीन — रेट पूछें', cat:'Spray Machines & Tools' },
+    { img:'/images/banners/hero-banner-year-end-sale.jpg', alt:'Year end sale — seeds, fertilizer, medicine, spray machine', altHi:'साल के अंत की सेल — बीज, खाद, दवाई, स्प्रे मशीन', caption:'Year End Sale — abhi order karein', captionHi:'साल के अंत की सेल — अभी ऑर्डर करें', cat:'Crop Protection' },
     { img:'/images/banners/banner-seeds.jpg', alt:'Premium hybrid vegetable seeds', altHi:'प्रीमियम हाइब्रिड सब्जी बीज', caption:'Premium Hybrid Seeds — Shop Now', captionHi:'प्रीमियम हाइब्रिड सब्जी बीज — अभी खरीदें', cat:'Vegetable Seeds' },
   ];
   useEffect(()=>{ const t=setInterval(()=>setSlide(v=>(v+1)%slides.length),4500); return ()=>clearInterval(t); },[]);
@@ -788,6 +790,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
   const visibleProducts = [...filtered].sort((a,b)=>{
     if (sort==='name') return a.name.localeCompare(b.name);
     if (sort==='category') return a.category.localeCompare(b.category)||a.name.localeCompare(b.name);
+    const fd = (b.featured?1:0)-(a.featured?1:0); if (fd) return fd;
     // December season: dawai/khaad before beej, especially aalu/sarso/gehu.
     const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
     const seasonCrop = (p:Product)=>productCrops(p).some(c=>SEASON_CROPS.includes(c))?0:1;
@@ -1157,8 +1160,8 @@ export default function App() {
           <CategoryTiles lang={lang} category={category} onCategory={setCategory} />
           <ShopBy lang={lang} setCrop={setCrop} setProblem={setProblem} />
           <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा दवाई" items={allProducts.filter(p=>p.category==='Crop Protection').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
-          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={seasonalProducts().slice(0,14)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
-          <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
+          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={[...allProducts.filter(p=>p.featured),...seasonalProducts().filter(p=>!p.featured)].slice(0,16)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
+          <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort((a,b)=>((b.featured?1:0)-(a.featured?1:0))||((b.image?1:0)-(a.image?1:0))).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
           <BrandsRail lang={lang} setQuery={setQuery} />
           <FasalSalah lang={lang} />
           <ProductsSection lang={lang} query={query} setQuery={setQuery} category={category} setCategory={setCategory} crop={crop} setCrop={setCrop} problem={problem} setProblem={setProblem} cart={cart} onAdd={addToCart} onQty={setQty} />
