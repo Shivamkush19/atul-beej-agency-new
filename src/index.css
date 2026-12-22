@@ -937,3 +937,14 @@ img{max-width:100%}
 .account-logout{margin:12px auto 4px;display:flex;align-items:center;gap:7px;background:none;border:0;color:#b42318;font:inherit;font-weight:800;cursor:pointer;padding:10px 14px}
 .form-success{background:#e7f6e9;color:#14532d;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px}
 @media(max-width:560px){.header-account{padding:4px 9px 4px 4px;max-width:112px}.header-account .farmer-first-name{display:block;font-size:12.5px}.farmer-avatar{width:24px;height:24px;font-size:13px}.account-details div{grid-template-columns:38% 62%;padding:10px 11px}}
+
+/* 2026-12-22 small-issue fixes */
+.chat-fab{z-index:80}
+.chat-panel{z-index:85}
+.product-card h3 .product-name-link{display:block;position:relative;z-index:2;color:inherit;text-decoration:none;cursor:pointer;padding:2px 0}
+.product-card h3 .product-name-link:active{color:#128c3c}
+.product-enquire{white-space:normal;text-align:center;line-height:1.25;min-height:42px}
+.product-enquire svg{flex:0 0 auto}
+.product-enquire span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word}
+.product-rate{overflow-wrap:break-word}
+@media(max-width:560px){.product-enquire{font-size:11px;padding:8px 5px;gap:5px}}
