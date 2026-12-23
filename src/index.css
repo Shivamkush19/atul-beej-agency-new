@@ -964,3 +964,8 @@ img{max-width:100%}
  .product-card .product-image{height:192px}
  .product-card:nth-child(n) .product-image img{padding:3px}
 }
+
+/* 2026-12-23: zoom each pack photo by its own white margin so small packs fill the card */
+.product-card .product-image img{transform:scale(var(--img-scale,1))}
+.product-card:hover .product-image img{transform:scale(calc(var(--img-scale,1) * 1.03))}
+@media(min-width:761px){.product-card .product-image{height:248px}}

@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import catalogData from './catalog.json';
+import imageScales from './image-scales.json';
+
+const IMAGE_SCALES: Record<string, number> = imageScales;
 import {
   ArrowDownRight,
   ArrowRight,
@@ -713,7 +716,7 @@ function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Pro
   return (
     <article className="product-card">
       <a className="product-image" href={`#product/${productSlug(product)}`} aria-label={product.name}>
-        {product.image ? <img src={product.image} alt={product.alt} loading="lazy" decoding="async" /> : <div className="product-placeholder"><Sprout size={30} /><strong>{product.brand || (lang==='en'?product.category:product.categoryHindi)}</strong><span>{lang==='en'?'Photo on WhatsApp':'फोटो WhatsApp पर'}</span></div>}
+        {product.image ? <img src={product.image} alt={product.alt} loading="lazy" decoding="async" style={{ '--img-scale': IMAGE_SCALES[product.image] ?? 1 } as CSSProperties} /> : <div className="product-placeholder"><Sprout size={30} /><strong>{product.brand || (lang==='en'?product.category:product.categoryHindi)}</strong><span>{lang==='en'?'Photo on WhatsApp':'फोटो WhatsApp पर'}</span></div>}
       </a>
       <div className="product-card-body">
         <h3><a className="product-name-link" href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
