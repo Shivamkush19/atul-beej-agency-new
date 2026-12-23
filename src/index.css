@@ -948,3 +948,11 @@ img{max-width:100%}
 .product-enquire span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word}
 .product-rate{overflow-wrap:break-word}
 @media(max-width:560px){.product-enquire{font-size:11px;padding:8px 5px;gap:5px}}
+
+/* Add-to-cart feedback: cart opens only from cart icon/button */
+.added-toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:120;display:flex;align-items:center;gap:9px;max-width:min(94vw,560px);background:#12351f;color:#fff;border-radius:999px;padding:10px 12px 10px 16px;box-shadow:0 16px 36px rgba(10,45,25,.38);font-size:13.5px;font-weight:700;animation:addedToastIn .22s ease}
+.added-toast svg{flex:0 0 auto;color:#7ee2a0}
+.added-toast span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.added-toast button{flex:0 0 auto;border:0;border-radius:999px;background:#fff;color:#12351f;font:inherit;font-size:13px;font-weight:900;padding:8px 12px;cursor:pointer}
+@keyframes addedToastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(min-width:761px){.added-toast{bottom:28px}}

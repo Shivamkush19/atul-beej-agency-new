@@ -43,8 +43,10 @@ import {
   Pencil,
 } from 'lucide-react';
 
-const WHATSAPP = '918630883629';
+const WHATSAPP = '919758864035';
+const WHATSAPP_DISPLAY = '9758864035';
 const PHONE = '918630883629';
+const PHONE_DISPLAY = '8630883629';
 const MAPS = 'https://maps.app.goo.gl/JD3uxwWw1GaZF4Jt6';
 const EMAIL = 'atulbeejagency@gmail.com';
 const SUPABASE_URL = 'https://yqxieivyamajhwohrfvl.supabase.co';
@@ -577,7 +579,7 @@ function MenuDrawer({ lang, open, onClose, onAction, onBrand }: { lang: Lang; op
           <div>
             <strong>{lang === 'en' ? 'Atul Beej Agency' : 'अतुल बीज एजेंसी'}</strong>
             <span>{lang === 'en' ? 'Kathfori, Firozabad, UP 283142' : 'कठफोरी, फिरोजाबाद, UP 283142'}</span>
-            <a href={callLink()}>8630883629</a>
+            <a href={callLink()}>{PHONE_DISPLAY}</a>
           </div>
         </div>
         <div className="menu-contact-row">
@@ -593,7 +595,7 @@ function TrustStrip({ lang }: { lang: Lang }) {
   const items = [
     [<Star size={20} />, lang === 'en' ? '4.9★ Google rating' : '4.9★ Google रेटिंग', lang === 'en' ? 'Kathfori shop listing' : 'कठफोरी दुकान लिस्टिंग'],
     [<Truck size={20} />, lang === 'en' ? 'All India delivery' : 'All India delivery', lang === 'en' ? 'Small or big farmer, for everyone' : 'छोटे-बड़े सब किसानों के लिए'],
-    [<MessageCircle size={20} />, lang === 'en' ? 'Order on WhatsApp' : 'WhatsApp पर ऑर्डर', '8630883629'],
+    [<MessageCircle size={20} />, lang === 'en' ? 'Order on WhatsApp' : 'WhatsApp पर ऑर्डर', WHATSAPP_DISPLAY],
     [<BadgeCheck size={20} />, lang === 'en' ? 'Rate confirmed first' : 'पहले रेट पक्का', lang === 'en' ? 'Rate & delivery confirmed on WhatsApp' : 'रेट और डिलीवरी WhatsApp पर पक्की'],
   ];
   return <section className="trust-strip" aria-label={lang === 'en' ? 'Why farmers trust us' : 'किसान हम पर भरोसा क्यों करें'}><div className="trust-strip-inner">{items.map(([icon, title, sub], i) => <div className="trust-item" key={i}><span className="trust-icon">{icon}</span><span><strong>{title}</strong><small>{sub}</small></span></div>)}</div></section>;
@@ -602,11 +604,11 @@ function TrustStrip({ lang }: { lang: Lang }) {
 function HowToOrder({ lang }: { lang: Lang }) {
   const steps = lang === 'en' ? [
     ['Choose products', 'Search or browse by category, crop or problem. Add to cart.'],
-    ['Send on WhatsApp', 'Your cart list reaches us on 8630883629 with your name, village and PIN code.'],
+    ['Send on WhatsApp', 'Your cart list reaches us on 9758864035 with your name, village and PIN code.'],
     ['Confirm, then dispatch', 'We confirm rate, availability and delivery details first on WhatsApp.'],
   ] : [
     ['उत्पाद चुनें', 'श्रेणी, फसल या समस्या के हिसाब से खोजें और कार्ट में डालें।'],
-    ['WhatsApp पर भेजें', 'आपकी सूची नाम, गांव और PIN code के साथ 8630883629 पर आ जाएगी।'],
+    ['WhatsApp पर भेजें', 'आपकी सूची नाम, गांव और PIN code के साथ 9758864035 पर आ जाएगी।'],
     ['पक्का करके भेजेंगे', 'पहले रेट, उपलब्धता और डिलीवरी WhatsApp पर पक्की होगी।'],
   ];
   return (
@@ -621,13 +623,13 @@ function HowToOrder({ lang }: { lang: Lang }) {
 
 function FaqSection({ lang }: { lang: Lang }) {
   const faqs = lang === 'en' ? [
-    ['How do I know the rate?', 'Rates are not listed on the website. Tap WhatsApp on any product or send your cart — we will confirm the current rate on 8630883629.'],
+    ['How do I know the rate?', 'Rates are not listed on the website. Add products to your cart and send the cart on WhatsApp — we will confirm the current rate on 9758864035.'],
     ['Do you deliver outside Firozabad?', 'Yes, All India delivery is available for small and big farmers. Delivery details are confirmed on WhatsApp before dispatch.'],
     ['How do I place an order?', 'Add products to the cart and send the list on WhatsApp. Rate, availability and delivery are confirmed first on WhatsApp.'],
     ['My crop has a problem. What should I do?', 'Use Fasal Salah: send a clear crop photo with your village and crop name on WhatsApp, and we will guide you.'],
     ['Where is the shop?', 'Atul Beej Agency, Agra–Etawah Highway Road, Kathfori, Firozabad, Uttar Pradesh 283142. Call 8630883629 before visiting.'],
   ] : [
-    ['रेट कैसे पता चलेगा?', 'वेबसाइट पर रेट नहीं लिखा है। किसी भी उत्पाद पर WhatsApp दबाएं या कार्ट भेजें — 8630883629 पर मौजूदा रेट पक्का बता देंगे।'],
+    ['रेट कैसे पता चलेगा?', 'वेबसाइट पर रेट नहीं लिखा है। उत्पाद कार्ट में डालकर WhatsApp पर भेजें — 9758864035 पर मौजूदा रेट पक्का बता देंगे।'],
     ['क्या फिरोजाबाद से बाहर डिलीवरी होती है?', 'हां, All India delivery है — छोटे-बड़े सब किसानों के लिए। डिलीवरी की जानकारी भेजने से पहले WhatsApp पर पक्की होगी।'],
     ['ऑर्डर कैसे करें?', 'उत्पाद कार्ट में डालकर सूची WhatsApp पर भेजें। पहले रेट, उपलब्धता और डिलीवरी WhatsApp पर पक्की होगी।'],
     ['फसल में समस्या है, क्या करूं?', 'फसल सलाह का उपयोग करें: फसल की साफ फोटो गांव और फसल के नाम के साथ WhatsApp पर भेजें, हम सलाह देंगे।'],
@@ -716,7 +718,6 @@ function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Pro
       <div className="product-card-body">
         <span className="product-cat">{product.brand ? `${product.brand} · ` : ''}{lang === 'en' ? product.category : product.categoryHindi}</span>
         <h3><a className="product-name-link" href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
-        <p className="product-rate">{lang === 'en' ? 'Rate on WhatsApp' : 'रेट WhatsApp पर'} <span>· 8630883629</span></p>
         <div className="size-row">
           <label className="size-select">
             <span>{lang === 'en' ? 'Qty' : 'मात्रा'}</span>
@@ -728,7 +729,6 @@ function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Pro
         </div>
         {qty>0 ? <div className="qty-stepper"><button type="button" onClick={()=>onQty(product,qty-1)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
         : <button type="button" className="add-cart-btn" onClick={()=>onAdd(product,selQty)}><ShoppingCart size={16}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}</button>}
-        <EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="product-enquire"><MessageCircle size={15} /><span>{lang === 'en' ? 'WhatsApp par rate poochhein' : 'WhatsApp पर रेट पूछें'}</span></EnquiryLink>
       </div>
     </article>
   );
@@ -838,7 +838,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
         <div>
           <SectionKicker>{lang === 'en' ? 'Products at Atul Beej Agency' : 'अतुल बीज एजेंसी के उत्पाद'}</SectionKicker>
           <h2>{lang === 'en' ? <>For your field,<br /><em>all in one place.</em></> : <>बीज, खाद, दवाई और<br /><em>स्प्रे मशीन।</em></>}</h2>
-          <p className="products-intro">{lang === 'en' ? `${allProducts.length}+ products: vegetable seeds, watermelon, maize, fertilizers, crop protection and spray machines. Rate on WhatsApp.` : `${allProducts.length}+ उत्पाद: सब्जी बीज, तरबूज, मक्का, खाद, दवाई और स्प्रे मशीन। रेट WhatsApp पर पूछें।`}</p>
+          <p className="products-intro">{lang === 'en' ? `${allProducts.length}+ products: vegetable seeds, watermelon, maize, fertilizers, crop protection and spray machines.` : `${allProducts.length}+ उत्पाद: सब्जी बीज, तरबूज, मक्का, खाद, दवाई और स्प्रे मशीन।`}</p>
         </div>
         <div className="catalog-count" aria-live="polite"><strong>{visibleProducts.length}</strong><span>{lang === 'en' ? 'products' : 'उत्पाद'}</span></div>
       </div>
@@ -870,7 +870,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
       </div>
       {visibleProducts.length === 0 && <p className="catalog-empty">{lang === 'en' ? 'No products match. Ask on WhatsApp.' : 'कोई उत्पाद नहीं मिला। WhatsApp पर पूछें।'}</p>}
       {visible < visibleProducts.length && <div className="load-more"><button type="button" className="button button-dark" onClick={() => setVisible(visible + 48)}>{lang === 'en' ? 'Show more products' : 'और उत्पाद देखें'} ({visibleProducts.length - visible})</button></div>}
-      <p className="products-stock-note">{lang === 'en' ? 'Listings do not confirm stock. Rate and availability on WhatsApp: 8630883629.' : 'सूची स्टॉक की पुष्टि नहीं करती। रेट और उपलब्धता WhatsApp पर: 8630883629।'}</p>
+      <p className="products-stock-note">{lang === 'en' ? 'Listings do not confirm stock. Rate and availability will be confirmed when you order on WhatsApp: 9758864035.' : 'सूची स्टॉक की पुष्टि नहीं करती। रेट और उपलब्धता WhatsApp ऑर्डर पर पक्की होगी: 9758864035।'}</p>
     </section>
   );
 }
@@ -896,7 +896,7 @@ function CartDrawer({ lang, cart, open, onClose, onQty, onClear }: { lang:Lang; 
     {items.length===0 ? <div className="cart-empty"><ShoppingCart size={44}/><p>{lang==='en'?'Cart is empty. Add products first.':'कार्ट खाली है। पहले उत्पाद डालें।'}</p><button className="button button-dark" onClick={()=>{onClose();scrollProducts();}}>{lang==='en'?'See products':'उत्पाद देखें'}</button></div>
     : <><div className="cart-items">{items.map(({product,qty})=><div className="cart-item" key={product.name}>
         {product.image?<img src={product.image} alt=""/>:<span className="cart-ph"><Sprout size={22}/></span>}
-        <div className="cart-item-copy"><strong>{lang==='en'?product.name:product.hindi}</strong><small>{lang==='en'?product.category:product.categoryHindi} · {lang==='en'?'Rate on WhatsApp':'रेट WhatsApp पर'}</small>
+        <div className="cart-item-copy"><strong>{lang==='en'?product.name:product.hindi}</strong><small>{lang==='en'?product.category:product.categoryHindi}</small>
         <div className="qty-stepper small"><button onClick={()=>onQty(product,qty-1)}><Minus size={14}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1)}><Plus size={14}/></button></div></div>
         <button className="cart-remove" onClick={()=>onQty(product,0)} aria-label="Hatayein"><Trash2 size={17}/></button></div>)}</div>
       <div className="cart-form">
@@ -905,7 +905,7 @@ function CartDrawer({ lang, cart, open, onClose, onQty, onClear }: { lang:Lang; 
         <input value={pin} onChange={e=>setPin(e.target.value.replace(/\D/g,'').slice(0,6))} inputMode="numeric" placeholder={lang==='en'?'PIN code':'पिन कोड'} />
       </div>
       <p className="cart-note">{lang==='en'?'Rate, availability and delivery will be confirmed on WhatsApp before dispatch.':'रेट, उपलब्धता और डिलीवरी WhatsApp पर पक्की होगी, फिर सामान भेजा जाएगा।'}</p>
-      <a className="button cart-order-btn" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle size={18}/> {lang==='en'?'Order on WhatsApp':'WhatsApp पर ऑर्डर करें'} · 8630883629</a>
+      <a className="button cart-order-btn" href={waLink(msg)} target="_blank" rel="noreferrer"><MessageCircle size={18}/> {lang==='en'?'Order on WhatsApp':'WhatsApp पर ऑर्डर करें'} · {WHATSAPP_DISPLAY}</a>
       <button className="cart-clear" onClick={onClear}>{lang==='en'?'Clear cart':'कार्ट खाली करें'}</button></>}
   </aside></div>;
 }
@@ -969,7 +969,6 @@ function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Pr
               <div><dt>{lang === 'en' ? 'Pack and availability' : 'पैक और उपलब्धता'}</dt><dd>{lang === 'en' ? 'Please confirm with the shop' : 'दुकान से पुष्टि करें'}</dd></div>
             </dl>
             <p className="detail-label-note">{lang === 'en' ? 'Follow the instructions on the original product label. Ask the shop to confirm current product details.' : 'उत्पाद के पैक पर दिए निर्देशों का पालन करें। जानकारी के लिए दुकान से संपर्क करें।'}</p>
-            <p className="product-rate detail-rate">{lang==='en'?'Rate on WhatsApp':'रेट WhatsApp पर पूछें'} · 8630883629</p>
             <div className="detail-cart-row">
               {qty>0 ? <div className="qty-stepper"><button onClick={()=>onQty(product,qty-1)}><Minus size={16}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1)}><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
               : <button type="button" className="add-cart-btn detail-add" onClick={()=>onAdd(product)}><ShoppingCart size={17}/> {lang==='en'?'Add to cart':'कार्ट में डालें'}</button>}
@@ -1047,7 +1046,7 @@ function Footer({ lang }: { lang: Lang }) {
           <address className="footer-address"><MapPin size={14} /> {lang === 'en' ? 'Agra–Etawah Highway Road, Kathfori, Firozabad, UP 283142' : 'आगरा–इटावा हाईवे रोड, कठफोरी, फिरोजाबाद, UP 283142'}</address>
         </div>
         <div className="footer-column"><span className="footer-label">{lang === 'en' ? 'Navigate' : 'वेबसाइट पर जाएं'}</span><a href="#products">{lang === 'en' ? 'Product examples' : 'उत्पाद'}</a><a href="#brands">{lang === 'en' ? 'Brands' : 'ब्रांड'}</a><a href="#visit">{lang === 'en' ? 'Visit the shop' : 'दुकान का पता'}</a><a href="#how-to-order">{lang === 'en' ? 'How to order' : 'ऑर्डर कैसे करें'}</a><a href="#faq">{lang === 'en' ? 'Questions & Answers' : 'सवाल-जवाब'}</a></div>
-        <div className="footer-column"><span className="footer-label">{lang === 'en' ? 'Contact' : 'संपर्क'}</span><a href={callLink()}><Phone size={14} /> 8630883629</a><a href={waLink('I want to enquire about a farm product.')}><MessageCircle size={14} /> 8630883629 WhatsApp</a><a href={`mailto:${EMAIL}`}><Mail size={14} /> {EMAIL}</a></div>
+        <div className="footer-column"><span className="footer-label">{lang === 'en' ? 'Contact' : 'संपर्क'}</span><a href={callLink()}><Phone size={14} /> {PHONE_DISPLAY}</a><a href={waLink('I want to enquire about a farm product.')}><MessageCircle size={14} /> {WHATSAPP_DISPLAY} WhatsApp</a><a href={`mailto:${EMAIL}`}><Mail size={14} /> {EMAIL}</a></div>
       </div>
       <div className="footer-bottom"><span>{lang==='en'?'© Atul Beej Agency · Kathfori, Uttar Pradesh':'© अतुल बीज एजेंसी · कठफोरी, उत्तर प्रदेश'}</span><span>{lang === 'en' ? 'Product examples are not a live stock list.' : 'उत्पाद सूची मौजूदा स्टॉक की पुष्टि नहीं करती।'}</span></div>
     </footer>
@@ -1070,15 +1069,15 @@ function botAnswer(raw: string): ChatMsg {
   if (has('kharpatwar','खरपतवार','weed','gehu mein ghaas','गेहूं में घास'))
     return { from:'bot', text:'गेहूं में खरपतवार के लिए KAISER, Avtaar, Axel-350 जैसी दवाई चलती है। कौन-सी सही रहेगी, ये खरपतवार की किस्म और गेहूं की उम्र पर निर्भर करता है। नीचे गेहूं की खरपतवार दवाई देखो।', actionLabel:'गेहूं खरपतवार दवाई देखें', action:{crop:'Wheat',problem:'kharpatwar'}, whatsapp:'Namaste, mere gehu mein kharpatwar hai. Photo bhej raha hu, sahi dawai bata dijiye.' };
   if (has('rate','रेट','price','daam','दाम','kitne ka','कितने का','cost'))
-    return { from:'bot', text:'वेबसाइट पर रेट नहीं लिखा है, क्योंकि रेट बदलता रहता है। उत्पाद का नाम WhatsApp पर भेजो, मौजूदा रेट और उपलब्धता 8630883629 से पक्की बता देंगे।', whatsapp:'Namaste, mujhe product ka rate aur availability janna hai.' };
+    return { from:'bot', text:'वेबसाइट पर रेट नहीं लिखा है, क्योंकि रेट बदलता रहता है। उत्पाद का नाम WhatsApp पर भेजो, मौजूदा रेट और उपलब्धता 9758864035 से पक्की बता देंगे।', whatsapp:'Namaste, mujhe product ka rate aur availability janna hai.' };
   if (has('delivery','डिलीवरी','bhej','भेज','courier','transport','ghar tak'))
     return { from:'bot', text:'All India delivery है — छोटे-बड़े सब किसानों के लिए। नाम, गांव/शहर, PIN code और उत्पाद WhatsApp पर भेजो। भेजने से पहले रेट, उपलब्धता और डिलीवरी की जानकारी पक्की की जाएगी।', whatsapp:'Namaste, mujhe online order karna hai. Mera naam, gaon/shahar aur PIN code bhej raha hu.' };
   if (has('order','ऑर्डर','kaise kharid','कैसे खरीद','mangwana','मंगवाना'))
     return { from:'bot', text:'ऑर्डर आसान है: उत्पाद कार्ट में डालो, फिर WhatsApp पर सूची भेज दो। या सीधे उत्पाद का नाम WhatsApp कर दो। पहले रेट और उपलब्धता पक्की होगी, फिर सामान भेजा जाएगा।', actionLabel:'उत्पाद देखें', action:{}, whatsapp:'Namaste, mujhe order karna hai.' };
   if (has('address','पता','kahan','कहां','location','dukaan kaha','दुकान कह'))
-    return { from:'bot', text:'दुकान: अतुल बीज एजेंसी, आगरा–इटावा हाईवे रोड, कठफोरी, फिरोजाबाद, उत्तर प्रदेश 283142। फोन/WhatsApp: 8630883629।', whatsapp:'Namaste, mujhe dukaan ka rasta janna hai.' };
+    return { from:'bot', text:'दुकान: अतुल बीज एजेंसी, आगरा–इटावा हाईवे रोड, कठफोरी, फिरोजाबाद, उत्तर प्रदेश 283142। फोन: 8630883629 · WhatsApp: 9758864035।', whatsapp:'Namaste, mujhe dukaan ka rasta janna hai.' };
   if (has('timing','समय','khulti','खुलती','band','बंद','kab khul'))
-    return { from:'bot', text:'दुकान के समय की पक्की जानकारी के लिए 8630883629 पर कॉल या WhatsApp कर लो, ताकि आने पर इंतज़ार न करना पड़े।', whatsapp:'Namaste, dukaan kitne baje tak khuli hai?' };
+    return { from:'bot', text:'दुकान के समय की पक्की जानकारी के लिए 8630883629 पर कॉल या 9758864035 पर WhatsApp कर लो, ताकि आने पर इंतज़ार न करना पड़े।', whatsapp:'Namaste, dukaan kitne baje tak khuli hai?' };
   if (has('spray machine','स्प्रे मशीन','sprayer','pump','पंप'))
     return { from:'bot', text:'स्प्रे मशीन और नोज़ल नीचे देखो। बैटरी वाली या हाथ वाली — कौन-सी चाहिए, WhatsApp पर बता दो, रेट पक्का कर देंगे।', actionLabel:'स्प्रे मशीन देखें', action:{category:'Spray Machines & Tools'}, whatsapp:'Namaste, mujhe spray machine ka rate janna hai.' };
   if (has('aalu','आलू','potato'))
@@ -1115,7 +1114,7 @@ function FarmerChatbot({ lang, onAction }: { lang: Lang; onAction: (a: MenuActio
         {msgs.map((m,i)=><div key={i} className={`chat-msg ${m.from==='user'?'chat-user':'chat-bot'}`}>
           <p>{m.text}</p>
           {m.action && <button type="button" className="chat-action" onClick={()=>{onAction(m.action!);setOpen(false);}}>{m.actionLabel}</button>}
-          {m.whatsapp && <a className="chat-wa" href={waLink(m.whatsapp)} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp पर पूछें · 8630883629</a>}
+          {m.whatsapp && <a className="chat-wa" href={waLink(m.whatsapp)} target="_blank" rel="noreferrer"><MessageCircle size={15}/> WhatsApp पर पूछें · {WHATSAPP_DISPLAY}</a>}
         </div>)}
         <div ref={endRef}/>
       </div>
@@ -1193,7 +1192,7 @@ function FarmerSignup({ lang, open, onClose, farmer, onSave, onLogout }: { lang:
         </div>
         <label className="consent-check"><input name="consent" type="checkbox" defaultChecked={farmer?farmer.consent:false}/><span>{lang==='en'?'Send me offers, holiday wishes and weather information on WhatsApp.':'मुझे ऑफर, त्योहार की शुभकामनाएं और मौसम की जानकारी WhatsApp पर भेजें।'}</span></label>
         {status==='invalid-mobile' && <p className="form-error">{lang==='en'?'Mobile number must be 10 digits and start with 6, 7, 8 or 9.':'मोबाइल नंबर 10 अंकों का होना चाहिए और 6, 7, 8 या 9 से शुरू होना चाहिए।'}</p>}
-        {status==='error' && <p className="form-error">{lang==='en'?'Could not save right now. Check name/mobile, or WhatsApp us on 8630883629.':'अभी सेव नहीं हो पाया। नाम/मोबाइल जांचें, या 8630883629 पर WhatsApp करें।'}</p>}
+        {status==='error' && <p className="form-error">{lang==='en'?'Could not save right now. Check name/mobile, or WhatsApp us on 9758864035.':'अभी सेव नहीं हो पाया। नाम/मोबाइल जांचें, या 9758864035 पर WhatsApp करें।'}</p>}
         <button type="submit" className="button button-dark signup-submit" disabled={status==='sending'}>{farmer?<Pencil size={17}/>:<UserPlus size={17}/>} {status==='sending'?(lang==='en'?'Saving…':'सेव हो रहा है…'):(farmer?(lang==='en'?'Save details':'जानकारी सेव करें'):(lang==='en'?'Register':'पंजीकरण करें'))}</button>
         {farmer && <button type="button" className="account-logout" onClick={()=>setEditing(false)}>{lang==='en'?'Cancel':'रद्द करें'}</button>}
         <small className="signup-note">{lang==='en'?'Your number is only used for shop updates you agree to.':'आपका नंबर सिर्फ दुकान की जानकारी के लिए उपयोग होगा, जिस पर आप सहमत हैं।'}</small>
@@ -1227,6 +1226,8 @@ export default function App() {
   const [crop, setCrop] = useState('');
   const [problem, setProblem] = useState('');
   const [cartOpen, setCartOpen] = useState(false);
+  const [addedToast, setAddedToast] = useState('');
+  const toastTimer = useRef<number | undefined>(undefined);
   const [menuOpen, setMenuOpen] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
   const [farmer, setFarmer] = useState<FarmerProfile|null>(()=>loadFarmer());
@@ -1236,7 +1237,7 @@ export default function App() {
   useEffect(()=>{ localStorage.setItem('aba-cart', JSON.stringify(cart)); },[cart]);
   const cartCount = Object.values(cart).reduce((a,b)=>a+b,0);
   const setQty = (p:Product,q:number)=> setCart(prev=>{ const n={...prev}; const sl=productSlug(p); if(q<=0) delete n[sl]; else n[sl]=Math.min(q,99); return n; });
-  const addToCart = (p:Product,q=1)=>{ setQty(p,(cart[productSlug(p)]??0)+q); setCartOpen(true); };
+  const addToCart = (p:Product,q=1)=>{ setQty(p,(cart[productSlug(p)]??0)+q); setAddedToast(lang==='en'?`${p.name} added to cart`:`${p.hindi} कार्ट में डाल दिया`); window.clearTimeout(toastTimer.current); toastTimer.current=window.setTimeout(()=>setAddedToast(''),2600); };
   const menuAction = (a: MenuAction) => { setCategory(a.category ?? ''); setCrop(a.crop ?? ''); setProblem(a.problem ?? ''); setQuery(a.query ?? ''); setMenuOpen(false); if (window.location.hash.startsWith('#product/')) window.location.hash = '#products'; setTimeout(scrollProducts, 60); };
   const menuBrand = (b: string) => { setCategory(''); setCrop(''); setProblem(''); setQuery(b); setMenuOpen(false); if (window.location.hash.startsWith('#product/')) window.location.hash = '#products'; setTimeout(scrollProducts, 60); };
   useEffect(() => {
@@ -1296,6 +1297,7 @@ export default function App() {
       <BackToTop lang={lang} />
       <FarmerChatbot lang={lang} onAction={menuAction} />
       <FarmerSignup lang={lang} open={signupOpen} onClose={()=>setSignupOpen(false)} farmer={farmer} onSave={updateFarmer} onLogout={()=>updateFarmer(null)} />
+      {addedToast && !cartOpen && <div className="added-toast" role="status" aria-live="polite"><BadgeCheck size={19}/><span>{addedToast}</span><button type="button" onClick={()=>{setAddedToast('');setCartOpen(true);}}>{lang==='en'?`View cart (${cartCount})`:`कार्ट देखें (${cartCount})`}</button></div>}
       <CartDrawer lang={lang} cart={cart} open={cartOpen} onClose={()=>setCartOpen(false)} onQty={setQty} onClear={()=>setCart({})} />
     </div>
   );
