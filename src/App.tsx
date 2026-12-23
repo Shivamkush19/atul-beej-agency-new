@@ -716,7 +716,6 @@ function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Pro
         {product.image ? <img src={product.image} alt={product.alt} loading="lazy" decoding="async" /> : <div className="product-placeholder"><Sprout size={30} /><strong>{product.brand || (lang==='en'?product.category:product.categoryHindi)}</strong><span>{lang==='en'?'Photo on WhatsApp':'फोटो WhatsApp पर'}</span></div>}
       </a>
       <div className="product-card-body">
-        <span className="product-cat">{product.brand ? `${product.brand} · ` : ''}{lang === 'en' ? product.category : product.categoryHindi}</span>
         <h3><a className="product-name-link" href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
         <div className="size-row">
           <label className="size-select">
@@ -951,7 +950,6 @@ function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Pr
         <div className="product-detail-layout">
           <div className="detail-image">{product.image ? <img src={product.image} alt={product.alt} /> : <div className="product-placeholder detail-placeholder"><Sprout size={56} /><strong>{product.hindi}</strong><span>{product.categoryHindi}</span></div>}</div>
           <div className="detail-copy">
-            <SectionKicker>{lang === 'en' ? product.category : product.categoryHindi}</SectionKicker>
             <h1>{lang === 'en' ? product.name : product.hindi}</h1>
             {lang === 'en' && <p className="detail-hindi-name">{product.hindi}</p>}
             <p className="detail-description">{product.detail ? (lang==='en'?product.detail.kaamEn:product.detail.kaam) : details}</p>
