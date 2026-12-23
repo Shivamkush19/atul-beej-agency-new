@@ -737,7 +737,6 @@ body{background:#fff}
 .product-image img{object-fit:contain;padding:12px}
 .product-placeholder{height:100%}
 .product-card-body{padding:12px 13px 13px}
-.product-cat{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#128c3c}
 .product-card h3{font-size:15px;font-weight:700;line-height:1.32;min-height:40px;margin-top:5px}
 .product-rate{font-size:14px;color:#12351f;padding-top:8px}
 .product-rate span{color:#7a8b7e;font-weight:600;font-size:12px}
@@ -956,3 +955,12 @@ img{max-width:100%}
 .added-toast button{flex:0 0 auto;border:0;border-radius:999px;background:#fff;color:#12351f;font:inherit;font-size:13px;font-weight:900;padding:8px 12px;cursor:pointer}
 @keyframes addedToastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 @media(min-width:761px){.added-toast{bottom:28px}}
+
+/* 2026-12-23: bigger product photos on cards, no brand/category line above name */
+.product-card .product-image{height:224px}
+.product-card:nth-child(n) .product-image img{padding:4px}
+.product-card-body h3{margin-top:2px}
+@media(max-width:760px){
+ .product-card .product-image{height:192px}
+ .product-card:nth-child(n) .product-image img{padding:3px}
+}
