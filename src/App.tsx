@@ -434,6 +434,7 @@ function Hero({ lang, onAction }: { lang: Lang; onAction: (a: MenuAction) => voi
   const dragX = useRef<number | null>(null);
   const dragged = useRef(false);
   const slides = [
+    { img:'/images/banners/hero-banner-hymatic-sale.jpg', alt:'Hymatic spray machine New Year sale — 12V 8Ah ₹1799, 12V 12Ah ₹2199, 6 month guarantee, 25 December to 1 January', altHi:'Hymatic स्प्रे मशीन New Year सेल — 12V 8Ah ₹1799, 12V 12Ah ₹2199, 6 महीने गारंटी, 25 दिसंबर से 1 जनवरी', cat:'Spray Machines & Tools' },
     { img:'/images/banners/hero-banner-aalu.jpg', alt:'Crop protection — all brand medicine available', altHi:'फसल सुरक्षा — सभी ब्रांड की दवाई उपलब्ध', cat:'Crop Protection' },
     { img:'/images/banners/hero-banner-spray.jpg', alt:'Spray machines — battery, power and mechanical', altHi:'स्प्रे मशीन — बैटरी, पावर, मैकेनिकल', cat:'Spray Machines & Tools' },
     { img:'/images/banners/hero-banner-year-end-sale.jpg', alt:'Year end sale — seeds, fertilizer, medicine, spray machine', altHi:'साल के अंत की सेल — बीज, खाद, दवाई, स्प्रे मशीन', cat:'' },
