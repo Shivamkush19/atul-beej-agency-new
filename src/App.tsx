@@ -319,6 +319,54 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Bayer Ethrel Ethephon Growth Regulator': { price:905, mrp:1800, pack:'500 ml', packHi:'500 ml' },
   'PI Industries Osheen Dinotefuran 70% WG': { price:469, mrp:800, pack:'34.8 g', packHi:'34.8 ग्राम' },
   'Godrej Gracia Fluxametamide 10% EC': { price:1935, mrp:3232, pack:'160 ml', packHi:'160 ml' },
+  'Krishi Rasayan Krilaxyl Power Metalaxyl 35% WS': { price:212, pack:'200 g', packHi:'200 ग्राम' },
+  'East-West Anmol Bottle Gourd Seeds': { price:55, mrp:77, pack:'10 g', packHi:'10 ग्राम' },
+  'Syngenta Sugar Queen Watermelon Seeds': { price:1264, mrp:1667, pack:'1000 seeds', packHi:'1000 बीज' },
+  'Tata Rallis Contaf Plus Hexaconazole': { price:249, mrp:280, pack:'250 ml', packHi:'250 ml' },
+  'Bayer Fame Flubendiamide': { price:286, mrp:360, pack:'10 ml', packHi:'10 ml' },
+  'UPL Lancer Gold Insecticide': { price:314, mrp:427, pack:'250 g', packHi:'250 ग्राम' },
+  'Dhanuka Mortar Insecticide': { price:3500, mrp:4800, pack:'1 kg', packHi:'1 किलो' },
+  'Bayer Laudis Herbicide': { price:1254, mrp:2220, pack:'115 ml', packHi:'115 ml' },
+  'Neptune Battery Operated Sprayer': { price:3300, mrp:4800, pack:'1 unit (BS-12, 12V 8Ah, 20 L)', packHi:'1 यूनिट (BS-12, 12V 8Ah, 20 लीटर)' },
+  'BASF Cabrio Top Fungicide': { price:1357, mrp:2196, pack:'600 g', packHi:'600 ग्राम' },
+  'Indofil Z-78 Zineb Fungicide': { price:189, mrp:300, pack:'250 g', packHi:'250 ग्राम' },
+  'Syngenta Actara Thiamethoxam': { price:260, mrp:399, pack:'100 g', packHi:'100 ग्राम' },
+  'UPL Phoskill Monocrotophos': { price:214, mrp:237, pack:'250 ml', packHi:'250 ml' },
+  'Tata Rallis Applaud Buprofezin': { price:244, mrp:338, pack:'250 ml', packHi:'250 ml' },
+  'Dhanuka Targa Super Quizalofop': { price:214, mrp:235, pack:'100 ml', packHi:'100 ml' },
+  'Syngenta Isabion Biostimulant': { price:174, mrp:225, pack:'100 ml', packHi:'100 ml' },
+  'Aspee Knapsack Sprayer': { price:3999, mrp:5000, pack:'1 unit (16 L tank)', packHi:'16 लीटर' },
+  'VNR Alok Sponge Gourd F1 Hybrid Seeds': { price:304, mrp:368, pack:'50 g', packHi:'50 ग्राम' },
+  'Uthane M-45 Mancozeb': { price:444, mrp:620, pack:'1 kg', packHi:'1 किलो' },
+  'Namdhari NS-1701 Chilli Hybrid Seeds': { price:434, mrp:580, pack:'1500 seeds', packHi:'1500 बीज' },
+  'Bayer Nativo Fungicide': { price:816, mrp:1200, pack:'100 g', packHi:'100 ग्राम' },
+  'BASF Acrobat Fungicide': { price:649, mrp:849, pack:'100 g', packHi:'100 ग्राम' },
+  'Bayer Regent Ultra Fipronil': { price:844, mrp:1300, pack:'4 kg', packHi:'4 किलो' },
+  'Syngenta Karate Lambda Cyhalothrin': { price:442, mrp:515, pack:'500 ml', packHi:'500 ml' },
+  'FMC Marshal Carbosulfan': { price:390, mrp:429, pack:'250 ml', packHi:'250 ml' },
+  'PI Industries Awkira Insecticide': { price:1550, mrp:1935, pack:'60 g', packHi:'60 ग्राम' },
+  'UPL Saathi Herbicide': { price:269, mrp:364, pack:'80 g', packHi:'80 ग्राम' },
+  'Syngenta Quantis Biostimulant': { price:931, mrp:1789, pack:'1 litre', packHi:'1 लीटर' },
+  'Bayer Luna Experience Fungicide': { price:1738, mrp:2080, pack:'250 ml', packHi:'250 ml' },
+  'BASF Opera Fungicide': { price:838, mrp:1017, pack:'300 ml', packHi:'300 ml' },
+  'Bayer Movento Insecticide': { price:559, mrp:600, pack:'100 ml', packHi:'100 ml' },
+  'Syngenta Virtako Insecticide': { price:1572, mrp:2149, pack:'5 kg', packHi:'5 किलो' },
+  'FMC Talstar Bifenthrin': { price:399, mrp:492, pack:'250 ml', packHi:'250 ml' },
+  'PI Industries Nominee Gold Herbicide': { price:93, mrp:96, pack:'10 ml', packHi:'10 ml' },
+  'IFFCO Nano Urea Liquid': { price:225, pack:'500 ml', packHi:'500 ml' },
+  'Multiplex Kranti Micronutrient': { price:139, mrp:155, pack:'100 ml', packHi:'100 ml' },
+  'Balwaan BS-21 Battery Sprayer': { price:3900, mrp:5400, pack:'1 unit', packHi:'1 यूनिट' },
+  'Seminis Abhilash Tomato Hybrid Seeds': { price:782, mrp:860, pack:'10 gms', packHi:'10 ग्राम' },
+  'Syngenta Amistar Fungicide': { price:394, mrp:465, pack:'50 ml', packHi:'50 ml' },
+  'BASF Seltima Fungicide': { price:2000, pack:'1 ltr', packHi:'1 लीटर' },
+  'Bayer Oberon Spiromesifen': { price:704, mrp:810, pack:'100 ml', packHi:'100 ml' },
+  'BASF Basagran Herbicide': { price:1036, mrp:1296, pack:'800 ml', packHi:'800 ml' },
+  'Silver Sine Advance Fungicide': { price:246, pack:'250 ml', packHi:'250 ml' },
+  'Syngenta Heemsohna Tomato Hybrid Seeds': { price:1032, mrp:1292, pack:'3500 seeds', packHi:'3500 बीज' },
+  'Syngenta Score Difenoconazole': { price:327, mrp:339, pack:'50 ml', packHi:'50 ml' },
+  'Dhanuka Sheathmar Validamycin': { price:547, mrp:581, pack:'1 ltr', packHi:'1 लीटर' },
+  'UPL Ulala Flonicamid': { price:387, mrp:408, pack:'30 g', packHi:'30 ग्राम' },
+  'Dhanuka Markar Insecticide': { price:299, mrp:366, pack:'250 ml', packHi:'250 ml' },
 };
 function priceOf(pr: Product) { return PRICES[pr.name]; }
 function offPct(pr: Product) { const x=priceOf(pr); return x?.mrp && x.mrp>x.price ? Math.round((1-x.price/x.mrp)*100) : 0; }
@@ -326,7 +374,7 @@ function offerProducts(): Product[] {
   const hymatic = allProducts.filter(pr=>pr.name==='Hymatic Battery Sprayer 12V 8AH');
   const rest = allProducts.filter(pr=>priceOf(pr) && pr.name!=='Hymatic Battery Sprayer 12V 8AH')
     .sort((a,b)=>offPct(b)-offPct(a));
-  return [...hymatic, ...rest];
+  return [...hymatic, ...rest].slice(0, 12);
 }
 
 type Cart = Record<string, number>;
