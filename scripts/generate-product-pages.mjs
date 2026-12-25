@@ -56,12 +56,12 @@ function page(it) {
   const img = it.image ? SITE + it.image : `${SITE}/icon-512.png`;
   const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Namaste Atul Beej Agency, mujhe ${it.name} (${it.pack}) ${inr(it.price)} wala order karna hai. Rate aur availability confirm kar dijiye.`)}`;
   const title = `${it.hindi} ${it.packHi || it.pack} रेट ${inr(it.price)} | अतुल बीज एजेंसी कठफोरी फिरोजाबाद`;
-  const desc = `${it.name} (${it.pack}) — रेट ${inr(it.price)}${it.mrp ? `, MRP ${inr(it.mrp)}` : ''} अतुल बीज एजेंसी, कठफोरी, फिरोजाबाद पर। ${it.detail.kaam || ''} WhatsApp ऑर्डर: 9758864035, कॉल: ${PHONE_DISPLAY}। All India delivery।`;
+  const desc = `${it.name} (${it.pack}) — रेट ${inr(it.price)}${it.mrp ? `, MRP ${inr(it.mrp)}` : ''} अतुल बीज एजेंसी, कठफोरी, फिरोजाबाद पर। ${it.detail.kaam || ''} थोक (wholesale) रेट के लिए भी संपर्क करें। WhatsApp ऑर्डर: 9758864035, कॉल: ${PHONE_DISPLAY}। All India delivery।`;
   const schema = {
     '@context': 'https://schema.org', '@type': 'Product', name: it.name, alternateName: it.hindi,
     description: it.detail.kaamEn || it.detail.kaam || desc, image: img, url,
     ...(it.brand ? { brand: { '@type': 'Brand', name: it.brand } } : {}),
-    category: it.category,
+    category: it.category, keywords: `wholesale ${it.name}, ${it.name} thok rate, thok beej dawai, wholesale seeds, wholesale pesticide, wholesale fertilizer, Kathfori Firozabad wholesale agriculture`,
     offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: it.price,
       availability: 'https://schema.org/InStock',
       seller: { '@type': 'Store', name: 'Atul Beej Agency', telephone: '+91-' + PHONE_DISPLAY,
@@ -77,6 +77,7 @@ function page(it) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />
+<meta name="keywords" content="${esc(it.name)}, ${esc(it.hindi)}, wholesale ${esc(it.name)}, thok rate, thok beej dawai, wholesale seeds, wholesale pesticide, wholesale fertilizer, Kathfori, Firozabad, wholesale agriculture" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="${url}" />
 <meta property="og:type" content="product" />
