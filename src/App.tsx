@@ -369,10 +369,13 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Dhanuka Markar Insecticide': { price:299, mrp:366, pack:'250 ml', packHi:'250 ml' },
 };
 function priceOf(pr: Product) { return PRICES[pr.name]; }
+// Atul 25 Dec 2026: bina photo wale product aage nahi aane chahiye —
+// photo wale hamesha pehle, bina photo wale sabse peeche (hide/delete nahi).
+function photoFirst(a: Product, b: Product) { return (b.image?1:0)-(a.image?1:0); }
 function offPct(pr: Product) { const x=priceOf(pr); return x?.mrp && x.mrp>x.price ? Math.round((1-x.price/x.mrp)*100) : 0; }
 function offerProducts(): Product[] {
-  const hymatic = allProducts.filter(pr=>pr.name==='Hymatic Battery Sprayer 12V 8AH');
-  const rest = allProducts.filter(pr=>priceOf(pr) && pr.name!=='Hymatic Battery Sprayer 12V 8AH')
+  const hymatic = allProducts.filter(pr=>pr.name==='Hymatic Battery Sprayer 12V 8AH' && pr.image);
+  const rest = allProducts.filter(pr=>priceOf(pr) && pr.image && pr.name!=='Hymatic Battery Sprayer 12V 8AH')
     .sort((a,b)=>offPct(b)-offPct(a));
   return [...hymatic, ...rest].slice(0, 12);
 }
@@ -428,7 +431,7 @@ function seasonalProducts(): Product[] {
     for (const g of groups) if (g[i] && !out.includes(g[i])) { out.push(g[i]); added = true; }
     if (!added) break;
   }
-  return out.slice(0,18);
+  return out.sort(photoFirst).slice(0,18);
 }
 
 const SEARCH_ALIASES: Record<string,string[]> = { tarbooj:['watermelon','तरबूज'], tarbuj:['watermelon'], makka:['maize','मक्का'], tamatar:['tomato','टमाटर'], aalu:['potato','आलू'], sarso:['mustard','सरसो'], gehu:['wheat','गेहूं'], dhan:['paddy','धान'], mirch:['chilli','मिर्च'], baingan:['brinjal','बैंगन'], bhindi:['okra','भिंडी'], gobhi:['cauliflower','गोभी'], pyaj:['onion','प्याज'], kheera:['cucumber','खीरा'], lauki:['bottle gourd','लौकी'], dawai:['crop protection','दवाई'], khaad:['fertilizer','खाद'], beej:['seed','बीज'], spray:['spray','स्प्रे'], jhulsa:['bimari','fungicide','mancozeb','झुलसा'], chechak:['bimari','fungicide','चेचक'], mahu:['keeda','aphid','insecticide','माहू'], kharpatwar:['herbicide','weed','खरपतवार'] };
@@ -493,7 +496,7 @@ function Header({ lang, toggle, query, setQuery, cartCount, onCart, onMenu, onSi
         {query && <button type="button" className="search-clear" onClick={() => { setQuery(''); setShowSuggest(false); }} aria-label="Clear search"><X size={16} /></button>}
         <button type="button" className="search-go" aria-label="Search" onClick={applySearch}><Search size={19} /></button>
       </div>
-      {showSuggest && query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')}`,q)).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>{setQuery('');setShowSuggest(false);}}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
+      {showSuggest && query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')}`,q)).sort(photoFirst).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>{setQuery('');setShowSuggest(false);}}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
       </div>
     </header>
   );
@@ -906,6 +909,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
     return (!query || matchesQuery(searchText,query)) && (!category || product.category === category) && (!crop || productCrops(product).includes(crop)) && (!problem || productProblems(product).includes(problem));
   });
   const visibleProducts = [...filtered].sort((a,b)=>{
+    const pd = photoFirst(a,b); if (pd) return pd;
     if (sort==='name') return a.name.localeCompare(b.name);
     if (sort==='category') return a.category.localeCompare(b.category)||a.name.localeCompare(b.name);
     const fd = (b.featured?1:0)-(a.featured?1:0); if (fd) return fd;
@@ -913,7 +917,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
     const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
     const seasonCrop = (p:Product)=>productCrops(p).some(c=>SEASON_CROPS.includes(c))?0:1;
     const sd = seasonCrop(a)-seasonCrop(b); if (sd) return sd;
-    return (b.image?1:0)-(a.image?1:0);
+    return 0;
   });
   useEffect(() => { setVisible(48); }, [query, category, crop, problem, sort]);
   return (
@@ -1063,7 +1067,7 @@ function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Pr
             <div className="detail-actions"><a className="button button-dark" href={callLink()}><Phone size={17} /> {lang === 'en' ? 'Call the shop' : 'दुकान पर कॉल करें'}</a><EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="button button-outline"><MessageCircle size={17} /> {lang === 'en' ? 'Ask on WhatsApp' : 'व्हाट्सऐप पर पूछें'}</EnquiryLink></div>
           </div>
         </div>
-        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort((a,b)=>seasonalRank(a)-seasonalRank(b)||(b.image?1:0)-(a.image?1:0)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
+        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort((a,b)=>photoFirst(a,b)||seasonalRank(a)-seasonalRank(b)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
         <EnquiryForm lang={lang} product={product} />
       </div>
     </section>
@@ -1365,13 +1369,13 @@ export default function App() {
           <ProductRail lang={lang} title="In season now — potato, mustard, wheat medicine" titleHi="अभी सीजन में — आलू झुलसा · सरसो माहू · गेहूं खरपतवार" items={seasonalProducts()} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
           <CategoryTiles lang={lang} category={category} onCategory={setCategory} />
           <ShopBy lang={lang} setCrop={setCrop} setProblem={setProblem} />
-          <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा दवाई" items={allProducts.filter(p=>p.category==='Crop Protection').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
-          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={[...allProducts.filter(p=>p.featured),...seasonalProducts().filter(p=>!p.featured)].slice(0,16)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
-          <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort((a,b)=>((b.featured?1:0)-(a.featured?1:0))||((b.image?1:0)-(a.image?1:0))).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
+          <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा दवाई" items={allProducts.filter(p=>p.category==='Crop Protection').sort(photoFirst).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
+          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={[...allProducts.filter(p=>p.featured),...seasonalProducts().filter(p=>!p.featured)].sort(photoFirst).slice(0,16)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
+          <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort((a,b)=>photoFirst(a,b)||((b.featured?1:0)-(a.featured?1:0))).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
           <BrandsRail lang={lang} setQuery={setQuery} />
           <FasalSalah lang={lang} />
           <ProductsSection lang={lang} query={query} setQuery={setQuery} category={category} setCategory={setCategory} crop={crop} setCrop={setCrop} problem={problem} setProblem={setProblem} cart={cart} onAdd={addToCart} onQty={setQty} />
-          <ProductRail lang={lang} title="Vegetable Seeds" titleHi="सब्जी बीज" items={allProducts.filter(p=>p.category==='Vegetable Seeds').sort((a,b)=>(b.image?1:0)-(a.image?1:0)).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Vegetable Seeds');scrollProducts();}} />
+          <ProductRail lang={lang} title="Vegetable Seeds" titleHi="सब्जी बीज" items={allProducts.filter(p=>p.category==='Vegetable Seeds').sort(photoFirst).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Vegetable Seeds');scrollProducts();}} />
           <RecentlyViewed lang={lang} slugs={recent} cart={cart} onAdd={addToCart} onQty={setQty} />
           <DeliverySection lang={lang} />
           <HowToOrder lang={lang} />
