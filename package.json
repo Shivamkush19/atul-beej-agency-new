@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/decode-images.mjs && vite --host 0.0.0.0",
-    "build": "node scripts/decode-images.mjs && vite build",
+    "build": "node scripts/decode-images.mjs && node scripts/generate-product-pages.mjs && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
