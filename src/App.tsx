@@ -1259,6 +1259,7 @@ function FloatingActions({ lang, cartCount, onCart, onMenu }: { lang: Lang; cart
 export default function App() {
   const [lang, setLang] = useState<Lang>(()=>{ try{ const v=localStorage.getItem('aba-lang'); return v==='en'||v==='hi'?v:'hi'; }catch{ return 'hi'; } });
   useEffect(()=>{ try{ localStorage.setItem('aba-lang',lang); }catch{} },[lang]);
+  useEffect(()=>{ try{ if(sessionStorage.getItem('aba-visit-counted')) return; sessionStorage.setItem('aba-visit-counted','1'); fetch(`${SUPABASE_URL}/rest/v1/visits`, { method:'POST', headers:{ apikey:SUPABASE_KEY, Authorization:`Bearer ${SUPABASE_KEY}`, 'Content-Type':'application/json', Prefer:'return=minimal' }, body: JSON.stringify({ page: window.location.pathname, referrer: document.referrer || null }) }).catch(()=>{}); }catch{} },[]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
