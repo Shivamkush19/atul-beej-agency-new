@@ -27,8 +27,23 @@ for (const line of block[1].split('\n')) {
   const str = (k) => { const x = body.match(new RegExp(k + ":\\s*'([^']*)'")); return x ? x[1] : undefined; };
   PRICES[m[1]] = { price: num('price'), mrp: num('mrp'), pack: str('pack'), packHi: str('packHi'), tag: str('tag') };
 }
+// PACKS (26 Dec 2026, Krishna rate + saari packing) bhi App.tsx se hi parse
+const packsBlock = app.match(/const PACKS[^=]*=\s*\{([\s\S]*?)\n\};/);
+if (!packsBlock) throw new Error('generate-product-pages: PACKS block nahi mila');
+const PACKS = {};
+for (const line of packsBlock[1].split('\n')) {
+  const m = line.match(/^\s*'([^']+)':\s*\[(.*)\],?\s*$/);
+  if (!m) continue;
+  const opts = [];
+  for (const om of m[2].matchAll(/\{pack:'([^']*)',packHi:'([^']*)',price:(\d+)(?:,mrp:(\d+))?\}/g)) {
+    opts.push({ pack: om[1], packHi: om[2], price: Number(om[3]), mrp: om[4] ? Number(om[4]) : undefined });
+  }
+  if (!opts.length) throw new Error('PACKS parse fail: ' + m[1]);
+  PACKS[m[1]] = opts;
+}
 const names = Object.keys(PRICES);
 if (names.length < 10) throw new Error(`generate-product-pages: sirf ${names.length} rate mile, ruk raha hoon`);
+if (Object.keys(PACKS).length < 10) throw new Error('generate-product-pages: PACKS bahut kam mile, ruk raha hoon');
 
 const catalog = JSON.parse(readFileSync(join(root, 'src/catalog.json'), 'utf8'));
 const byName = new Map(catalog.map((c) => [c.name, c]));
@@ -38,7 +53,8 @@ const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
 
 const items = catalog.filter((c) => c.image).map((c) => {
-  const p = PRICES[c.name] || {};
+  const packs = PACKS[c.name];
+  const p = packs ? { ...packs[0], packs } : (PRICES[c.name] || {});
   return { name: c.name, ...p, hindi: c.hindi || c.name, brand: c.brand || '', category: c.category || '',
     categoryHindi: c.categoryHindi || '', cropHindi: c.cropHindi || '', image: c.image || '',
     detail: c.detail || {}, slug: slug(c.name) };
@@ -48,6 +64,35 @@ for (const it of items) {
   if (seen.has(it.slug)) throw new Error('duplicate slug: ' + it.slug);
   seen.add(it.slug);
   if (PRICES[it.name] && (!it.price || !it.pack)) throw new Error('rate/pack missing: ' + it.name);
+}
+
+function packQty(pack) {
+  const m = String(pack).match(/([\d.]+)\s*(kg|g|L|ml|seeds|pcs|pc)\b/);
+  if (!m) return null;
+  const n = parseFloat(m[1]); if (!n) return null;
+  if (m[2] === 'kg') return { qty: n, unit: 'किलो' };
+  if (m[2] === 'g') return { qty: n / 1000, unit: 'किलो' };
+  if (m[2] === 'L') return { qty: n, unit: 'लीटर' };
+  if (m[2] === 'ml') return { qty: n / 1000, unit: 'लीटर' };
+  return { qty: n, unit: m[2] === 'seeds' ? 'बीज' : 'पीस' };
+}
+function unitRateText(o) {
+  const q = packQty(o.pack); if (!q) return '';
+  return inr(Math.round(o.price / q.qty)) + '/' + q.unit;
+}
+function bestPackIdx(opts) {
+  let best = -1, bestRate = Infinity;
+  opts.forEach((o, i) => { const q = packQty(o.pack); if (q && o.price / q.qty < bestRate) { bestRate = o.price / q.qty; best = i; } });
+  return best;
+}
+function packTable(it) {
+  if (!it.packs || it.packs.length < 2) return '';
+  const best = bestPackIdx(it.packs);
+  return `<h2>सारी पैकिंग और रेट</h2>
+<table><tr><th>पैकिंग</th><th>रेट</th><th>MRP</th><th>प्रति इकाई</th></tr>
+${it.packs.map((o, i) => `<tr><td>${esc(o.packHi || o.pack)}${i === best ? ' <span class="off" style="background:#1d5c33">सबसे बचत</span>' : ''}</td><td><strong>${inr(o.price)}</strong></td><td>${o.mrp ? inr(o.mrp) : '—'}</td><td>${unitRateText(o) || '—'}</td></tr>`).join('\n')}
+</table>
+<p>बड़ा पैक लेने पर प्रति किलो/लीटर रेट कम पड़ता है — ऊपर "सबसे बचत" वाला पैक सबसे सस्ता पड़ता है। ऑर्डर के समय अपनी पैकिंग WhatsApp पर बता दें।</p>`;
 }
 
 function page(it) {
@@ -65,7 +110,8 @@ function page(it) {
     : `Buy ${it.name} online from Atul Beej Agency, Kathfori, Firozabad. ${it.hindi} ऑनलाइन ऑर्डर करें — ${it.detail.kaam || ''} Aaj ka rate aur availability WhatsApp 9758864035 par confirm karein, call: ${PHONE_DISPLAY}. All India delivery. Wholesale (थोक) rate ke liye bhi sampark karein.`;
   const faqs = [
     { q: `${it.name} ka price kya hai?`,
-      a: it.price ? `${it.name} (${it.pack}) ka rate Atul Beej Agency par ${inr(it.price)} hai${it.mrp ? ` (MRP ${inr(it.mrp)})` : ''}. Rate badal sakta hai, order se pehle WhatsApp 9758864035 par aaj ka rate confirm kar lein.`
+      a: it.packs && it.packs.length > 1 ? `${it.name} ki packing aur rate: ${it.packs.map((o) => `${o.pack} ${inr(o.price)}`).join(', ')}. Rate badal sakta hai, order se pehle WhatsApp 9758864035 par aaj ka rate confirm kar lein.`
+        : it.price ? `${it.name} (${it.pack}) ka rate Atul Beej Agency par ${inr(it.price)} hai${it.mrp ? ` (MRP ${inr(it.mrp)})` : ''}. Rate badal sakta hai, order se pehle WhatsApp 9758864035 par aaj ka rate confirm kar lein.`
                    : `${it.name} ka aaj ka rate pack aur availability par nirbhar hai. Sahi rate ke liye WhatsApp 9758864035 par message karein ya ${PHONE_DISPLAY} par call karein.` },
     { q: `${it.name} online kaise order karein?`,
       a: `Is page par "WhatsApp par order karein" button dabayein, ya 9758864035 par product ka naam bhejein. Hum rate aur availability confirm karke order pakka karenge. Dukaan Kathfori, Firozabad mein hai, subah 7 se raat 10 tak khuli hai.` },
@@ -79,7 +125,11 @@ function page(it) {
     description: it.detail.kaamEn || it.detail.kaam || desc, image: img, url,
     ...(it.brand ? { brand: { '@type': 'Brand', name: it.brand } } : {}),
     category: it.category, keywords: `buy ${it.name} online, ${it.name} price, ${it.name} rate, ${it.hindi} ऑनलाइन, wholesale ${it.name}, ${it.name} thok rate, Kathfori Firozabad`,
-    ...(it.price ? { offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: it.price,
+    ...(it.packs && it.packs.length > 1 ? { offers: { '@type': 'AggregateOffer', url, priceCurrency: 'INR',
+      lowPrice: Math.min(...it.packs.map((o) => o.price)), highPrice: Math.max(...it.packs.map((o) => o.price)),
+      offerCount: it.packs.length, availability: 'https://schema.org/InStock',
+      seller: { '@type': 'Store', name: 'Atul Beej Agency', telephone: '+91-' + PHONE_DISPLAY } } }
+    : it.price ? { offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: it.price,
       availability: 'https://schema.org/InStock',
       seller: { '@type': 'Store', name: 'Atul Beej Agency', telephone: '+91-' + PHONE_DISPLAY,
         address: { '@type': 'PostalAddress', streetAddress: 'Agra-Etawah Highway Road, Near Govt. Primary School, Kathfori',
@@ -155,7 +205,7 @@ footer a{color:#173b2f}
 <p class="en">${esc(it.hindi)}${it.brand ? ' · ' + esc(it.brand) : ''} · अतुल बीज एजेंसी, कठफोरी, फिरोजाबाद</p>
 ${it.image ? `<div class="photo"><img src="${esc(it.image)}" alt="${esc(it.hindi)} पैक — अतुल बीज एजेंसी कठफोरी" /></div>` : ''}
 ${it.price ? `<div><span class="price">${inr(it.price)}</span>${it.mrp ? `<span class="mrp">${inr(it.mrp)}</span>` : ''}${off ? `<span class="off">${off}% OFF</span>` : ''}</div>
-<div class="pack">पैकिंग: ${esc(it.packHi || it.pack)}</div>` : `<div class="pack"><strong>रेट:</strong> आज का रेट WhatsApp पर confirm करें — 9758864035</div>`}
+<div class="pack">पैकिंग: ${esc(it.packHi || it.pack)}${it.packs && it.packs.length > 1 ? ` · कुल ${it.packs.length} पैकिंग उपलब्ध (नीचे table देखें)` : ''}</div>` : `<div class="pack"><strong>रेट:</strong> आज का रेट WhatsApp पर confirm करें — 9758864035</div>`}
 ${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}
 <div class="btns">
 <a class="btn wa" href="${wa}">WhatsApp पर ऑर्डर करें</a>
@@ -170,6 +220,7 @@ ${fact('श्रेणी / Category', it.categoryHindi || it.category)}
 ${fact('फसल / Crop', it.cropHindi)}
 ${fact('कंपोज़िशन', it.detail.composition)}
 </table>
+${packTable(it)}
 ${it.detail.kaam ? `<h2>काम क्या है</h2><p>${esc(it.detail.kaam)}</p>` : ''}
 ${it.detail.samasya ? `<h2>किस समस्या के लिए</h2><p>${esc(it.detail.samasya)}</p>` : ''}
 ${it.detail.savdhani ? `<h2>सावधानी</h2><p>${esc(it.detail.savdhani)}</p>` : ''}
@@ -217,7 +268,7 @@ const listHtml = `<!doctype html>
 <p>बीज, खाद, दवाई और स्प्रे मशीन ऑनलाइन ऑर्डर करें। WhatsApp: <a href="https://wa.me/${WHATSAPP}">9758864035</a> · कॉल: <a href="tel:+91${PHONE_DISPLAY}">${PHONE_DISPLAY}</a> · कठफोरी, फिरोजाबाद · All India delivery</p>
 ${Object.entries(byCat).map(([cat, list]) => `<h2>${esc(cat)}</h2><ul>${list
   .slice().sort((a, b) => (b.price ? 1 : 0) - (a.price ? 1 : 0))
-  .map((it) => `<li><a href="/product/${it.slug}/">Buy ${esc(it.name)} online</a> — ${esc(it.hindi)}${it.price ? ` · ${inr(it.price)} (${esc(it.pack)})` : ''}</li>`).join('')}</ul>`).join('\n')}
+  .map((it) => `<li><a href="/product/${it.slug}/">Buy ${esc(it.name)} online</a> — ${esc(it.hindi)}${it.price ? ` · ${inr(it.price)} (${esc(it.pack)})${it.packs && it.packs.length > 1 ? ` · ${it.packs.length} पैकिंग` : ''}` : ''}</li>`).join('')}</ul>`).join('\n')}
 <p><a href="/buy-seeds-online/">Buy seeds online</a> · <a href="/buy-pesticide-online/">Buy pesticide online</a> · <a href="/buy-fertilizer-online/">Buy fertilizer online</a> · <a href="/buy-spray-machine-online/">Buy spray machine online</a> · <a href="/salah/">फसल सलाह</a> · <a href="/wholesale-beej-dawai-khaad/">थोक rate</a></p>
 <p><a href="/">← अतुल बीज एजेंसी home</a></p>
 </main></body></html>
@@ -394,7 +445,7 @@ ${faqs.map((f) => `<p><strong>${esc(f.q)}</strong><br/>${esc(f.a)}</p>`).join('\
 const productGrid = (list) => `<div class="grid">${list.map((it) => `
 <a class="p" href="/product/${it.slug}/"><img src="${esc(it.image)}" alt="${esc(it.hindi)} पैक" loading="lazy" />
 <div class="n">${esc(it.hindi)}</div><div>${esc(it.name)}</div>
-<div class="r">${it.price ? inr(it.price) + ' · ' + esc(it.pack) : 'रेट WhatsApp पर'}</div></a>`).join('')}</div>`;
+<div class="r">${it.price ? inr(it.price) + ' · ' + esc(it.pack) + (it.packs && it.packs.length > 1 ? ` · ${it.packs.length} पैकिंग` : '') : 'रेट WhatsApp पर'}</div></a>`).join('')}</div>`;
 
 const extraUrls = [];
 const writePage = (slugPath, html, priority) => {

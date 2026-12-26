@@ -4527,7 +4527,8 @@
    "samasyaEn": "Paddy sowing with a good variety",
    "istemalEn": "Sowing: Kharif (Jun–Jul transplanting). Confirm seed rate and spacing from pack/shop; seed treatment is beneficial.",
    "savdhaniEn": "Check germination and purity on the seed bag. Saved hybrid seed will not give the same yield next year."
-  }
+  },
+  "image": "/images/products/arize-6444-gold.webp"
  },
  {
   "name": "Syngenta NK 5251 Paddy Hybrid Seeds",
@@ -5045,7 +5046,8 @@
    "samasyaEn": "Blight, downy mildew, leaf spot",
    "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
    "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
+  },
+  "image": "/images/products/cabrio-top.webp"
  },
  {
   "name": "BASF Acrobat Fungicide",
@@ -5071,7 +5073,8 @@
    "samasyaEn": "Late blight, downy mildew",
    "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
    "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
+  },
+  "image": "/images/products/acrobat.webp"
  },
  {
   "name": "BASF Opera Fungicide",
@@ -7240,7 +7243,8 @@
    "samasyaEn": "Weak growth, weather stress, poor flowering",
    "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
    "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
-  }
+  },
+  "image": "/images/products/quantis.webp"
  },
  {
   "name": "Multiplex Kranti Micronutrient",
@@ -7857,6 +7861,610 @@
    "samasyaEn": "खाद डालना",
    "istemalEn": "Wash with clean water after use; clean clogged nozzle.",
    "savdhaniEn": "Wear gloves/mask while filling chemical; keep away from children."
+  }
+ },
+ {
+  "name": "Triveni Samrat WG Sulphur Fertilizer",
+  "hindi": "त्रिवेणी सम्राट WG सल्फर खाद",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Mustard",
+  "cropHindi": "सरसो",
+  "crops": [
+   "Mustard",
+   "Potato",
+   "Wheat"
+  ],
+  "brand": "Triveni",
+  "problem": "poshan",
+  "image": "/images/products/triveni-samrat-wg-sulphur-fertilizer.webp",
+  "detail": {
+   "composition": "Sulphur 90% WG (पैक के अनुसार)",
+   "kaam": "सल्फर खाद — सरसो, आलू, गेहूं जैसी फसलों में सल्फर की कमी पूरी करने के लिए।",
+   "samasya": "सरसो की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Sulphur 90% WG fertilizer.",
+   "samasyaEn": "For Mustard crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Tata Zaafu Fungicide",
+  "hindi": "टाटा ज़ाफू फफूंदनाशक",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Paddy",
+  "cropHindi": "धान",
+  "crops": [
+   "Paddy"
+  ],
+  "brand": "Tata",
+  "problem": "bimari",
+  "image": "/images/products/tata-zaafu-fungicide.webp",
+  "detail": {
+   "composition": "Hexaconazole",
+   "kaam": "फफूंदनाशक दवाई — लेबल पर दी फसल और बीमारी के लिए ही उपयोग करें।",
+   "samasya": "धान की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Hexaconazole fungicide.",
+   "samasyaEn": "For Paddy crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Mustard 9906 Seeds",
+  "hindi": "सरसो 9906 बीज",
+  "category": "Field Crop Seeds",
+  "categoryHindi": "फसल बीज",
+  "crop": "Mustard",
+  "cropHindi": "सरसो",
+  "crops": [
+   "Mustard"
+  ],
+  "brand": "",
+  "problem": "beej",
+  "image": "/images/products/mustard-9906-seeds.webp",
+  "detail": {
+   "composition": "सरसो बीज",
+   "kaam": "सरसो की बुवाई के लिए बीज। बुवाई का समय और मात्रा दुकान से पूछकर तय करें।",
+   "samasya": "सरसो की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Mustard seed for sowing.",
+   "samasyaEn": "For Mustard crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL Lexa Biofertilizer",
+  "hindi": "IPL लेक्सा जैव खाद",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Mustard",
+   "Paddy"
+  ],
+  "brand": "IPL",
+  "problem": "poshan",
+  "image": "/images/products/ipl-lexa-biofertilizer.webp",
+  "detail": {
+   "composition": "Mycorrhiza (VAM) जैव खाद",
+   "kaam": "माइकोराइजा जैव खाद — जड़ों के आसपास पोषण लेने में मदद के लिए।",
+   "samasya": "आलू की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Mycorrhiza biofertilizer.",
+   "samasyaEn": "For Potato crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Almite Bio Miticide",
+  "hindi": "अल्माइट जैव माइटनाशक",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Vegetables",
+  "cropHindi": "सब्जी",
+  "crops": [
+   "Vegetables",
+   "Chilli",
+   "Brinjal"
+  ],
+  "brand": "",
+  "problem": "keeda",
+  "image": "/images/products/almite-bio-miticide.webp",
+  "detail": {
+   "composition": "जैव माइटनाशक",
+   "kaam": "लाल मकड़ी (माइट) के लिए जैव दवाई — लेबल की फसल और मात्रा के अनुसार।",
+   "samasya": "सब्जी की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Bio miticide for mites.",
+   "samasyaEn": "For Vegetables crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Biogreen Boron Fertilizer",
+  "hindi": "बायोग्रीन बोरॉन खाद",
+  "category": "Micronutrients",
+  "categoryHindi": "माइक्रोन्यूट्रिएंट",
+  "crop": "Mustard",
+  "cropHindi": "सरसो",
+  "crops": [
+   "Mustard",
+   "Potato",
+   "Vegetables"
+  ],
+  "brand": "Biogreen",
+  "problem": "poshan",
+  "image": "/images/products/biogreen-boron-fertilizer.webp",
+  "detail": {
+   "composition": "Boron (बोरॉन)",
+   "kaam": "बोरॉन सूक्ष्म पोषक खाद — फूल-फल बनने के समय बोरॉन की कमी के लिए।",
+   "samasya": "सरसो की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Boron micronutrient fertilizer.",
+   "samasyaEn": "For Mustard crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Tata Metri Herbicide",
+  "hindi": "टाटा मेट्री खरपतवार दवाई",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato"
+  ],
+  "brand": "Tata",
+  "problem": "kharpatwar",
+  "image": "/images/products/tata-metri-herbicide.webp",
+  "detail": {
+   "composition": "Metribuzin",
+   "kaam": "खरपतवारनाशक — लेबल पर दी फसल, समय और मात्रा के अनुसार ही छिड़काव करें।",
+   "samasya": "आलू की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Metribuzin herbicide.",
+   "samasyaEn": "For Potato crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL Griffin NPK Biofertilizer",
+  "hindi": "IPL ग्रिफिन NPK जैव खाद",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Mustard",
+   "Vegetables"
+  ],
+  "brand": "IPL",
+  "problem": "poshan",
+  "image": "/images/products/ipl-griffin-npk-biofertilizer.webp",
+  "detail": {
+   "composition": "NPK जैव खाद",
+   "kaam": "NPK जैव खाद — फसल की बढ़वार के लिए पोषण।",
+   "samasya": "आलू की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "NPK biofertilizer.",
+   "samasyaEn": "For Potato crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Lateral Joiner",
+  "hindi": "लेटरल जॉइनर 32 mm",
+  "category": "Spray Machines & Tools",
+  "categoryHindi": "स्प्रे मशीन और औज़ार",
+  "crop": "Irrigation",
+  "cropHindi": "सिंचाई",
+  "crops": [
+   "Vegetables",
+   "Potato"
+  ],
+  "brand": "",
+  "problem": "spray",
+  "image": "/images/products/lateral-joiner.webp",
+  "detail": {
+   "composition": "32 mm सिंचाई पाइप फिटिंग",
+   "kaam": "ड्रिप/सिंचाई लेटरल पाइप जोड़ने की फिटिंग, 32 mm।",
+   "samasya": "सिंचाई की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "32 mm irrigation lateral pipe joiner.",
+   "samasyaEn": "For Irrigation crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Rasi 1827 Super Hybrid Bajra Seeds",
+  "hindi": "रासी 1827 सुपर हाइब्रिड बाजरा बीज",
+  "category": "Field Crop Seeds",
+  "categoryHindi": "फसल बीज",
+  "crop": "Bajra",
+  "cropHindi": "बाजरा",
+  "crops": [
+   "Bajra"
+  ],
+  "brand": "Rasi",
+  "problem": "beej",
+  "image": "/images/products/rasi-1827-super-hybrid-bajra-seeds.webp",
+  "detail": {
+   "composition": "हाइब्रिड बाजरा बीज",
+   "kaam": "बाजरा की बुवाई के लिए हाइब्रिड बीज।",
+   "samasya": "बाजरा की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Hybrid bajra seed.",
+   "samasyaEn": "For Bajra crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL Soil Gold Biofertilizer",
+  "hindi": "IPL सॉइल गोल्ड जैव खाद",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Mustard"
+  ],
+  "brand": "IPL",
+  "problem": "poshan",
+  "image": "/images/products/ipl-soil-gold-biofertilizer.webp",
+  "detail": {
+   "composition": "Azotobacter जैव खाद",
+   "kaam": "एज़ोटोबैक्टर जैव खाद — मिट्टी में नाइट्रोजन उपलब्धता के लिए।",
+   "samasya": "आलू की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Azotobacter biofertilizer.",
+   "samasyaEn": "For Potato crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL Daman L Bio Insecticide",
+  "hindi": "IPL दमन L जैव कीटनाशक",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Vegetables",
+  "cropHindi": "सब्जी",
+  "crops": [
+   "Vegetables",
+   "Potato",
+   "Mustard"
+  ],
+  "brand": "IPL",
+  "problem": "keeda",
+  "image": "/images/products/ipl-daman-l-bio-insecticide.webp",
+  "detail": {
+   "composition": "जैव कीटनाशक",
+   "kaam": "जैव कीटनाशक — लेबल की फसल, कीट और मात्रा के अनुसार।",
+   "samasya": "सब्जी की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Bio insecticide.",
+   "samasyaEn": "For Vegetables crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL 5G Neo Biostimulant",
+  "hindi": "IPL 5G नियो पौध बढ़वार",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Vegetables",
+   "Mustard"
+  ],
+  "brand": "IPL",
+  "problem": "poshan",
+  "image": "/images/products/ipl-5g-neo-biostimulant.webp",
+  "detail": {
+   "composition": "Plant biostimulant",
+   "kaam": "पौधों की बढ़वार के लिए बायोस्टिमुलेंट — लेबल के समय और मात्रा के अनुसार।",
+   "samasya": "आलू की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Plant biostimulant for growth.",
+   "samasyaEn": "For Potato crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL Premium Phoster Biofertilizer",
+  "hindi": "IPL प्रीमियम फॉस्टर जैव खाद",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Mustard"
+  ],
+  "brand": "IPL",
+  "problem": "poshan",
+  "image": "/images/products/ipl-premium-phoster-biofertilizer.webp",
+  "detail": {
+   "composition": "Phosphate जैव खाद (PSB)",
+   "kaam": "फॉस्फेट जैव खाद — मिट्टी का फॉस्फोरस पौधे को उपलब्ध कराने में मदद।",
+   "samasya": "आलू की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Phosphate biofertilizer.",
+   "samasyaEn": "For Potato crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Advanta Golden Honey Sweet Corn Seeds",
+  "hindi": "अडवांटा गोल्डन हनी मक्का बीज",
+  "category": "Maize Seeds",
+  "categoryHindi": "मक्का बीज",
+  "crop": "Maize",
+  "cropHindi": "मक्का",
+  "crops": [
+   "Maize"
+  ],
+  "brand": "Advanta",
+  "problem": "beej",
+  "image": "/images/products/advanta-golden-honey-sweet-corn-seeds.webp",
+  "detail": {
+   "composition": "स्वीट कॉर्न (मीठी मक्का) बीज",
+   "kaam": "मीठी मक्का (sweet corn) की बुवाई के लिए बीज।",
+   "samasya": "मक्का की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Sweet corn seed.",
+   "samasyaEn": "For Maize crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL Validus Growth Regulator",
+  "hindi": "IPL वैलिडस वृद्धि नियंत्रक",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Potato",
+  "cropHindi": "आलू",
+  "crops": [
+   "Potato",
+   "Vegetables"
+  ],
+  "brand": "IPL",
+  "problem": "poshan",
+  "image": "/images/products/ipl-validus-growth-regulator.webp",
+  "detail": {
+   "composition": "Plant growth regulator",
+   "kaam": "वृद्धि नियंत्रक — लेबल की फसल, समय और मात्रा के अनुसार ही उपयोग करें।",
+   "samasya": "आलू की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Plant growth regulator.",
+   "samasyaEn": "For Potato crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Bioseed Mohini Basmati Paddy Seeds",
+  "hindi": "बायोसीड मोहिनी बासमती धान बीज",
+  "category": "Field Crop Seeds",
+  "categoryHindi": "फसल बीज",
+  "crop": "Paddy",
+  "cropHindi": "धान",
+  "crops": [
+   "Paddy"
+  ],
+  "brand": "Bioseed",
+  "problem": "beej",
+  "image": "/images/products/bioseed-mohini-basmati-paddy-seeds.webp",
+  "detail": {
+   "composition": "बासमती धान बीज",
+   "kaam": "बासमती धान की बुवाई के लिए बीज।",
+   "samasya": "धान की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Basmati paddy seed.",
+   "samasyaEn": "For Paddy crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Talwar Zinc Super 14 Fertilizer",
+  "hindi": "तलवार जिंक सुपर 14 खाद",
+  "category": "Micronutrients",
+  "categoryHindi": "माइक्रोन्यूट्रिएंट",
+  "crop": "Paddy",
+  "cropHindi": "धान",
+  "crops": [
+   "Paddy",
+   "Wheat",
+   "Potato"
+  ],
+  "brand": "Talwar",
+  "problem": "poshan",
+  "image": "/images/products/talwar-zinc-super-14-fertilizer.webp",
+  "detail": {
+   "composition": "Zinc (जिंक)",
+   "kaam": "जिंक सूक्ष्म पोषक खाद — जिंक की कमी वाली फसल के लिए।",
+   "samasya": "धान की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Zinc micronutrient fertilizer.",
+   "samasyaEn": "For Paddy crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Tata Glytaf 71 Herbicide",
+  "hindi": "टाटा ग्लाइटाफ 71 खरपतवार दवाई",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसल",
+  "crops": [
+   "Wheat",
+   "Mustard"
+  ],
+  "brand": "Tata",
+  "problem": "kharpatwar",
+  "image": "/images/products/tata-glytaf-71-herbicide.webp",
+  "detail": {
+   "composition": "Glyphosate 71%",
+   "kaam": "खरपतवारनाशक — केवल लेबल पर दिए उपयोग, समय और सावधानी के अनुसार। फसल पर छिड़काव से बचें, लेबल पढ़ें।",
+   "samasya": "खेत फसल की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Glyphosate 71% herbicide.",
+   "samasyaEn": "For Field Crops crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "IPL Nematofree Bio Nematicide",
+  "hindi": "IPL नेमाटोफ्री जैव सूत्रकृमिनाशक",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Vegetables",
+  "cropHindi": "सब्जी",
+  "crops": [
+   "Vegetables",
+   "Potato"
+  ],
+  "brand": "IPL",
+  "problem": "keeda",
+  "image": "/images/products/ipl-nematofree-bio-nematicide.webp",
+  "detail": {
+   "composition": "जैव सूत्रकृमिनाशक (bio nematicide)",
+   "kaam": "जड़ों के सूत्रकृमि (nematode) के लिए जैव उत्पाद — लेबल के अनुसार।",
+   "samasya": "सब्जी की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Bio nematicide.",
+   "samasyaEn": "For Vegetables crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Huntington Hybrid Capsicum Seeds",
+  "hindi": "हंटिंगटन हाइब्रिड शिमला मिर्च बीज",
+  "category": "Vegetable Seeds",
+  "categoryHindi": "सब्जी बीज",
+  "crop": "Capsicum",
+  "cropHindi": "शिमला मिर्च",
+  "crops": [
+   "Capsicum"
+  ],
+  "brand": "",
+  "problem": "beej",
+  "image": "/images/products/huntington-hybrid-capsicum-seeds.webp",
+  "detail": {
+   "composition": "हाइब्रिड शिमला मिर्च बीज",
+   "kaam": "शिमला मिर्च की बुवाई/पौध के लिए हाइब्रिड बीज।",
+   "samasya": "शिमला मिर्च की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Hybrid capsicum seed.",
+   "samasyaEn": "For Capsicum crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Farm Power Rotavator",
+  "hindi": "फार्म पावर रोटावेटर",
+  "category": "Spray Machines & Tools",
+  "categoryHindi": "स्प्रे मशीन और औज़ार",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसल",
+  "crops": [
+   "Potato",
+   "Wheat",
+   "Mustard"
+  ],
+  "brand": "Farm Power",
+  "problem": "spray",
+  "image": "/images/products/farm-power-rotavator.webp",
+  "detail": {
+   "composition": "कृषि यंत्र — रोटावेटर",
+   "kaam": "खेत की जुताई/मिट्टी तैयार करने का रोटावेटर यंत्र। मॉडल और उपलब्धता दुकान से confirm करें।",
+   "samasya": "खेत फसल की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Rotavator farm equipment.",
+   "samasyaEn": "For Field Crops crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "BASF Exponus Insecticide",
+  "hindi": "BASF एक्सपोनस कीटनाशक",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Vegetables",
+  "cropHindi": "सब्जी",
+  "crops": [
+   "Vegetables",
+   "Chilli"
+  ],
+  "brand": "BASF",
+  "problem": "keeda",
+  "image": "/images/products/basf-exponus-insecticide.webp",
+  "detail": {
+   "composition": "कीटनाशक (label देखें)",
+   "kaam": "कीटनाशक दवाई — लेबल पर दी फसल, कीट और मात्रा के अनुसार ही उपयोग करें।",
+   "samasya": "सब्जी की फसल के लिए",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Insecticide; follow label.",
+   "samasyaEn": "For Vegetables crop",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
   }
  }
 ]
