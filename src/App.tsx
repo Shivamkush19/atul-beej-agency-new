@@ -301,10 +301,7 @@ function productSlug(product: Product) {
 // Rate list 25 Dec 2026: BigHaat.com rates approved by Atul ("Rate bahi rakho koi nai"),
 // Hymatic is Atul's own sale rate. Packing matched; source list: website/bighaat-rate-list-dec25.md
 const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:string; tag?:string }> = {
-  'Hymatic Battery Sprayer 12V 8AH': { price:1799, pack:'12V 8Ah', packHi:'12V 8Ah', tag:'6 महीने गारंटी' },
-  'Indofil M-45 Mancozeb 75% WP': { price:180, mrp:182, pack:'250 g', packHi:'250 ग्राम' },
   'Syngenta Ridomil Gold Fungicide': { price:274, mrp:275, pack:'100 g', packHi:'100 ग्राम' },
-  'Bayer Antracol Propineb 70% WP': { price:283, mrp:350, pack:'250 g', packHi:'250 ग्राम' },
   'Bayer Aliette Fungicide 500g': { price:1532, pack:'500 g', packHi:'500 ग्राम' },
   // Atul 26 Dec 2026: Lihocin sirf 1 litre ₹1100, ek hi pack, top par.
   'BASF Lihocin Chlormequat Chloride': { price:1100, pack:'1 litre', packHi:'1 लीटर' },
@@ -313,7 +310,6 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Tata Rallis Asataf Acephate 75% SP': { price:249, mrp:365, pack:'250 g', packHi:'250 ग्राम' },
   'Tata Rallis Tafgor Dimethoate 30% EC': { price:262, mrp:348, pack:'250 ml', packHi:'250 ml' },
   'Syngenta Alika Insecticide': { price:555, mrp:829, pack:'200 ml', packHi:'200 ml' },
-  'FMC Coragen Chlorantraniliprole': { price:1034, mrp:2792, pack:'150 ml', packHi:'150 ml' },
   'Bayer Roundup Glyphosate 41% SL': { price:640, mrp:795, pack:'1 litre', packHi:'1 लीटर' },
   'Bayer Ethrel Ethephon Growth Regulator': { price:905, mrp:1800, pack:'500 ml', packHi:'500 ml' },
   'PI Industries Osheen Dinotefuran 70% WG': { price:469, mrp:800, pack:'34.8 g', packHi:'34.8 ग्राम' },
@@ -335,7 +331,7 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Syngenta Isabion Biostimulant': { price:174, mrp:225, pack:'100 ml', packHi:'100 ml' },
   'Aspee Knapsack Sprayer': { price:3999, mrp:5000, pack:'1 unit (16 L tank)', packHi:'16 लीटर' },
   'VNR Alok Sponge Gourd F1 Hybrid Seeds': { price:304, mrp:368, pack:'50 g', packHi:'50 ग्राम' },
-  'Uthane M-45 Mancozeb': { price:444, mrp:620, pack:'1 kg', packHi:'1 किलो' },
+  'Uthane M-45 Mancozeb': { price:449, mrp:620, pack:'1 kg', packHi:'1 किलो' },
   'Namdhari NS-1701 Chilli Hybrid Seeds': { price:434, mrp:580, pack:'1500 seeds', packHi:'1500 बीज' },
   'Bayer Nativo Fungicide': { price:816, mrp:1200, pack:'100 g', packHi:'100 ग्राम' },
   'Bayer Regent Ultra Fipronil': { price:844, mrp:1300, pack:'4 kg', packHi:'4 किलो' },
@@ -363,6 +359,11 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Dhanuka Sheathmar Validamycin': { price:547, mrp:581, pack:'1 ltr', packHi:'1 लीटर' },
   'UPL Ulala Flonicamid': { price:387, mrp:408, pack:'30 g', packHi:'30 ग्राम' },
   'Dhanuka Markar Insecticide': { price:299, mrp:366, pack:'250 ml', packHi:'250 ml' },
+  // Atul 26 Dec 2026 haath ki rate list (confirm ki hui)
+  'Indogulf Apache Humic Fulvic Granules': { price:699, pack:'1 kg', packHi:'1 किलो' },
+  'UPL Total Herbicide': { price:479, pack:'500 g', packHi:'500 ग्राम' },
+  'NPK 0:0:50 Water Soluble Fertilizer': { price:250, pack:'400 g', packHi:'400 ग्राम' },
+  'NPK 0:52:34 Water Soluble Fertilizer': { price:400, pack:'400 g', packHi:'400 ग्राम' },
 };
 // Atul 26 Dec 2026: Krishna Agro website (Atul ki apni site) se rate + saari
 // packing. Pack chunne wala option inhi product par aata hai. JU Zinc EDTA aur
@@ -372,7 +373,7 @@ const PACKS: Record<string, PackOption[]> = {
   'Bayer Arize 6444 Gold Paddy Hybrid Seeds': [{pack:'1 pack',packHi:'1 पैक',price:1490,mrp:1899}],
   'Syngenta Quantis Biostimulant': [{pack:'400 ml',packHi:'400 ml',price:450,mrp:738},{pack:'1 L',packHi:'1 लीटर',price:999,mrp:1696}],
   'PI Biovita X Granules': [{pack:'4 kg',packHi:'4 किलो',price:699,mrp:915}],
-  'UPL SAAF Carbendazim + Mancozeb': [{pack:'250 g',packHi:'250 ग्राम',price:260,mrp:380},{pack:'500 g',packHi:'500 ग्राम',price:440,mrp:650},{pack:'1 kg',packHi:'1 किलो',price:830,mrp:920}],
+  'UPL SAAF Carbendazim + Mancozeb': [{pack:'250 g',packHi:'250 ग्राम',price:260,mrp:380},{pack:'500 g',packHi:'500 ग्राम',price:440,mrp:650},{pack:'1 kg',packHi:'1 किलो',price:649,mrp:920}],
   'BASF Acrobat Fungicide': [{pack:'200 g',packHi:'200 ग्राम',price:1150,mrp:1650}],
   'BASF Cabrio Top Fungicide': [{pack:'300 g',packHi:'300 ग्राम',price:735,mrp:1089},{pack:'600 g',packHi:'600 ग्राम',price:1380,mrp:2082},{pack:'1.2 kg',packHi:'1.2 किलो',price:2740,mrp:4164},{pack:'3 kg',packHi:'3 किलो',price:6870,mrp:9792}],
   'Triveni Samrat WG Sulphur Fertilizer': [{pack:'1 kg',packHi:'1 किलो',price:250,mrp:360},{pack:'3 kg',packHi:'3 किलो',price:699,mrp:1020},{pack:'5 kg',packHi:'5 किलो',price:1099,mrp:1780}],
@@ -398,7 +399,24 @@ const PACKS: Record<string, PackOption[]> = {
   'Huntington Hybrid Capsicum Seeds': [{pack:'10 g',packHi:'10 ग्राम',price:1630},{pack:'1500 seeds',packHi:'1500 बीज',price:1960}],
   'Farm Power Rotavator': [{pack:'1 unit',packHi:'1 यूनिट',price:120000,mrp:135000}],
   'BASF Exponus Insecticide': [{pack:'17 ml',packHi:'17 ml',price:950,mrp:1326},{pack:'25 ml',packHi:'25 ml',price:1360,mrp:1895},{pack:'34 ml',packHi:'34 ml',price:1650,mrp:2533}],
+  // Atul 26 Dec 2026 haath ki rate list (confirm ki hui) — 1kg/30ml/60ml pack jode
+  'Indofil M-45 Mancozeb 75% WP': [{pack:'250 g',packHi:'250 ग्राम',price:180,mrp:182},{pack:'1 kg',packHi:'1 किलो',price:449}],
+  'Bayer Antracol Propineb 70% WP': [{pack:'250 g',packHi:'250 ग्राम',price:283,mrp:350},{pack:'1 kg',packHi:'1 किलो',price:729}],
+  'FMC Coragen Chlorantraniliprole': [{pack:'30 ml',packHi:'30 ml',price:300},{pack:'60 ml',packHi:'60 ml',price:500},{pack:'150 ml',packHi:'150 ml',price:1034,mrp:2792}],
+  'PI Biovita Liquid Biostimulant': [{pack:'500 ml',packHi:'500 ml',price:350},{pack:'1 L',packHi:'1 लीटर',price:629}],
+  'Samras': [{pack:'250 ml',packHi:'250 ml',price:160},{pack:'500 ml',packHi:'500 ml',price:300},{pack:'1 L',packHi:'1 लीटर',price:500}],
+  'Hymatic Battery Sprayer 12V 8AH': [{pack:'12V 8Ah',packHi:'12V 8Ah',price:1799,tag:'6 महीने गारंटी'},{pack:'12V 12Ah',packHi:'12V 12Ah',price:2199,tag:'6 महीने गारंटी'}],
 };
+// Atul 26 Dec 2026: sirf ye product stock mein hain, baaki sab Out of Stock
+// (card par nishan, Add to Cart band; page/search SEO ke liye dikhte rahenge).
+const IN_STOCK = new Set([
+  'Indofil M-45 Mancozeb 75% WP','Uthane M-45 Mancozeb','UPL SAAF Carbendazim + Mancozeb',
+  'Bayer Antracol Propineb 70% WP','PI Biovita Liquid Biostimulant','UPL Total Herbicide',
+  'FMC Coragen Chlorantraniliprole','Indogulf Apache Humic Fulvic Granules',
+  'NPK 0:0:50 Water Soluble Fertilizer','NPK 0:52:34 Water Soluble Fertilizer','Samras',
+  'BASF Lihocin Chlormequat Chloride','Hymatic Battery Sprayer 12V 8AH',
+]);
+function inStock(pr: Product) { return IN_STOCK.has(pr.name); }
 function packsOf(pr: Product): PackOption[] | undefined { return PACKS[pr.name]; }
 function priceOf(pr: Product): PackOption | undefined { return PACKS[pr.name]?.[0] ?? PRICES[pr.name]; }
 // Pack ka wazan/volume nikaal kar per-kg / per-litre rate (bachat dikhane ke liye)
@@ -455,6 +473,7 @@ const PINNED_TOP = ['BASF Lihocin Chlormequat Chloride'];
 function pinRank(pr: Product) { const i = PINNED_TOP.indexOf(pr.name); return i === -1 ? PINNED_TOP.length : i; }
 function seasonOrder(a: Product, b: Product) {
   const pin = pinRank(a) - pinRank(b); if (pin) return pin;
+  const stk = (inStock(b)?1:0)-(inStock(a)?1:0); if (stk) return stk;
   const pd = photoFirst(a,b); if (pd) return pd;
   const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
   const sc = (p:Product)=>productCrops(p).some(c=>SEASON_CROPS.includes(c))?0:1;
@@ -466,7 +485,7 @@ function offPctOf(x?: PackOption) { return x?.mrp && x.mrp>x.price ? Math.round(
 function offPct(pr: Product) { return offPctOf(priceOf(pr)); }
 function offerProducts(): Product[] {
   const hymatic = allProducts.filter(pr=>pr.name==='Hymatic Battery Sprayer 12V 8AH' && pr.image);
-  const rest = allProducts.filter(pr=>priceOf(pr) && pr.image && pr.name!=='Hymatic Battery Sprayer 12V 8AH')
+  const rest = allProducts.filter(pr=>inStock(pr) && priceOf(pr) && pr.image && pr.name!=='Hymatic Battery Sprayer 12V 8AH')
     .sort((a,b)=>offPct(b)-offPct(a));
   return [...hymatic, ...rest].slice(0, 12);
 }
@@ -951,8 +970,9 @@ function ProductCard({ product, lang, index, cart, onAdd, onQty }: { product: Pr
   const qty = cartQtyOf(cart, product, chosen);
   return (
     <>
-    <article className="product-card">
+    <article className={`product-card${inStock(product)?'':' product-out'}`}>
       <a className="product-image" href={`#product/${productSlug(product)}`} aria-label={product.name}>
+        {!inStock(product) && <span className="stock-badge">{lang==='en'?'Out of Stock':'स्टॉक खत्म'}</span>}
         {product.image ? <img src={product.image} alt={product.alt} loading="lazy" decoding="async" style={{ '--img-scale': IMAGE_SCALES[product.image] ?? 1 } as CSSProperties} /> : <div className="product-placeholder"><Sprout size={30} /><strong>{product.brand || (lang==='en'?product.category:product.categoryHindi)}</strong><span>{lang==='en'?'Photo on WhatsApp':'फोटो WhatsApp पर'}</span></div>}
       </a>
       <div className="product-card-body">
@@ -964,7 +984,8 @@ function ProductCard({ product, lang, index, cart, onAdd, onQty }: { product: Pr
             ? opts.map((o,i)=><button type="button" key={o.pack} className={`pack-btn${i===selPack?' pack-active':''}`} onClick={()=>setSelPack(i)} aria-pressed={i===selPack}>{lang==='en'?o.pack:o.packHi}</button>)
             : <span className="pack-single">{chosen ? (lang==='en'?chosen.pack:chosen.packHi) : (lang==='en'?'Pack: confirm on WhatsApp':'पैक: WhatsApp पर पक्का करें')}</span>}
         </div>
-        {qty>0 ? <div className="qty-stepper card-stepper"><button type="button" onClick={()=>onQty(product,qty-1,chosen)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1,chosen)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
+        {!inStock(product) ? <button type="button" className="add-cart-btn out-btn" disabled>{lang==='en'?'Out of Stock':'स्टॉक खत्म है'}</button>
+        : qty>0 ? <div className="qty-stepper card-stepper"><button type="button" onClick={()=>onQty(product,qty-1,chosen)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1,chosen)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
         : <button type="button" className="add-cart-btn" onClick={()=>setSheetOpen(true)}><ShoppingCart size={16}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}</button>}
       </div>
     </article>
@@ -1228,7 +1249,8 @@ function ProductDetail({ product, lang, onAdd, onQty, cart }: { product: Product
               <tbody>{opts.map((o,i)=><tr key={o.pack} className={i===selPack?'pack-row-active':''} onClick={()=>setSelPack(i)}><td>{lang==='en'?o.pack:o.packHi}{i===best && <span className="off-tag best-tag">{lang==='en'?'Best value':'सबसे बचत'}</span>}</td><td><strong>₹{o.price.toLocaleString('en-IN')}</strong></td><td>{o.mrp?`₹${o.mrp.toLocaleString('en-IN')}`:'—'}</td><td>{unitRateText(o,lang)||'—'}</td></tr>)}</tbody></table>
             </>}
             <div className="detail-cart-row">
-              {qty>0 ? <div className="qty-stepper"><button onClick={()=>onQty(product,qty-1,chosen)}><Minus size={16}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1,chosen)}><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
+              {!inStock(product) ? <button type="button" className="add-cart-btn detail-add out-btn" disabled>{lang==='en'?'Out of Stock':'स्टॉक खत्म है'}</button>
+              : qty>0 ? <div className="qty-stepper"><button onClick={()=>onQty(product,qty-1,chosen)}><Minus size={16}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1,chosen)}><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
               : <button type="button" className="add-cart-btn detail-add" onClick={()=>onAdd(product,1,chosen)}><ShoppingCart size={17}/> {lang==='en'?'Add to cart':'कार्ट में डालें'}{chosen?` · ${lang==='en'?chosen.pack:chosen.packHi}`:''}</button>}
             </div>
             <div className="detail-actions"><a className="button button-dark" href={callLink()}><Phone size={17} /> {lang === 'en' ? 'Call the shop' : 'दुकान पर कॉल करें'}</a><EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="button button-outline"><MessageCircle size={17} /> {lang === 'en' ? 'Ask on WhatsApp' : 'व्हाट्सऐप पर पूछें'}</EnquiryLink></div>
@@ -1496,7 +1518,7 @@ export default function App() {
   useEffect(()=>{ localStorage.setItem('aba-cart', JSON.stringify(cart)); },[cart]);
   const cartCount = Object.values(cart).reduce((a,b)=>a+b,0);
   const setQty = (p:Product,q:number,pack?:PackOption)=> setCart(prev=>{ const n={...prev}; const k=cartKey(p,pack); if(q<=0){ delete n[k]; if(k!==productSlug(p) && pack===packsOf(p)?.[0]) delete n[productSlug(p)]; } else { n[k]=Math.min(q,99); if(k!==productSlug(p)) delete n[productSlug(p)]; } return n; });
-  const addToCart = (p:Product,q=1,pack?:PackOption)=>{ setQty(p,cartQtyOf(cart,p,pack)+q,pack); setAddedToast(lang==='en'?`${p.name}${pack?` (${pack.pack})`:''} added to cart`:`${p.hindi}${pack?` (${pack.packHi})`:''} कार्ट में डाल दिया`); window.clearTimeout(toastTimer.current); toastTimer.current=window.setTimeout(()=>setAddedToast(''),2600); };
+  const addToCart = (p:Product,q=1,pack?:PackOption)=>{ if(!inStock(p)) return; setQty(p,cartQtyOf(cart,p,pack)+q,pack); setAddedToast(lang==='en'?`${p.name}${pack?` (${pack.pack})`:''} added to cart`:`${p.hindi}${pack?` (${pack.packHi})`:''} कार्ट में डाल दिया`); window.clearTimeout(toastTimer.current); toastTimer.current=window.setTimeout(()=>setAddedToast(''),2600); };
   const changeCartPack = (p:Product,from:PackOption|undefined,to:PackOption,qty:number)=> setCart(prev=>{ const n={...prev}; delete n[cartKey(p,from)]; if(from===packsOf(p)?.[0]) delete n[productSlug(p)]; const k=cartKey(p,to); n[k]=Math.min((n[k]??0)+qty,99); return n; });
   const menuAction = (a: MenuAction) => { setCategory(a.category ?? ''); setCrop(a.crop ?? ''); setProblem(a.problem ?? ''); setQuery(a.query ?? ''); setMenuOpen(false); if (window.location.hash.startsWith('#product/')) window.location.hash = '#products'; setTimeout(scrollProducts, 60); };
   const menuBrand = (b: string) => { setCategory(''); setCrop(''); setProblem(''); setQuery(b); setMenuOpen(false); if (window.location.hash.startsWith('#product/')) window.location.hash = '#products'; setTimeout(scrollProducts, 60); };

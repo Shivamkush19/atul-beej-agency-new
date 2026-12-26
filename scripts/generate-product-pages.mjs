@@ -35,7 +35,7 @@ for (const line of packsBlock[1].split('\n')) {
   const m = line.match(/^\s*'([^']+)':\s*\[(.*)\],?\s*$/);
   if (!m) continue;
   const opts = [];
-  for (const om of m[2].matchAll(/\{pack:'([^']*)',packHi:'([^']*)',price:(\d+)(?:,mrp:(\d+))?\}/g)) {
+  for (const om of m[2].matchAll(/\{pack:'([^']*)',packHi:'([^']*)',price:(\d+)(?:,mrp:(\d+))?(?:,tag:'[^']*')?\}/g)) {
     opts.push({ pack: om[1], packHi: om[2], price: Number(om[3]), mrp: om[4] ? Number(om[4]) : undefined });
   }
   if (!opts.length) throw new Error('PACKS parse fail: ' + m[1]);

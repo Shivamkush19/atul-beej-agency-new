@@ -8466,5 +8466,103 @@
    "istemalEn": "Use as per pack directions and shop advice.",
    "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
   }
+ },
+ {
+  "name": "PI Biovita Liquid Biostimulant",
+  "hindi": "PI बायोविटा (तरल)",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसलें",
+  "crops": [
+   "Potato",
+   "Vegetables",
+   "Field Crops"
+  ],
+  "brand": "PI Industries",
+  "problem": "poshan",
+  "detail": {
+   "composition": "Biostimulant (पैक के अनुसार)",
+   "kaam": "फसल की बढ़वार के लिए तरल जैव-उत्तेजक — Biovita X दानेदार से अलग है।",
+   "samasya": "कमजोर बढ़वार",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Liquid biostimulant for crop growth; different from Biovita X granules.",
+   "samasyaEn": "Weak growth",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "UPL Total Herbicide",
+  "hindi": "UPL टोटल खरपतवार नाशक",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसलें",
+  "crops": [
+   "Field Crops"
+  ],
+  "brand": "UPL",
+  "problem": "kharpatwar",
+  "detail": {
+   "composition": "Herbicide (पैक के अनुसार)",
+   "kaam": "खरपतवार नाशक — लेबल पर दी फसल और मात्रा के अनुसार ही उपयोग करें।",
+   "samasya": "खरपतवार",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Herbicide; use only as per label crop and dose.",
+   "samasyaEn": "Weeds",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "NPK 0:0:50 Water Soluble Fertilizer",
+  "hindi": "NPK 0:0:50 घुलनशील खाद",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसलें",
+  "crops": [
+   "Field Crops"
+  ],
+  "brand": "",
+  "problem": "poshan",
+  "detail": {
+   "composition": "NPK 0:0:50",
+   "kaam": "पोटाश देने वाली घुलनशील खाद।",
+   "samasya": "पोटाश की कमी",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Water soluble potash fertilizer.",
+   "samasyaEn": "Potash deficiency",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
+ },
+ {
+  "name": "Samras",
+  "hindi": "समरस",
+  "category": "Fertilizers",
+  "categoryHindi": "खाद / उर्वरक",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसलें",
+  "crops": [
+   "Field Crops"
+  ],
+  "brand": "",
+  "problem": "poshan",
+  "detail": {
+   "composition": "पैक के अनुसार",
+   "kaam": "फसल पोषण के लिए तरल उत्पाद — पैक के निर्देश अनुसार उपयोग करें।",
+   "samasya": "फसल पोषण",
+   "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
+   "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
+   "kaamEn": "Liquid crop nutrition product; use as per pack directions.",
+   "samasyaEn": "Crop nutrition",
+   "istemalEn": "Use as per pack directions and shop advice.",
+   "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
+  }
  }
 ]
