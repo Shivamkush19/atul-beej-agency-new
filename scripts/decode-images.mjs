@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let count = 0;
-for (const file of ['image-data/images.json', 'image-data/images2.json', 'image-data/images3.json', 'image-data/favicon.json']) {
+for (const file of ['image-data/images.json', 'image-data/images2.json', 'image-data/images3.json', 'image-data/images4.json', 'image-data/favicon.json']) {
   const path = join(root, file);
   if (!existsSync(path)) continue;
   const data = JSON.parse(readFileSync(path, 'utf8'));

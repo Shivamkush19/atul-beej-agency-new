@@ -372,8 +372,8 @@ type PackOption = { pack:string; packHi:string; price:number; mrp?:number; tag?:
 const PACKS: Record<string, PackOption[]> = {
   'Bayer Arize 6444 Gold Paddy Hybrid Seeds': [{pack:'1 pack',packHi:'1 पैक',price:1490,mrp:1899}],
   'Syngenta Quantis Biostimulant': [{pack:'400 ml',packHi:'400 ml',price:450,mrp:738},{pack:'1 L',packHi:'1 लीटर',price:999,mrp:1696}],
-  'PI Biovita X Granules': [{pack:'4 kg',packHi:'4 किलो',price:699,mrp:915}],
-  'UPL SAAF Carbendazim + Mancozeb': [{pack:'250 g',packHi:'250 ग्राम',price:260,mrp:380},{pack:'500 g',packHi:'500 ग्राम',price:440,mrp:650},{pack:'1 kg',packHi:'1 किलो',price:649,mrp:920}],
+  'PI Biovita X Granules': [{pack:'4 kg',packHi:'4 किलो',price:450,mrp:915}],
+  'UPL SAAF Carbendazim + Mancozeb': [{pack:'1 kg',packHi:'1 किलो',price:649,mrp:920}],
   'BASF Acrobat Fungicide': [{pack:'200 g',packHi:'200 ग्राम',price:1150,mrp:1650}],
   'BASF Cabrio Top Fungicide': [{pack:'300 g',packHi:'300 ग्राम',price:735,mrp:1089},{pack:'600 g',packHi:'600 ग्राम',price:1380,mrp:2082},{pack:'1.2 kg',packHi:'1.2 किलो',price:2740,mrp:4164},{pack:'3 kg',packHi:'3 किलो',price:6870,mrp:9792}],
   'Triveni Samrat WG Sulphur Fertilizer': [{pack:'1 kg',packHi:'1 किलो',price:250,mrp:360},{pack:'3 kg',packHi:'3 किलो',price:699,mrp:1020},{pack:'5 kg',packHi:'5 किलो',price:1099,mrp:1780}],
@@ -400,8 +400,8 @@ const PACKS: Record<string, PackOption[]> = {
   'Farm Power Rotavator': [{pack:'1 unit',packHi:'1 यूनिट',price:120000,mrp:135000}],
   'BASF Exponus Insecticide': [{pack:'17 ml',packHi:'17 ml',price:950,mrp:1326},{pack:'25 ml',packHi:'25 ml',price:1360,mrp:1895},{pack:'34 ml',packHi:'34 ml',price:1650,mrp:2533}],
   // Atul 26 Dec 2026 haath ki rate list (confirm ki hui) — 1kg/30ml/60ml pack jode
-  'Indofil M-45 Mancozeb 75% WP': [{pack:'250 g',packHi:'250 ग्राम',price:180,mrp:182},{pack:'1 kg',packHi:'1 किलो',price:449}],
-  'Bayer Antracol Propineb 70% WP': [{pack:'250 g',packHi:'250 ग्राम',price:283,mrp:350},{pack:'1 kg',packHi:'1 किलो',price:729}],
+  'Indofil M-45 Mancozeb 75% WP': [{pack:'1 kg',packHi:'1 किलो',price:449}],
+  'Bayer Antracol Propineb 70% WP': [{pack:'1 kg',packHi:'1 किलो',price:729}],
   'FMC Coragen Chlorantraniliprole': [{pack:'30 ml',packHi:'30 ml',price:300},{pack:'60 ml',packHi:'60 ml',price:500},{pack:'150 ml',packHi:'150 ml',price:1034,mrp:2792}],
   'PI Biovita Liquid Biostimulant': [{pack:'500 ml',packHi:'500 ml',price:350},{pack:'1 L',packHi:'1 लीटर',price:629}],
   'Samras': [{pack:'250 ml',packHi:'250 ml',price:160},{pack:'500 ml',packHi:'500 ml',price:300},{pack:'1 L',packHi:'1 लीटर',price:500}],
@@ -414,7 +414,7 @@ const IN_STOCK = new Set([
   'Bayer Antracol Propineb 70% WP','PI Biovita Liquid Biostimulant','UPL Total Herbicide',
   'FMC Coragen Chlorantraniliprole','Indogulf Apache Humic Fulvic Granules',
   'NPK 0:0:50 Water Soluble Fertilizer','NPK 0:52:34 Water Soluble Fertilizer','Samras',
-  'BASF Lihocin Chlormequat Chloride','Hymatic Battery Sprayer 12V 8AH',
+  'BASF Lihocin Chlormequat Chloride','Hymatic Battery Sprayer 12V 8AH','PI Biovita X Granules',
 ]);
 function inStock(pr: Product) { return IN_STOCK.has(pr.name); }
 function packsOf(pr: Product): PackOption[] | undefined { return PACKS[pr.name]; }
