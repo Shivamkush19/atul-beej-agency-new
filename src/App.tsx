@@ -305,7 +305,6 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Indofil M-45 Mancozeb 75% WP': { price:180, mrp:182, pack:'250 g', packHi:'250 ग्राम' },
   'Syngenta Ridomil Gold Fungicide': { price:274, mrp:275, pack:'100 g', packHi:'100 ग्राम' },
   'Bayer Antracol Propineb 70% WP': { price:283, mrp:350, pack:'250 g', packHi:'250 ग्राम' },
-  'UPL SAAF Carbendazim + Mancozeb': { price:105, mrp:111, pack:'100 g', packHi:'100 ग्राम' },
   'Bayer Aliette Fungicide 500g': { price:1532, pack:'500 g', packHi:'500 ग्राम' },
   'BASF Lihocin Chlormequat Chloride': { price:223, pack:'100 ml', packHi:'100 ml' },
   'Tata Rallis TAQAT Captan + Hexaconazole': { price:730, mrp:918, pack:'500 g', packHi:'500 ग्राम' },
@@ -315,7 +314,6 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Syngenta Alika Insecticide': { price:555, mrp:829, pack:'200 ml', packHi:'200 ml' },
   'FMC Coragen Chlorantraniliprole': { price:1034, mrp:2792, pack:'150 ml', packHi:'150 ml' },
   'Bayer Roundup Glyphosate 41% SL': { price:640, mrp:795, pack:'1 litre', packHi:'1 लीटर' },
-  'PI Biovita X Granules': { price:239, mrp:254, pack:'1 kg', packHi:'1 किलो' },
   'Bayer Ethrel Ethephon Growth Regulator': { price:905, mrp:1800, pack:'500 ml', packHi:'500 ml' },
   'PI Industries Osheen Dinotefuran 70% WG': { price:469, mrp:800, pack:'34.8 g', packHi:'34.8 ग्राम' },
   'Godrej Gracia Fluxametamide 10% EC': { price:1935, mrp:3232, pack:'160 ml', packHi:'160 ml' },
@@ -328,7 +326,6 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Dhanuka Mortar Insecticide': { price:3500, mrp:4800, pack:'1 kg', packHi:'1 किलो' },
   'Bayer Laudis Herbicide': { price:1254, mrp:2220, pack:'115 ml', packHi:'115 ml' },
   'Neptune Battery Operated Sprayer': { price:3300, mrp:4800, pack:'1 unit (BS-12, 12V 8Ah, 20 L)', packHi:'1 यूनिट (BS-12, 12V 8Ah, 20 लीटर)' },
-  'BASF Cabrio Top Fungicide': { price:1357, mrp:2196, pack:'600 g', packHi:'600 ग्राम' },
   'Indofil Z-78 Zineb Fungicide': { price:189, mrp:300, pack:'250 g', packHi:'250 ग्राम' },
   'Syngenta Actara Thiamethoxam': { price:260, mrp:399, pack:'100 g', packHi:'100 ग्राम' },
   'UPL Phoskill Monocrotophos': { price:214, mrp:237, pack:'250 ml', packHi:'250 ml' },
@@ -340,13 +337,11 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Uthane M-45 Mancozeb': { price:444, mrp:620, pack:'1 kg', packHi:'1 किलो' },
   'Namdhari NS-1701 Chilli Hybrid Seeds': { price:434, mrp:580, pack:'1500 seeds', packHi:'1500 बीज' },
   'Bayer Nativo Fungicide': { price:816, mrp:1200, pack:'100 g', packHi:'100 ग्राम' },
-  'BASF Acrobat Fungicide': { price:649, mrp:849, pack:'100 g', packHi:'100 ग्राम' },
   'Bayer Regent Ultra Fipronil': { price:844, mrp:1300, pack:'4 kg', packHi:'4 किलो' },
   'Syngenta Karate Lambda Cyhalothrin': { price:442, mrp:515, pack:'500 ml', packHi:'500 ml' },
   'FMC Marshal Carbosulfan': { price:390, mrp:429, pack:'250 ml', packHi:'250 ml' },
   'PI Industries Awkira Insecticide': { price:1550, mrp:1935, pack:'60 g', packHi:'60 ग्राम' },
   'UPL Saathi Herbicide': { price:269, mrp:364, pack:'80 g', packHi:'80 ग्राम' },
-  'Syngenta Quantis Biostimulant': { price:931, mrp:1789, pack:'1 litre', packHi:'1 लीटर' },
   'Bayer Luna Experience Fungicide': { price:1738, mrp:2080, pack:'250 ml', packHi:'250 ml' },
   'BASF Opera Fungicide': { price:838, mrp:1017, pack:'300 ml', packHi:'300 ml' },
   'Bayer Movento Insecticide': { price:559, mrp:600, pack:'100 ml', packHi:'100 ml' },
@@ -368,11 +363,91 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'UPL Ulala Flonicamid': { price:387, mrp:408, pack:'30 g', packHi:'30 ग्राम' },
   'Dhanuka Markar Insecticide': { price:299, mrp:366, pack:'250 ml', packHi:'250 ml' },
 };
-function priceOf(pr: Product) { return PRICES[pr.name]; }
+// Atul 26 Dec 2026: Krishna Agro website (Atul ki apni site) se rate + saari
+// packing. Pack chunne wala option inhi product par aata hai. JU Zinc EDTA aur
+// Triveni Chelated Fe abhi nahi lagaye — Atul confirm karega.
+type PackOption = { pack:string; packHi:string; price:number; mrp?:number; tag?:string };
+const PACKS: Record<string, PackOption[]> = {
+  'Bayer Arize 6444 Gold Paddy Hybrid Seeds': [{pack:'1 pack',packHi:'1 पैक',price:1490,mrp:1899}],
+  'Syngenta Quantis Biostimulant': [{pack:'400 ml',packHi:'400 ml',price:450,mrp:738},{pack:'1 L',packHi:'1 लीटर',price:999,mrp:1696}],
+  'PI Biovita X Granules': [{pack:'4 kg',packHi:'4 किलो',price:699,mrp:915}],
+  'UPL SAAF Carbendazim + Mancozeb': [{pack:'250 g',packHi:'250 ग्राम',price:260,mrp:380},{pack:'500 g',packHi:'500 ग्राम',price:440,mrp:650},{pack:'1 kg',packHi:'1 किलो',price:830,mrp:920}],
+  'BASF Acrobat Fungicide': [{pack:'200 g',packHi:'200 ग्राम',price:1150,mrp:1650}],
+  'BASF Cabrio Top Fungicide': [{pack:'300 g',packHi:'300 ग्राम',price:735,mrp:1089},{pack:'600 g',packHi:'600 ग्राम',price:1380,mrp:2082},{pack:'1.2 kg',packHi:'1.2 किलो',price:2740,mrp:4164},{pack:'3 kg',packHi:'3 किलो',price:6870,mrp:9792}],
+  'Triveni Samrat WG Sulphur Fertilizer': [{pack:'1 kg',packHi:'1 किलो',price:250,mrp:360},{pack:'3 kg',packHi:'3 किलो',price:699,mrp:1020},{pack:'5 kg',packHi:'5 किलो',price:1099,mrp:1780}],
+  'Tata Zaafu Fungicide': [{pack:'4 kg',packHi:'4 किलो',price:699,mrp:932}],
+  'Mustard 9906 Seeds': [{pack:'1 pack',packHi:'1 पैक',price:752,mrp:1238}],
+  'IPL Lexa Biofertilizer': [{pack:'2.5 kg',packHi:'2.5 किलो',price:820,mrp:900}],
+  'Almite Bio Miticide': [{pack:'500 ml',packHi:'500 ml',price:599,mrp:695},{pack:'1 L',packHi:'1 लीटर',price:1150,mrp:1340}],
+  'Biogreen Boron Fertilizer': [{pack:'250 ml',packHi:'250 ml',price:320,mrp:430},{pack:'500 ml',packHi:'500 ml',price:498,mrp:640},{pack:'1 L',packHi:'1 लीटर',price:900,mrp:1160}],
+  'Tata Metri Herbicide': [{pack:'100 g',packHi:'100 ग्राम',price:205,mrp:320},{pack:'500 g',packHi:'500 ग्राम',price:875,mrp:1380}],
+  'IPL Griffin NPK Biofertilizer': [{pack:'1 kg',packHi:'1 किलो',price:350,mrp:400},{pack:'4 kg',packHi:'4 किलो',price:1370,mrp:1600}],
+  'Lateral Joiner': [{pack:'32 mm · 1 pc',packHi:'32 mm · 1 पीस',price:52,mrp:75},{pack:'32 mm · 10 pcs',packHi:'32 mm · 10 पीस',price:500,mrp:750}],
+  'Rasi 1827 Super Hybrid Bajra Seeds': [{pack:'1 pack',packHi:'1 पैक',price:690,mrp:980}],
+  'IPL Soil Gold Biofertilizer': [{pack:'1 kg',packHi:'1 किलो',price:160,mrp:170},{pack:'3.5 kg',packHi:'3.5 किलो',price:525,mrp:581}],
+  'IPL Daman L Bio Insecticide': [{pack:'500 ml',packHi:'500 ml',price:480,mrp:525},{pack:'1 L',packHi:'1 लीटर',price:850,mrp:1000}],
+  'IPL 5G Neo Biostimulant': [{pack:'250 ml',packHi:'250 ml',price:699,mrp:825},{pack:'500 ml',packHi:'500 ml',price:999,mrp:1575},{pack:'1 L',packHi:'1 लीटर',price:1899,mrp:3000}],
+  'IPL Premium Phoster Biofertilizer': [{pack:'1 kg',packHi:'1 किलो',price:199,mrp:210},{pack:'4 kg',packHi:'4 किलो',price:698,mrp:792}],
+  'Advanta Golden Honey Sweet Corn Seeds': [{pack:'1 pack',packHi:'1 पैक',price:2950,mrp:3650}],
+  'IPL Validus Growth Regulator': [{pack:'250 ml',packHi:'250 ml',price:235,mrp:250},{pack:'500 ml',packHi:'500 ml',price:415,mrp:475},{pack:'1 L',packHi:'1 लीटर',price:760,mrp:900}],
+  'Bioseed Mohini Basmati Paddy Seeds': [{pack:'1 pack',packHi:'1 पैक',price:570,mrp:840}],
+  'Talwar Zinc Super 14 Fertilizer': [{pack:'250 g',packHi:'250 ग्राम',price:330,mrp:380},{pack:'500 g',packHi:'500 ग्राम',price:460,mrp:680},{pack:'1 kg',packHi:'1 किलो',price:899,mrp:1340}],
+  'Tata Glytaf 71 Herbicide': [{pack:'100 g',packHi:'100 ग्राम',price:110,mrp:160},{pack:'1 kg',packHi:'1 किलो',price:860,mrp:1375}],
+  'IPL Nematofree Bio Nematicide': [{pack:'1 kg',packHi:'1 किलो',price:399}],
+  'Huntington Hybrid Capsicum Seeds': [{pack:'10 g',packHi:'10 ग्राम',price:1630},{pack:'1500 seeds',packHi:'1500 बीज',price:1960}],
+  'Farm Power Rotavator': [{pack:'1 unit',packHi:'1 यूनिट',price:120000,mrp:135000}],
+  'BASF Exponus Insecticide': [{pack:'17 ml',packHi:'17 ml',price:950,mrp:1326},{pack:'25 ml',packHi:'25 ml',price:1360,mrp:1895},{pack:'34 ml',packHi:'34 ml',price:1650,mrp:2533}],
+};
+function packsOf(pr: Product): PackOption[] | undefined { return PACKS[pr.name]; }
+function priceOf(pr: Product): PackOption | undefined { return PACKS[pr.name]?.[0] ?? PRICES[pr.name]; }
+// Pack ka wazan/volume nikaal kar per-kg / per-litre rate (bachat dikhane ke liye)
+function packQty(pack: string): { qty:number; unit:string } | null {
+  const m = pack.match(/([\d.]+)\s*(kg|g|L|ml|seeds|pcs|pc)\b/);
+  if (!m) return null;
+  const n = parseFloat(m[1]); if (!n) return null;
+  if (m[2]==='kg') return { qty:n, unit:'kg' };
+  if (m[2]==='g') return { qty:n/1000, unit:'kg' };
+  if (m[2]==='L') return { qty:n, unit:'litre' };
+  if (m[2]==='ml') return { qty:n/1000, unit:'litre' };
+  return { qty:n, unit:m[2] };
+}
+function unitRate(o: PackOption): { rate:number; unit:string } | null {
+  const q = packQty(o.pack); if (!q) return null;
+  return { rate:o.price/q.qty, unit:q.unit };
+}
+// Sabse kam per-kg/per-litre wala pack = sabse zyada bachat wala
+function bestPackIdx(opts: PackOption[]): number {
+  let best=-1, bestRate=Infinity;
+  opts.forEach((o,i)=>{ const u=unitRate(o); if(u && u.rate<bestRate){ bestRate=u.rate; best=i; } });
+  return best;
+}
+function unitRateText(o: PackOption, lang: Lang): string {
+  const u=unitRate(o); if(!u) return '';
+  const unitHi = u.unit==='kg'?'किलो':u.unit==='litre'?'लीटर':u.unit==='seeds'?'बीज':'पीस';
+  return `₹${Math.round(u.rate).toLocaleString('en-IN')}/${lang==='en'?u.unit:unitHi}`;
+}
+function packSearchText(pr: Product): string {
+  const opts=packsOf(pr); const single=PRICES[pr.name];
+  const labels=[...(opts?opts.map(o=>o.pack):[]), ...(single?[single.pack]:[])];
+  return labels.map(l=>`${l} ${l.replace(/\s+/g,'')}`).join(' ');
+}
+// Cart key: slug, ya slug::pack (chuna hua pack). Purani cart (sirf slug) = pehla pack.
+function cartKey(pr: Product, pack?: PackOption): string {
+  const opts=packsOf(pr);
+  return opts && pack && opts.length>1 ? `${productSlug(pr)}::${pack.pack}` : productSlug(pr);
+}
+function cartQtyOf(cart: Cart, pr: Product, pack?: PackOption): number {
+  const k=cartKey(pr,pack);
+  if (cart[k]) return cart[k];
+  // purani cart: slug key pehle pack ke liye maani jayegi
+  if (k!==productSlug(pr) && pack===packsOf(pr)?.[0]) return cart[productSlug(pr)]??0;
+  return 0;
+}
 // Atul 25 Dec 2026: bina photo wale product aage nahi aane chahiye —
 // photo wale hamesha pehle, bina photo wale sabse peeche (hide/delete nahi).
 function photoFirst(a: Product, b: Product) { return (b.image?1:0)-(a.image?1:0); }
-function offPct(pr: Product) { const x=priceOf(pr); return x?.mrp && x.mrp>x.price ? Math.round((1-x.price/x.mrp)*100) : 0; }
+function offPctOf(x?: PackOption) { return x?.mrp && x.mrp>x.price ? Math.round((1-x.price/x.mrp)*100) : 0; }
+function offPct(pr: Product) { return offPctOf(priceOf(pr)); }
 function offerProducts(): Product[] {
   const hymatic = allProducts.filter(pr=>pr.name==='Hymatic Battery Sprayer 12V 8AH' && pr.image);
   const rest = allProducts.filter(pr=>priceOf(pr) && pr.image && pr.name!=='Hymatic Battery Sprayer 12V 8AH')
@@ -496,7 +571,7 @@ function Header({ lang, toggle, query, setQuery, cartCount, onCart, onMenu, onSi
         {query && <button type="button" className="search-clear" onClick={() => { setQuery(''); setShowSuggest(false); }} aria-label="Clear search"><X size={16} /></button>}
         <button type="button" className="search-go" aria-label="Search" onClick={applySearch}><Search size={19} /></button>
       </div>
-      {showSuggest && query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')}`,q)).sort(photoFirst).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>{setQuery('');setShowSuggest(false);}}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
+      {showSuggest && query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')} ${packSearchText(pr)}`,q)).sort(photoFirst).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>{setQuery('');setShowSuggest(false);}}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
       </div>
     </header>
   );
@@ -795,8 +870,13 @@ function SeasonFeature({ lang }: { lang: Lang }) {
   );
 }
 
-function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Product; lang: Lang; index: number; qty: number; onAdd: (p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void }) {
+function ProductCard({ product, lang, index, cart, onAdd, onQty }: { product: Product; lang: Lang; index: number; cart: Cart; onAdd: (p:Product,q?:number,pack?:PackOption)=>void; onQty:(p:Product,q:number,pack?:PackOption)=>void }) {
   const [selQty, setSelQty] = useState(1);
+  const opts = packsOf(product);
+  const [selPack, setSelPack] = useState(0);
+  const chosen: PackOption | undefined = opts ? opts[Math.min(selPack,opts.length-1)] : priceOf(product);
+  const qty = cartQtyOf(cart, product, chosen);
+  const best = opts && opts.length>1 ? bestPackIdx(opts) : -1;
   return (
     <article className="product-card">
       <a className="product-image" href={`#product/${productSlug(product)}`} aria-label={product.name}>
@@ -804,7 +884,11 @@ function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Pro
       </a>
       <div className="product-card-body">
         <h3><a className="product-name-link" href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
-        {priceOf(product) ? <div className="price-row"><strong>₹{priceOf(product)!.price.toLocaleString('en-IN')}</strong>{priceOf(product)!.mrp && <s>₹{priceOf(product)!.mrp!.toLocaleString('en-IN')}</s>}{offPct(product)>0 && <span className="off-tag">{offPct(product)}% OFF</span>}{priceOf(product)!.tag && <span className="off-tag guarantee-tag">{priceOf(product)!.tag}</span>}<small>{lang==='en'?priceOf(product)!.pack:priceOf(product)!.packHi}</small></div> : null}
+        {chosen ? <div className="price-row"><strong>₹{chosen.price.toLocaleString('en-IN')}</strong>{chosen.mrp && <s>₹{chosen.mrp.toLocaleString('en-IN')}</s>}{offPctOf(chosen)>0 && <span className="off-tag">{offPctOf(chosen)}% OFF</span>}{chosen.tag && <span className="off-tag guarantee-tag">{chosen.tag}</span>}<small>{lang==='en'?chosen.pack:chosen.packHi}</small></div> : null}
+        {opts && opts.length>1 && <div className="pack-row" role="group" aria-label={lang==='en'?'Pack size':'पैकिंग चुनें'}>
+          {opts.map((o,i)=><button type="button" key={o.pack} className={`pack-btn${i===selPack?' pack-active':''}`} onClick={()=>setSelPack(i)} aria-pressed={i===selPack}>{lang==='en'?o.pack:o.packHi}{i===best && <em>{lang==='en'?'Best value':'सबसे बचत'}</em>}</button>)}
+        </div>}
+        {opts && opts.length>1 && chosen && unitRateText(chosen,lang) && <div className="unit-rate">{unitRateText(chosen,lang)}{selPack===best ? (lang==='en'?' — sabse kam per-unit rate':' — सबसे कम प्रति-इकाई रेट') : ''}</div>}
         <div className="size-row">
           <label className="size-select">
             <span>{lang === 'en' ? 'Qty' : 'मात्रा'}</span>
@@ -812,16 +896,16 @@ function ProductCard({ product, lang, index, qty, onAdd, onQty }: { product: Pro
               {[1,2,3,4,5,10].map(n=><option key={n} value={n}>{n}</option>)}
             </select>
           </label>
-          {!priceOf(product) && <span className="pack-note">{lang === 'en' ? 'Pack size: confirm on WhatsApp' : 'पैक साइज़: WhatsApp पर पक्का करें'}</span>}
+          {!chosen && <span className="pack-note">{lang === 'en' ? 'Pack size: confirm on WhatsApp' : 'पैक साइज़: WhatsApp पर पक्का करें'}</span>}
         </div>
-        {qty>0 ? <div className="qty-stepper"><button type="button" onClick={()=>onQty(product,qty-1)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
-        : <button type="button" className="add-cart-btn" onClick={()=>onAdd(product,selQty)}><ShoppingCart size={16}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}</button>}
+        {qty>0 ? <div className="qty-stepper"><button type="button" onClick={()=>onQty(product,qty-1,chosen)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1,chosen)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
+        : <button type="button" className="add-cart-btn" onClick={()=>onAdd(product,selQty,chosen)}><ShoppingCart size={16}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}</button>}
       </div>
     </article>
   );
 }
 
-function ProductRail({ lang, title, titleHi, items, cart, onAdd, onQty, onSeeAll, className }: { lang:Lang; title:string; titleHi:string; items:Product[]; cart:Cart; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void; onSeeAll?:()=>void; className?:string }) {
+function ProductRail({ lang, title, titleHi, items, cart, onAdd, onQty, onSeeAll, className }: { lang:Lang; title:string; titleHi:string; items:Product[]; cart:Cart; onAdd:(p:Product,q?:number,pack?:PackOption)=>void; onQty:(p:Product,q:number,pack?:PackOption)=>void; onSeeAll?:()=>void; className?:string }) {
   if(!items.length) return null;
   return (
     <section className={`product-rail-section ${className??''}`}>
@@ -830,7 +914,7 @@ function ProductRail({ lang, title, titleHi, items, cart, onAdd, onQty, onSeeAll
         {onSeeAll && <button type="button" className="rail-seeall" onClick={onSeeAll}>{lang==='en'?'See all':'सभी देखें'} <ChevronRight size={16}/></button>}
       </div>
       <div className="product-rail">
-        {items.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty} />)}
+        {items.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} cart={cart} onAdd={onAdd} onQty={onQty} />)}
       </div>
     </section>
   );
@@ -899,19 +983,20 @@ function EnquiryForm({ lang, product }: { lang: Lang; product?: Product }) {
   );
 }
 
-function ProductsSection({ lang, query, setQuery, category, setCategory, crop, setCrop, problem, setProblem, cart, onAdd, onQty }: { lang: Lang; query: string; setQuery: (v: string) => void; category: string; setCategory: (v: string) => void; crop: string; setCrop:(v:string)=>void; problem:string; setProblem:(v:string)=>void; cart:Cart; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void }) {
+function ProductsSection({ lang, query, setQuery, category, setCategory, crop, setCrop, problem, setProblem, cart, onAdd, onQty }: { lang: Lang; query: string; setQuery: (v: string) => void; category: string; setCategory: (v: string) => void; crop: string; setCrop:(v:string)=>void; problem:string; setProblem:(v:string)=>void; cart:Cart; onAdd:(p:Product,q?:number,pack?:PackOption)=>void; onQty:(p:Product,q:number,pack?:PackOption)=>void }) {
   const [visible, setVisible] = useState(48);
   const [sort, setSort] = useState('popular');
   const categories = [...new Set(allProducts.map((product) => product.category))];
   const crops = CROPS.filter(([en]) => allProducts.some(pr => productCrops(pr).includes(en)));
   const filtered = allProducts.filter((product) => {
-    const searchText = `${product.name} ${product.hindi} ${product.brand ?? ''} ${product.category} ${product.categoryHindi} ${product.crop} ${product.cropHindi} ${(product.crops ?? []).join(' ')}`.toLocaleLowerCase();
+    const searchText = `${product.name} ${product.hindi} ${product.brand ?? ''} ${product.category} ${product.categoryHindi} ${product.crop} ${product.cropHindi} ${(product.crops ?? []).join(' ')} ${packSearchText(product)}`.toLocaleLowerCase();
     return (!query || matchesQuery(searchText,query)) && (!category || product.category === category) && (!crop || productCrops(product).includes(crop)) && (!problem || productProblems(product).includes(problem));
   });
   const visibleProducts = [...filtered].sort((a,b)=>{
     const pd = photoFirst(a,b); if (pd) return pd;
     if (sort==='name') return a.name.localeCompare(b.name);
     if (sort==='category') return a.category.localeCompare(b.category)||a.name.localeCompare(b.name);
+    const priced = (priceOf(b)?1:0)-(priceOf(a)?1:0); if (priced) return priced;
     const fd = (b.featured?1:0)-(a.featured?1:0); if (fd) return fd;
     // December season: dawai/khaad before beej, especially aalu/sarso/gehu.
     const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
@@ -954,7 +1039,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
         {PROBLEMS.map((pr) => <button type="button" key={pr.id} className={problem === pr.id ? 'season-filter-active' : ''} onClick={() => setProblem(pr.id)}>{lang === 'en' ? pr.en : pr.hi}</button>)}
       </div>
       <div className="product-grid">
-        {visibleProducts.slice(0, visible).map((product, index) => <ProductCard product={product} lang={lang} index={index} key={product.name} qty={cart[productSlug(product)]??0} onAdd={onAdd} onQty={onQty} />)}
+        {visibleProducts.slice(0, visible).map((product, index) => <ProductCard product={product} lang={lang} index={index} key={product.name} cart={cart} onAdd={onAdd} onQty={onQty} />)}
       </div>
       {visibleProducts.length === 0 && <p className="catalog-empty">{lang === 'en' ? 'No products match. Ask on WhatsApp.' : 'कोई उत्पाद नहीं मिला। WhatsApp पर पूछें।'}</p>}
       {visible < visibleProducts.length && <div className="load-more"><button type="button" className="button button-dark" onClick={() => setVisible(visible + 48)}>{lang === 'en' ? 'Show more products' : 'और उत्पाद देखें'} ({visibleProducts.length - visible})</button></div>}
@@ -972,24 +1057,31 @@ function ShopBy({ lang, setCrop, setProblem }: { lang:Lang; setCrop:(v:string)=>
     <div className="problem-tiles">{PROBLEMS.map(pr=><button key={pr.id} onClick={()=>{setProblem(pr.id);scrollProducts();}}><span className="problem-icon">{pr.id==='keeda'?<Bug size={24}/>:pr.id==='spray'?<SprayCan size={24}/>:pr.id==='poshan'?<Wheat size={24}/>:pr.id==='beej'?<Sprout size={24}/>:pr.id==='kharpatwar'?<Leaf size={24}/>:<ShieldCheck size={24}/>}</span><span>{lang==='en'?pr.en:pr.hi}</span></button>)}</div>
   </div></section>;
 }
-function CartDrawer({ lang, cart, open, onClose, onQty, onClear }: { lang:Lang; cart:Cart; open:boolean; onClose:()=>void; onQty:(p:Product,q:number)=>void; onClear:()=>void }) {
+function CartDrawer({ lang, cart, open, onClose, onQty, onClear, onChangePack }: { lang:Lang; cart:Cart; open:boolean; onClose:()=>void; onQty:(p:Product,q:number,pack?:PackOption)=>void; onClear:()=>void; onChangePack:(p:Product,from:PackOption|undefined,to:PackOption,qty:number)=>void }) {
   const [name,setName]=useState(''); const [village,setVillage]=useState(''); const [pin,setPin]=useState('');
   if(!open) return null;
-  const items=Object.entries(cart).map(([slug,qty])=>({product:allProducts.find(p=>productSlug(p)===slug)!,qty})).filter(x=>x.product);
+  const items=Object.entries(cart).map(([key,qty])=>{
+    const [slug,packLabel]=key.split('::');
+    const product=allProducts.find(p=>productSlug(p)===slug)!;
+    const opts=product?packsOf(product):undefined;
+    const pack=opts?(opts.find(o=>o.pack===packLabel)??opts[0]):priceOf(product);
+    return {key,product,qty,pack,opts};
+  }).filter(x=>x.product);
   const total=items.reduce((a,x)=>a+x.qty,0);
-  const priced=items.filter(x=>priceOf(x.product));
-  const grandTotal=priced.reduce((a,x)=>a+priceOf(x.product)!.price*x.qty,0);
+  const priced=items.filter(x=>x.pack);
+  const grandTotal=priced.reduce((a,x)=>a+x.pack!.price*x.qty,0);
   const unpriced=items.length-priced.length;
-  const lines=items.map((x,i)=>`${i+1}. ${x.product.name} (${x.product.hindi})${priceOf(x.product)?` ${priceOf(x.product)!.pack} ₹${priceOf(x.product)!.price}`:''} × ${x.qty}`).join('\n');
+  const lines=items.map((x,i)=>`${i+1}. ${x.product.name} (${x.product.hindi})${x.pack?` ${x.pack.pack} ₹${x.pack.price}`:''} × ${x.qty}`).join('\n');
   const msg=lang==='en'?`I want to order:\n${lines}\nTotal items: ${total}${grandTotal?`\nApprox total: ₹${grandTotal.toLocaleString('en-IN')}`:''}\nName: ${name||'-'}\nVillage/City: ${village||'-'}\nPIN: ${pin||'-'}\nPlease share rate, availability and delivery details.`:`मुझे यह ऑर्डर करना है:\n${lines}\nकुल आइटम: ${total}${grandTotal?`\nकुल जोड़ लगभग: ₹${grandTotal.toLocaleString('en-IN')}`:''}\nनाम: ${name||'-'}\nगांव/शहर: ${village||'-'}\nपिन कोड: ${pin||'-'}\nकृपया रेट, उपलब्धता और डिलीवरी की जानकारी दें।`;
   return <div className="cart-overlay" onClick={onClose}><aside className="cart-drawer" onClick={e=>e.stopPropagation()} aria-label={lang==='en'?'Cart':'कार्ट'}>
     <div className="cart-head"><h2><ShoppingCart size={20}/> {lang==='en'?'Your cart':'आपकी कार्ट'} ({total})</h2><button onClick={onClose} aria-label="Band karein"><X size={20}/></button></div>
     {items.length===0 ? <div className="cart-empty"><ShoppingCart size={44}/><p>{lang==='en'?'Cart is empty. Add products first.':'कार्ट खाली है। पहले उत्पाद डालें।'}</p><button className="button button-dark" onClick={()=>{onClose();scrollProducts();}}>{lang==='en'?'See products':'उत्पाद देखें'}</button></div>
-    : <><div className="cart-items">{items.map(({product,qty})=><div className="cart-item" key={product.name}>
+    : <><div className="cart-items">{items.map(({key,product,qty,pack,opts})=><div className="cart-item" key={key}>
         {product.image?<img src={product.image} alt=""/>:<span className="cart-ph"><Sprout size={22}/></span>}
-        <div className="cart-item-copy"><strong>{lang==='en'?product.name:product.hindi}</strong><small>{priceOf(product)?`${lang==='en'?priceOf(product)!.pack:priceOf(product)!.packHi} · ₹${priceOf(product)!.price.toLocaleString('en-IN')} × ${qty} = ₹${(priceOf(product)!.price*qty).toLocaleString('en-IN')}`:(lang==='en'?'Rate on WhatsApp':'रेट WhatsApp पर')}</small>
-        <div className="qty-stepper small"><button onClick={()=>onQty(product,qty-1)}><Minus size={14}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1)}><Plus size={14}/></button></div></div>
-        <button className="cart-remove" onClick={()=>onQty(product,0)} aria-label="Hatayein"><Trash2 size={17}/></button></div>)}</div>
+        <div className="cart-item-copy"><strong>{lang==='en'?product.name:product.hindi}</strong><small>{pack?`${lang==='en'?pack.pack:pack.packHi} · ₹${pack.price.toLocaleString('en-IN')} × ${qty} = ₹${(pack.price*qty).toLocaleString('en-IN')}`:(lang==='en'?'Rate on WhatsApp':'रेट WhatsApp पर')}</small>
+        {opts && opts.length>1 && pack && <label className="cart-pack-select"><span>{lang==='en'?'Pack':'पैकिंग'}</span><select value={pack.pack} onChange={(e)=>{const to=opts.find(o=>o.pack===e.target.value); if(to) onChangePack(product,pack,to,qty);}} aria-label={lang==='en'?'Change pack':'पैकिंग बदलें'}>{opts.map(o=><option key={o.pack} value={o.pack}>{lang==='en'?o.pack:o.packHi} — ₹{o.price.toLocaleString('en-IN')}</option>)}</select></label>}
+        <div className="qty-stepper small"><button onClick={()=>onQty(product,qty-1,pack)}><Minus size={14}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1,pack)}><Plus size={14}/></button></div></div>
+        <button className="cart-remove" onClick={()=>onQty(product,0,pack)} aria-label="Hatayein"><Trash2 size={17}/></button></div>)}</div>
       <div className="cart-form">
         <input value={name} onChange={e=>setName(e.target.value)} placeholder={lang==='en'?'Your name':'आपका नाम'} />
         <input value={village} onChange={e=>setVillage(e.target.value)} placeholder={lang==='en'?'Village / city':'गांव / शहर'} />
@@ -1001,10 +1093,10 @@ function CartDrawer({ lang, cart, open, onClose, onQty, onClear }: { lang:Lang; 
       <button className="cart-clear" onClick={onClear}>{lang==='en'?'Clear cart':'कार्ट खाली करें'}</button></>}
   </aside></div>;
 }
-function RecentlyViewed({ lang, slugs, cart, onAdd, onQty }: { lang:Lang; slugs:string[]; cart:Cart; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void }) {
+function RecentlyViewed({ lang, slugs, cart, onAdd, onQty }: { lang:Lang; slugs:string[]; cart:Cart; onAdd:(p:Product,q?:number,pack?:PackOption)=>void; onQty:(p:Product,q:number,pack?:PackOption)=>void }) {
   const items=slugs.map(sl=>allProducts.find(p=>productSlug(p)===sl)).filter(Boolean) as Product[];
   if(!items.length) return null;
-  return <section className="recent-section"><div className="recent-inner"><h2>{lang==='en'?'Recently viewed':'हाल में देखे उत्पाद'}</h2><div className="recent-row">{items.slice(0,8).map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div></section>;
+  return <section className="recent-section"><div className="recent-inner"><h2>{lang==='en'?'Recently viewed':'हाल में देखे उत्पाद'}</h2><div className="recent-row">{items.slice(0,8).map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} cart={cart} onAdd={onAdd} onQty={onQty}/>)}</div></div></section>;
 }
 function DeliverySection({ lang }: { lang: Lang }) {
   return (
@@ -1034,8 +1126,13 @@ function EnquirySection({ lang }: { lang: Lang }) {
   );
 }
 
-function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Product; lang: Lang; qty:number; onAdd:(p:Product,q?:number)=>void; onQty:(p:Product,q:number)=>void; cart:Cart }) {
+function ProductDetail({ product, lang, onAdd, onQty, cart }: { product: Product; lang: Lang; onAdd:(p:Product,q?:number,pack?:PackOption)=>void; onQty:(p:Product,q:number,pack?:PackOption)=>void; cart:Cart }) {
   const details = lang === 'en' ? product.description : product.descriptionHindi;
+  const opts = packsOf(product);
+  const [selPack, setSelPack] = useState(0);
+  const chosen: PackOption | undefined = opts ? opts[Math.min(selPack,opts.length-1)] : priceOf(product);
+  const qty = cartQtyOf(cart, product, chosen);
+  const best = opts && opts.length>1 ? bestPackIdx(opts) : -1;
   return (
     <section className="product-detail-section">
       <div className="product-detail-inner">
@@ -1060,14 +1157,22 @@ function ProductDetail({ product, lang, qty, onAdd, onQty, cart }: { product: Pr
               <div><dt>{lang === 'en' ? 'Pack and availability' : 'पैक और उपलब्धता'}</dt><dd>{lang === 'en' ? 'Please confirm with the shop' : 'दुकान से पुष्टि करें'}</dd></div>
             </dl>
             <p className="detail-label-note">{lang === 'en' ? 'Follow the instructions on the original product label. Ask the shop to confirm current product details.' : 'उत्पाद के पैक पर दिए निर्देशों का पालन करें। जानकारी के लिए दुकान से संपर्क करें।'}</p>
+            {chosen && <div className="price-row detail-price"><strong>₹{chosen.price.toLocaleString('en-IN')}</strong>{chosen.mrp && <s>₹{chosen.mrp.toLocaleString('en-IN')}</s>}{offPctOf(chosen)>0 && <span className="off-tag">{offPctOf(chosen)}% OFF</span>}{chosen.tag && <span className="off-tag guarantee-tag">{chosen.tag}</span>}<small>{lang==='en'?chosen.pack:chosen.packHi}{unitRateText(chosen,lang)?` · ${unitRateText(chosen,lang)}`:''}</small></div>}
+            {opts && opts.length>1 && <>
+              <div className="pack-row detail-pack-row" role="group" aria-label={lang==='en'?'Pack size':'पैकिंग चुनें'}>
+                {opts.map((o,i)=><button type="button" key={o.pack} className={`pack-btn${i===selPack?' pack-active':''}`} onClick={()=>setSelPack(i)} aria-pressed={i===selPack}>{lang==='en'?o.pack:o.packHi}{i===best && <em>{lang==='en'?'Best value':'सबसे बचत'}</em>}</button>)}
+              </div>
+              <table className="pack-table"><thead><tr><th>{lang==='en'?'Packing':'पैकिंग'}</th><th>{lang==='en'?'Rate':'रेट'}</th><th>MRP</th><th>{lang==='en'?'Per unit':'प्रति इकाई'}</th></tr></thead>
+              <tbody>{opts.map((o,i)=><tr key={o.pack} className={i===selPack?'pack-row-active':''} onClick={()=>setSelPack(i)}><td>{lang==='en'?o.pack:o.packHi}{i===best && <span className="off-tag best-tag">{lang==='en'?'Best value':'सबसे बचत'}</span>}</td><td><strong>₹{o.price.toLocaleString('en-IN')}</strong></td><td>{o.mrp?`₹${o.mrp.toLocaleString('en-IN')}`:'—'}</td><td>{unitRateText(o,lang)||'—'}</td></tr>)}</tbody></table>
+            </>}
             <div className="detail-cart-row">
-              {qty>0 ? <div className="qty-stepper"><button onClick={()=>onQty(product,qty-1)}><Minus size={16}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1)}><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
-              : <button type="button" className="add-cart-btn detail-add" onClick={()=>onAdd(product)}><ShoppingCart size={17}/> {lang==='en'?'Add to cart':'कार्ट में डालें'}</button>}
+              {qty>0 ? <div className="qty-stepper"><button onClick={()=>onQty(product,qty-1,chosen)}><Minus size={16}/></button><strong>{qty}</strong><button onClick={()=>onQty(product,qty+1,chosen)}><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
+              : <button type="button" className="add-cart-btn detail-add" onClick={()=>onAdd(product,1,chosen)}><ShoppingCart size={17}/> {lang==='en'?'Add to cart':'कार्ट में डालें'}{chosen?` · ${lang==='en'?chosen.pack:chosen.packHi}`:''}</button>}
             </div>
             <div className="detail-actions"><a className="button button-dark" href={callLink()}><Phone size={17} /> {lang === 'en' ? 'Call the shop' : 'दुकान पर कॉल करें'}</a><EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="button button-outline"><MessageCircle size={17} /> {lang === 'en' ? 'Ask on WhatsApp' : 'व्हाट्सऐप पर पूछें'}</EnquiryLink></div>
           </div>
         </div>
-        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort((a,b)=>photoFirst(a,b)||seasonalRank(a)-seasonalRank(b)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} qty={cart[productSlug(pr)]??0} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
+        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort((a,b)=>photoFirst(a,b)||seasonalRank(a)-seasonalRank(b)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} cart={cart} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
         <EnquiryForm lang={lang} product={product} />
       </div>
     </section>
@@ -1328,8 +1433,9 @@ export default function App() {
   const [recent, setRecent] = useState<string[]>(()=>{ try{ return JSON.parse(localStorage.getItem('aba-recent')||'[]'); }catch{ return []; } });
   useEffect(()=>{ localStorage.setItem('aba-cart', JSON.stringify(cart)); },[cart]);
   const cartCount = Object.values(cart).reduce((a,b)=>a+b,0);
-  const setQty = (p:Product,q:number)=> setCart(prev=>{ const n={...prev}; const sl=productSlug(p); if(q<=0) delete n[sl]; else n[sl]=Math.min(q,99); return n; });
-  const addToCart = (p:Product,q=1)=>{ setQty(p,(cart[productSlug(p)]??0)+q); setAddedToast(lang==='en'?`${p.name} added to cart`:`${p.hindi} कार्ट में डाल दिया`); window.clearTimeout(toastTimer.current); toastTimer.current=window.setTimeout(()=>setAddedToast(''),2600); };
+  const setQty = (p:Product,q:number,pack?:PackOption)=> setCart(prev=>{ const n={...prev}; const k=cartKey(p,pack); if(q<=0){ delete n[k]; if(k!==productSlug(p) && pack===packsOf(p)?.[0]) delete n[productSlug(p)]; } else { n[k]=Math.min(q,99); if(k!==productSlug(p)) delete n[productSlug(p)]; } return n; });
+  const addToCart = (p:Product,q=1,pack?:PackOption)=>{ setQty(p,cartQtyOf(cart,p,pack)+q,pack); setAddedToast(lang==='en'?`${p.name}${pack?` (${pack.pack})`:''} added to cart`:`${p.hindi}${pack?` (${pack.packHi})`:''} कार्ट में डाल दिया`); window.clearTimeout(toastTimer.current); toastTimer.current=window.setTimeout(()=>setAddedToast(''),2600); };
+  const changeCartPack = (p:Product,from:PackOption|undefined,to:PackOption,qty:number)=> setCart(prev=>{ const n={...prev}; delete n[cartKey(p,from)]; if(from===packsOf(p)?.[0]) delete n[productSlug(p)]; const k=cartKey(p,to); n[k]=Math.min((n[k]??0)+qty,99); return n; });
   const menuAction = (a: MenuAction) => { setCategory(a.category ?? ''); setCrop(a.crop ?? ''); setProblem(a.problem ?? ''); setQuery(a.query ?? ''); setMenuOpen(false); if (window.location.hash.startsWith('#product/')) window.location.hash = '#products'; setTimeout(scrollProducts, 60); };
   const menuBrand = (b: string) => { setCategory(''); setCrop(''); setProblem(''); setQuery(b); setMenuOpen(false); if (window.location.hash.startsWith('#product/')) window.location.hash = '#products'; setTimeout(scrollProducts, 60); };
   useEffect(() => {
@@ -1361,7 +1467,7 @@ export default function App() {
     <div className="app-shell">
       <Header lang={lang} toggle={() => setLang(lang === 'en' ? 'hi' : 'en')} query={query} setQuery={setQuery} cartCount={cartCount} onCart={()=>setCartOpen(true)} onMenu={()=>setMenuOpen(true)} onSignup={()=>setSignupOpen(true)} farmer={farmer} />
       <main>
-        {selectedProduct ? <ProductDetail product={selectedProduct} lang={lang} qty={cart[productSlug(selectedProduct)]??0} onAdd={addToCart} onQty={setQty} cart={cart} /> : <>
+        {selectedProduct ? <ProductDetail product={selectedProduct} lang={lang} onAdd={addToCart} onQty={setQty} cart={cart} /> : <>
           <Hero lang={lang} onAction={menuAction} />
           <TrustStrip lang={lang} />
           <ProductRail lang={lang} title="Today's Offer — limited time" titleHi="🔥 आज का ऑफर — सीमित समय" items={offerProducts()} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} className="offer-rail" />
@@ -1391,7 +1497,7 @@ export default function App() {
       <FarmerChatbot lang={lang} onAction={menuAction} />
       <FarmerSignup lang={lang} open={signupOpen} onClose={()=>setSignupOpen(false)} farmer={farmer} onSave={updateFarmer} onLogout={()=>updateFarmer(null)} />
       {addedToast && !cartOpen && <div className="added-toast" role="status" aria-live="polite"><BadgeCheck size={19}/><span>{addedToast}</span><button type="button" onClick={()=>{setAddedToast('');setCartOpen(true);}}>{lang==='en'?`View cart (${cartCount})`:`कार्ट देखें (${cartCount})`}</button></div>}
-      <CartDrawer lang={lang} cart={cart} open={cartOpen} onClose={()=>setCartOpen(false)} onQty={setQty} onClear={()=>setCart({})} />
+      <CartDrawer lang={lang} cart={cart} open={cartOpen} onClose={()=>setCartOpen(false)} onQty={setQty} onClear={()=>setCart({})} onChangePack={changeCartPack} />
     </div>
   );
 }
