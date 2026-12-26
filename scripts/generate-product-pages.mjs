@@ -1,6 +1,7 @@
-// SEO Phase 2 (25 Dec 2026): har rate wale product ka alag static page
-// taaki Google/AI "Coragen rate", "Hymatic sprayer price" jaise search par
-// dukaan ka page pakad sake. Rate src/App.tsx ke PRICES se hi aate hain —
+// SEO Phase 2 (25 Dec 2026) + Phase 3 (26 Dec 2026): sirf PHOTO wale
+// product ka alag static page, "Buy Saaf online" jaise search ke liye.
+// Atul ka niyam (26 Dec): bina photo wale product par page NAHI hoga abhi.
+// Rate walo par rate, baaki par WhatsApp rate-confirm (rate invent nahi). Rate src/App.tsx ke PRICES se hi aate hain —
 // yahan koi naya rate nahi likha jata. Build se pehle chalta hai,
 // public/product/<slug>/index.html aur public/sitemap.xml banata hai.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
@@ -36,39 +37,63 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
 
-const items = names.map((name) => {
-  const p = PRICES[name];
-  const c = byName.get(name) || {};
-  return { name, ...p, hindi: c.hindi || name, brand: c.brand || '', category: c.category || '',
+const items = catalog.filter((c) => c.image).map((c) => {
+  const p = PRICES[c.name] || {};
+  return { name: c.name, ...p, hindi: c.hindi || c.name, brand: c.brand || '', category: c.category || '',
     categoryHindi: c.categoryHindi || '', cropHindi: c.cropHindi || '', image: c.image || '',
-    detail: c.detail || {}, slug: slug(name) };
+    detail: c.detail || {}, slug: slug(c.name) };
 });
 const seen = new Set();
 for (const it of items) {
   if (seen.has(it.slug)) throw new Error('duplicate slug: ' + it.slug);
   seen.add(it.slug);
-  if (!it.price || !it.pack) throw new Error('rate/pack missing: ' + it.name);
+  if (PRICES[it.name] && (!it.price || !it.pack)) throw new Error('rate/pack missing: ' + it.name);
 }
 
 function page(it) {
   const url = `${SITE}/product/${it.slug}/`;
   const off = it.mrp && it.mrp > it.price ? Math.round((1 - it.price / it.mrp) * 100) : 0;
   const img = it.image ? SITE + it.image : `${SITE}/icon-512.png`;
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Namaste Atul Beej Agency, mujhe ${it.name} (${it.pack}) ${inr(it.price)} wala order karna hai. Rate aur availability confirm kar dijiye.`)}`;
-  const title = `${it.hindi} ${it.packHi || it.pack} रेट ${inr(it.price)} | अतुल बीज एजेंसी कठफोरी फिरोजाबाद`;
-  const desc = `${it.name} (${it.pack}) — रेट ${inr(it.price)}${it.mrp ? `, MRP ${inr(it.mrp)}` : ''} अतुल बीज एजेंसी, कठफोरी, फिरोजाबाद पर। ${it.detail.kaam || ''} थोक (wholesale) रेट के लिए भी संपर्क करें। WhatsApp ऑर्डर: 9758864035, कॉल: ${PHONE_DISPLAY}। All India delivery।`;
+  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(it.price
+    ? `Namaste Atul Beej Agency, mujhe ${it.name} (${it.pack}) ${inr(it.price)} wala order karna hai. Rate aur availability confirm kar dijiye.`
+    : `Namaste Atul Beej Agency, mujhe ${it.name} order karna hai. Iska rate aur availability confirm kar dijiye.`)}`;
+  const title = it.price
+    ? `Buy ${it.name} Online ${it.pack} ${inr(it.price)} | ${it.hindi} रेट – Atul Beej Agency`
+    : `Buy ${it.name} Online | ${it.hindi} – Atul Beej Agency Kathfori`;
+  const desc = it.price
+    ? `Buy ${it.name} online at ${inr(it.price)} (${it.pack}${it.mrp ? `, MRP ${inr(it.mrp)}` : ''}) from Atul Beej Agency, Kathfori, Firozabad. ${it.hindi} ऑनलाइन ऑर्डर करें — ${it.detail.kaam || ''} WhatsApp order: 9758864035, call: ${PHONE_DISPLAY}. All India delivery. Wholesale (थोक) rate ke liye bhi sampark karein.`
+    : `Buy ${it.name} online from Atul Beej Agency, Kathfori, Firozabad. ${it.hindi} ऑनलाइन ऑर्डर करें — ${it.detail.kaam || ''} Aaj ka rate aur availability WhatsApp 9758864035 par confirm karein, call: ${PHONE_DISPLAY}. All India delivery. Wholesale (थोक) rate ke liye bhi sampark karein.`;
+  const faqs = [
+    { q: `${it.name} ka price kya hai?`,
+      a: it.price ? `${it.name} (${it.pack}) ka rate Atul Beej Agency par ${inr(it.price)} hai${it.mrp ? ` (MRP ${inr(it.mrp)})` : ''}. Rate badal sakta hai, order se pehle WhatsApp 9758864035 par aaj ka rate confirm kar lein.`
+                   : `${it.name} ka aaj ka rate pack aur availability par nirbhar hai. Sahi rate ke liye WhatsApp 9758864035 par message karein ya ${PHONE_DISPLAY} par call karein.` },
+    { q: `${it.name} online kaise order karein?`,
+      a: `Is page par "WhatsApp par order karein" button dabayein, ya 9758864035 par product ka naam bhejein. Hum rate aur availability confirm karke order pakka karenge. Dukaan Kathfori, Firozabad mein hai, subah 7 se raat 10 tak khuli hai.` },
+    { q: `Kya ${it.name} ki delivery mere yahan hogi?`,
+      a: `Haan, Atul Beej Agency se All India delivery hoti hai — chhote-bade sab kisan online order kar sakte hain. Delivery ka kharch aur samay order ke samay WhatsApp par bata diya jayega.` },
+    { q: `${it.name} wholesale (thok) rate par milega?`,
+      a: `Haan, thok rate ke liye WhatsApp 9758864035 ya call ${PHONE_DISPLAY} par sampark karein. Atul Beej Agency, Kathfori, Firozabad beej, khaad aur dawai ki wholesale aur retail dukaan hai.` },
+  ];
   const schema = {
     '@context': 'https://schema.org', '@type': 'Product', name: it.name, alternateName: it.hindi,
     description: it.detail.kaamEn || it.detail.kaam || desc, image: img, url,
     ...(it.brand ? { brand: { '@type': 'Brand', name: it.brand } } : {}),
-    category: it.category, keywords: `wholesale ${it.name}, ${it.name} thok rate, thok beej dawai, wholesale seeds, wholesale pesticide, wholesale fertilizer, Kathfori Firozabad wholesale agriculture`,
-    offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: it.price,
+    category: it.category, keywords: `buy ${it.name} online, ${it.name} price, ${it.name} rate, ${it.hindi} ऑनलाइन, wholesale ${it.name}, ${it.name} thok rate, Kathfori Firozabad`,
+    ...(it.price ? { offers: { '@type': 'Offer', url, priceCurrency: 'INR', price: it.price,
       availability: 'https://schema.org/InStock',
       seller: { '@type': 'Store', name: 'Atul Beej Agency', telephone: '+91-' + PHONE_DISPLAY,
         address: { '@type': 'PostalAddress', streetAddress: 'Agra-Etawah Highway Road, Near Govt. Primary School, Kathfori',
-          addressLocality: 'Firozabad', addressRegion: 'Uttar Pradesh', postalCode: '283142', addressCountry: 'IN' } } },
+          addressLocality: 'Firozabad', addressRegion: 'Uttar Pradesh', postalCode: '283142', addressCountry: 'IN' } } } } : {}),
   };
-  const related = items.filter((x) => x.slug !== it.slug && x.category === it.category).slice(0, 6);
+  const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+  const crumbSchema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Atul Beej Agency', item: SITE + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Buy Online – Saare Product', item: SITE + '/products/' },
+    { '@type': 'ListItem', position: 3, name: it.name, item: url } ] };
+  const related = items.filter((x) => x.slug !== it.slug && x.category === it.category)
+    .sort((a, b) => (b.price ? 1 : 0) - (a.price ? 1 : 0)).slice(0, 6);
   const fact = (k, v) => v ? `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>` : '';
   return `<!doctype html>
 <html lang="hi">
@@ -77,7 +102,7 @@ function page(it) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />
-<meta name="keywords" content="${esc(it.name)}, ${esc(it.hindi)}, wholesale ${esc(it.name)}, thok rate, thok beej dawai, wholesale seeds, wholesale pesticide, wholesale fertilizer, Kathfori, Firozabad, wholesale agriculture" />
+<meta name="keywords" content="buy ${esc(it.name)} online, ${esc(it.name)} price, ${esc(it.name)} rate, ${esc(it.hindi)} ऑनलाइन ऑर्डर, ${esc(it.name)}, wholesale ${esc(it.name)}, thok rate, Kathfori, Firozabad" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="${url}" />
 <meta property="og:type" content="product" />
@@ -91,6 +116,8 @@ function page(it) {
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
+<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+<script type="application/ld+json">${JSON.stringify(crumbSchema)}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f4f7f2;color:#173b2f;line-height:1.55}
 header{background:#173b2f;color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
@@ -122,11 +149,11 @@ footer a{color:#173b2f}
 </header>
 <main>
 <div class="card">
-<h1>${esc(it.hindi)}</h1>
-<p class="en">${esc(it.name)}${it.brand ? ' · ' + esc(it.brand) : ''}</p>
+<h1>Buy ${esc(it.name)} Online</h1>
+<p class="en">${esc(it.hindi)}${it.brand ? ' · ' + esc(it.brand) : ''} · अतुल बीज एजेंसी, कठफोरी, फिरोजाबाद</p>
 ${it.image ? `<div class="photo"><img src="${esc(it.image)}" alt="${esc(it.hindi)} पैक — अतुल बीज एजेंसी कठफोरी" /></div>` : ''}
-<div><span class="price">${inr(it.price)}</span>${it.mrp ? `<span class="mrp">${inr(it.mrp)}</span>` : ''}${off ? `<span class="off">${off}% OFF</span>` : ''}</div>
-<div class="pack">पैकिंग: ${esc(it.packHi || it.pack)}</div>
+${it.price ? `<div><span class="price">${inr(it.price)}</span>${it.mrp ? `<span class="mrp">${inr(it.mrp)}</span>` : ''}${off ? `<span class="off">${off}% OFF</span>` : ''}</div>
+<div class="pack">पैकिंग: ${esc(it.packHi || it.pack)}</div>` : `<div class="pack"><strong>रेट:</strong> आज का रेट WhatsApp पर confirm करें — 9758864035</div>`}
 ${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}
 <div class="btns">
 <a class="btn wa" href="${wa}">WhatsApp पर ऑर्डर करें</a>
@@ -136,7 +163,7 @@ ${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ''}
 ${fact('Product', it.name)}
 ${fact('ब्रांड / Brand', it.brand)}
 ${fact('पैकिंग / Packing', it.pack)}
-${fact('रेट / Price', inr(it.price) + (it.mrp ? ` (MRP ${inr(it.mrp)})` : ''))}
+${fact('रेट / Price', it.price ? inr(it.price) + (it.mrp ? ` (MRP ${inr(it.mrp)})` : '') : 'WhatsApp पर confirm करें')}
 ${fact('श्रेणी / Category', it.categoryHindi || it.category)}
 ${fact('फसल / Crop', it.cropHindi)}
 ${fact('कंपोज़िशन', it.detail.composition)}
@@ -144,15 +171,21 @@ ${fact('कंपोज़िशन', it.detail.composition)}
 ${it.detail.kaam ? `<h2>काम क्या है</h2><p>${esc(it.detail.kaam)}</p>` : ''}
 ${it.detail.samasya ? `<h2>किस समस्या के लिए</h2><p>${esc(it.detail.samasya)}</p>` : ''}
 ${it.detail.savdhani ? `<h2>सावधानी</h2><p>${esc(it.detail.savdhani)}</p>` : ''}
+<h2>${esc(it.hindi)} ऑनलाइन कैसे ऑर्डर करें</h2>
+<p>1. ऊपर <strong>WhatsApp पर ऑर्डर करें</strong> button dabayein — product ka naam apne aap likha jayega.<br/>
+2. Hum aaj ka rate aur availability confirm karenge.<br/>
+3. Order pakka hone par All India delivery bheji jayegi. Dukaan se lena ho to: कठफोरी, फिरोजाबाद, सुबह 7 – रात 10.</p>
+<h2>सवाल-जवाब</h2>
+${faqs.map((f) => `<p><strong>${esc(f.q)}</strong><br/>${esc(f.a)}</p>`).join('\n')}
 <p class="note">रेट बदल सकता है — ऑर्डर से पहले WhatsApp पर आज का रेट और उपलब्धता confirm कर लें। मात्रा हमेशा पैक के लेबल के हिसाब से रखें।</p>
-${related.length ? `<h2>और product देखें</h2><div class="rel">${related.map((r) => `<a href="/product/${r.slug}/">${esc(r.hindi)} ${inr(r.price)}</a>`).join('')}</div>` : ''}
+${related.length ? `<h2>और product देखें</h2><div class="rel">${related.map((r) => `<a href="/product/${r.slug}/">Buy ${esc(r.hindi)} online${r.price ? ' ' + inr(r.price) : ''}</a>`).join('')}</div>` : ''}
 </div>
 </main>
 <footer>
 <p><strong>अतुल बीज एजेंसी</strong> — Agra–Etawah Highway Road, Govt. Primary School के पास, कठफोरी, फिरोजाबाद, UP 283142<br/>
 कॉल: <a href="tel:+91${PHONE_DISPLAY}">${PHONE_DISPLAY}</a> · WhatsApp ऑर्डर: 9758864035 · सुबह 7 – रात 10<br/>
 बीज, खाद, दवाई और स्प्रे मशीन — All India delivery, छोटे-बड़े सब किसानों के लिए।</p>
-<p><a href="/">← Website पर सारे product देखें</a></p>
+<p><a href="/products/">← Buy online: सारे product की list</a> · <a href="/">Website home</a></p>
 </footer>
 </body>
 </html>
@@ -166,11 +199,33 @@ for (const it of items) {
   writeFileSync(join(dir, 'index.html'), page(it));
 }
 
+const byCat = {};
+for (const it of items) (byCat[it.categoryHindi || it.category] ||= []).push(it);
+const listHtml = `<!doctype html>
+<html lang="hi"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Buy Seeds, Pesticide, Fertilizer Online | सारे Product – Atul Beej Agency Kathfori</title>
+<meta name="description" content="Buy pesticide, seeds, fertilizer and spray machine online from Atul Beej Agency, Kathfori, Firozabad. बीज, खाद, दवाई, स्प्रे मशीन ऑनलाइन ऑर्डर — WhatsApp 9758864035, call 8630883629. All India delivery, wholesale rate bhi." />
+<link rel="canonical" href="${SITE}/products/" /><meta name="robots" content="index, follow" />
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f4f7f2;color:#173b2f;line-height:1.6}main{max-width:820px;margin:0 auto;padding:16px}h1{font-size:24px}h2{font-size:18px;margin:22px 0 6px}a{color:#173b2f}li{margin:3px 0}</style>
+</head><body><main>
+<h1>Buy Online – अतुल बीज एजेंसी के सारे Product</h1>
+<p>बीज, खाद, दवाई और स्प्रे मशीन ऑनलाइन ऑर्डर करें। WhatsApp: <a href="https://wa.me/${WHATSAPP}">9758864035</a> · कॉल: <a href="tel:+91${PHONE_DISPLAY}">${PHONE_DISPLAY}</a> · कठफोरी, फिरोजाबाद · All India delivery</p>
+${Object.entries(byCat).map(([cat, list]) => `<h2>${esc(cat)}</h2><ul>${list
+  .slice().sort((a, b) => (b.price ? 1 : 0) - (a.price ? 1 : 0))
+  .map((it) => `<li><a href="/product/${it.slug}/">Buy ${esc(it.name)} online</a> — ${esc(it.hindi)}${it.price ? ` · ${inr(it.price)} (${esc(it.pack)})` : ''}</li>`).join('')}</ul>`).join('\n')}
+<p><a href="/">← अतुल बीज एजेंसी home</a></p>
+</main></body></html>
+`;
+mkdirSync(join(root, 'public/products'), { recursive: true });
+writeFileSync(join(root, 'public/products/index.html'), listHtml);
+
 const urls = [
   `  <url><loc>${SITE}/</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`,
-  ...items.map((it) => `  <url><loc>${SITE}/product/${it.slug}/</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`),
+  `  <url><loc>${SITE}/products/</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>`,
+  ...items.map((it) => `  <url><loc>${SITE}/product/${it.slug}/</loc><lastmod>${TODAY}</lastmod><changefreq>weekly</changefreq><priority>${it.price ? '0.8' : '0.6'}</priority></url>`),
 ];
 writeFileSync(join(root, 'public/sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
-console.log(`generate-product-pages: ${items.length} product page + sitemap (${urls.length} URL)`);
+console.log(`generate-product-pages: ${items.length} product page (${items.filter(i=>i.price).length} rate wale) + /products/ + sitemap (${urls.length} URL)`);

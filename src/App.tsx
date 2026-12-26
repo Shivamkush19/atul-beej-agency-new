@@ -1345,7 +1345,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'hi' ? 'अतुल बीज एजेंसी कठफोरी फिरोजाबाद | आलू बीज, सब्जी बीज, खाद, दवाई, स्प्रे मशीन' : 'Atul Beej Agency Kathfori Firozabad | Seeds, Fertilizers, Crop Protection';
+    document.title = lang === 'hi' ? 'अतुल बीज एजेंसी कठफोरी फिरोजाबाद | आलू की दवाई, सब्जी बीज, खाद, दवाई, स्प्रे मशीन' : 'Atul Beej Agency Kathfori Firozabad | Seeds, Fertilizers, Crop Protection';
     const description = lang === 'hi'
       ? 'कठफोरी, फिरोजाबाद स्थित अतुल बीज एजेंसी में बीज, उर्वरक और फसल सुरक्षा उत्पादों की जानकारी लें।'
       : 'Ask Atul Beej Agency in Kathfori, Firozabad about seeds, fertilizers and crop-protection products.';
