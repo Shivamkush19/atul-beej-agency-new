@@ -354,7 +354,7 @@
   ],
   "brand": "PI Industries",
   "problem": "poshan",
-  "image": "/images/products/biovita-x.jpg",
+  "image": "/images/products/biovita-x-granules.jpg",
   "detail": {
    "composition": "Seaweed / Amino Acid Biostimulant",
    "kaam": "फसल की बढ़वार, फूल-फल और तनाव सहनशीलता बढ़ाने वाला जैव-उत्तेजक (खाद का विकल्प नहीं, साथ में काम करता है)।",
@@ -6918,8 +6918,9 @@
   "crops": [
    "Field Crops"
   ],
-  "brand": "",
+  "brand": "Aries",
   "problem": "poshan",
+  "image": "/images/products/aries-fertimax-hd-npk-005234.jpg",
   "detail": {
    "composition": "NPK 0:52:34",
    "kaam": "नाइट्रोजन, फॉस्फोरस और पोटाश तीनों एक साथ देने वाली संतुलित खाद।",
@@ -8481,8 +8482,9 @@
   ],
   "brand": "PI Industries",
   "problem": "poshan",
+  "image": "/images/products/biovita-x-liquid.jpg",
   "detail": {
-   "composition": "Biostimulant (पैक के अनुसार)",
+   "composition": "Seaweed (Ascophyllum nodosum) Extract",
    "kaam": "फसल की बढ़वार के लिए तरल जैव-उत्तेजक — Biovita X दानेदार से अलग है।",
    "samasya": "कमजोर बढ़वार",
    "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
@@ -8505,13 +8507,14 @@
   ],
   "brand": "UPL",
   "problem": "kharpatwar",
+  "image": "/images/products/upl-total-herbicide.jpg",
   "detail": {
    "composition": "Herbicide (पैक के अनुसार)",
-   "kaam": "खरपतवार नाशक — लेबल पर दी फसल और मात्रा के अनुसार ही उपयोग करें।",
+   "kaam": "खरपतवार नाशक — लेबल पर दी फसल और मात्रा के अनुसार ही उपयोग करें। पैकेट के अंदर 16 ग्राम के छोटे पाउच हैं।",
    "samasya": "खरपतवार",
    "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
    "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Herbicide; use only as per label crop and dose.",
+   "kaamEn": "Herbicide; use only as per label crop and dose. Packet ke andar 16 gram ke chhote pouch hain (small 16 gram pouches inside the packet).",
    "samasyaEn": "Weeds",
    "istemalEn": "Use as per pack directions and shop advice.",
    "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
@@ -8551,10 +8554,11 @@
   "crops": [
    "Field Crops"
   ],
-  "brand": "",
+  "brand": "Multiplex",
   "problem": "poshan",
+  "image": "/images/products/samras-multiplex.jpg",
   "detail": {
-   "composition": "पैक के अनुसार",
+   "composition": "Protein Hydrolysate (Amino Acids 10% Liquid)",
    "kaam": "फसल पोषण के लिए तरल उत्पाद — पैक के निर्देश अनुसार उपयोग करें।",
    "samasya": "फसल पोषण",
    "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
