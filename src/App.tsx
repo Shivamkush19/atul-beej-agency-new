@@ -446,6 +446,17 @@ function cartQtyOf(cart: Cart, pr: Product, pack?: PackOption): number {
 // Atul 25 Dec 2026: bina photo wale product aage nahi aane chahiye —
 // photo wale hamesha pehle, bina photo wale sabse peeche (hide/delete nahi).
 function photoFirst(a: Product, b: Product) { return (b.image?1:0)-(a.image?1:0); }
+// Order (26 Dec 2026, Atul): photo wale pehle, phir season ki dawai/khaad
+// (December: aalu, sarso, gehu), phir rate wale, phir featured.
+// Homepage rail, category aur catalog — sab mein yahi kram.
+function seasonOrder(a: Product, b: Product) {
+  const pd = photoFirst(a,b); if (pd) return pd;
+  const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
+  const sc = (p:Product)=>productCrops(p).some(c=>SEASON_CROPS.includes(c))?0:1;
+  const sd = sc(a)-sc(b); if (sd) return sd;
+  const priced = (priceOf(b)?1:0)-(priceOf(a)?1:0); if (priced) return priced;
+  return (b.featured?1:0)-(a.featured?1:0);
+}
 function offPctOf(x?: PackOption) { return x?.mrp && x.mrp>x.price ? Math.round((1-x.price/x.mrp)*100) : 0; }
 function offPct(pr: Product) { return offPctOf(priceOf(pr)); }
 function offerProducts(): Product[] {
@@ -506,7 +517,7 @@ function seasonalProducts(): Product[] {
     for (const g of groups) if (g[i] && !out.includes(g[i])) { out.push(g[i]); added = true; }
     if (!added) break;
   }
-  return out.sort(photoFirst).slice(0,18);
+  return out.slice(0,18);
 }
 
 const SEARCH_ALIASES: Record<string,string[]> = { tarbooj:['watermelon','तरबूज'], tarbuj:['watermelon'], makka:['maize','मक्का'], tamatar:['tomato','टमाटर'], aalu:['potato','आलू'], sarso:['mustard','सरसो'], gehu:['wheat','गेहूं'], dhan:['paddy','धान'], mirch:['chilli','मिर्च'], baingan:['brinjal','बैंगन'], bhindi:['okra','भिंडी'], gobhi:['cauliflower','गोभी'], pyaj:['onion','प्याज'], kheera:['cucumber','खीरा'], lauki:['bottle gourd','लौकी'], dawai:['crop protection','दवाई'], khaad:['fertilizer','खाद'], beej:['seed','बीज'], spray:['spray','स्प्रे'], jhulsa:['bimari','fungicide','mancozeb','झुलसा'], chechak:['bimari','fungicide','चेचक'], mahu:['keeda','aphid','insecticide','माहू'], kharpatwar:['herbicide','weed','खरपतवार'] };
@@ -571,7 +582,7 @@ function Header({ lang, toggle, query, setQuery, cartCount, onCart, onMenu, onSi
         {query && <button type="button" className="search-clear" onClick={() => { setQuery(''); setShowSuggest(false); }} aria-label="Clear search"><X size={16} /></button>}
         <button type="button" className="search-go" aria-label="Search" onClick={applySearch}><Search size={19} /></button>
       </div>
-      {showSuggest && query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')} ${packSearchText(pr)}`,q)).sort(photoFirst).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>{setQuery('');setShowSuggest(false);}}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
+      {showSuggest && query.trim().length>=2 && (()=>{ const q=query.trim().toLowerCase(); const hits=allProducts.filter(pr=>matchesQuery(`${pr.name} ${pr.hindi} ${pr.brand ?? ''} ${pr.category} ${pr.categoryHindi} ${pr.crop} ${pr.cropHindi} ${(pr.crops ?? []).join(' ')} ${packSearchText(pr)}`,q)).sort(seasonOrder).slice(0,8); return hits.length ? <div className="search-suggest">{hits.map(pr=><a key={pr.name} href={`#product/${productSlug(pr)}`} onClick={()=>{setQuery('');setShowSuggest(false);}}>{pr.image ? <img src={pr.image} alt="" /> : <span className="suggest-ph"><Sprout size={18}/></span>}<span><strong>{lang==='en'?pr.name:pr.hindi}</strong><small>{lang==='en'?pr.category:pr.categoryHindi}</small></span></a>)}</div> : null; })()}
       </div>
     </header>
   );
@@ -870,38 +881,89 @@ function SeasonFeature({ lang }: { lang: Lang }) {
   );
 }
 
+// Add to Cart dabane par khulne wala bottom-sheet (26 Dec 2026, Atul):
+// pack + quantity yahin chunein, card par sirf rate aur ek line pack rahe.
+// Per-kg rate aur "sabse bachat" bhi yahin dikhta hai, card par nahi.
+function AddSheet({ product, lang, initialPack, onClose, onConfirm }: { product: Product; lang: Lang; initialPack: number; onClose: ()=>void; onConfirm: (q:number, pack?:PackOption)=>void }) {
+  const opts = packsOf(product);
+  const [selPack, setSelPack] = useState(initialPack);
+  const [qty, setQty] = useState(1);
+  const chosen: PackOption | undefined = opts ? opts[Math.min(selPack,opts.length-1)] : priceOf(product);
+  const best = opts && opts.length>1 ? bestPackIdx(opts) : -1;
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [onClose]);
+  return (
+    <div className="sheet-overlay" onClick={onClose}>
+      <div className="add-sheet" role="dialog" aria-modal="true" aria-label={lang==='en'?product.name:product.hindi} onClick={(e)=>e.stopPropagation()}>
+        <button type="button" className="sheet-close" onClick={onClose} aria-label={lang==='en'?'Close':'बंद करें'}><X size={18}/></button>
+        <div className="sheet-head">
+          {product.image && <img src={product.image} alt="" />}
+          <div>
+            <strong>{lang==='en'?product.name:product.hindi}</strong>
+            {chosen ? <span>₹{chosen.price.toLocaleString('en-IN')}{chosen.mrp ? <s>₹{chosen.mrp.toLocaleString('en-IN')}</s> : null}{offPctOf(chosen)>0 && <em className="off-tag">{offPctOf(chosen)}% OFF</em>}</span>
+            : <span className="rate-wa">{lang==='en'?'Rate confirmed on WhatsApp':'रेट WhatsApp पर पक्का होगा'}</span>}
+          </div>
+        </div>
+        {opts && opts.length>1 && <>
+          <p className="sheet-label">{lang==='en'?'Choose packing':'पैकिंग चुनें'}</p>
+          <div className="sheet-packs" role="group" aria-label={lang==='en'?'Pack size':'पैकिंग चुनें'}>
+            {opts.map((o,i)=><button type="button" key={o.pack} className={`sheet-pack${i===selPack?' sheet-pack-active':''}`} onClick={()=>setSelPack(i)} aria-pressed={i===selPack}>
+              <span className="sheet-pack-name">{lang==='en'?o.pack:o.packHi}{i===best && <em className="off-tag best-tag">{lang==='en'?'Best value':'सबसे बचत'}</em>}</span>
+              <span className="sheet-pack-price"><strong>₹{o.price.toLocaleString('en-IN')}</strong>{o.mrp && <s>₹{o.mrp.toLocaleString('en-IN')}</s>}{unitRateText(o,lang) && <small>{unitRateText(o,lang)}</small>}</span>
+            </button>)}
+          </div>
+        </>}
+        {chosen && (!opts || opts.length<2) && <p className="sheet-single-pack">{lang==='en'?'Packing':'पैकिंग'}: <strong>{lang==='en'?chosen.pack:chosen.packHi}</strong>{unitRateText(chosen,lang) ? ` · ${unitRateText(chosen,lang)}` : ''}</p>}
+        <p className="sheet-label">{lang==='en'?'Quantity':'मात्रा चुनें'}</p>
+        <div className="sheet-qty-row">
+          <div className="qty-stepper sheet-stepper">
+            <button type="button" onClick={()=>setQty(Math.max(1,qty-1))} aria-label="Kam karein"><Minus size={16}/></button>
+            <strong>{qty}</strong>
+            <button type="button" onClick={()=>setQty(Math.min(99,qty+1))} aria-label="Badhaein"><Plus size={16}/></button>
+          </div>
+          <div className="sheet-qty-chips">
+            {[1,2,3,5,10].map(n=><button type="button" key={n} className={qty===n?'chip-active':''} onClick={()=>setQty(n)}>{n}</button>)}
+          </div>
+        </div>
+        <button type="button" className="add-cart-btn sheet-confirm" onClick={()=>onConfirm(qty,chosen)}>
+          <ShoppingCart size={17}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}{chosen ? ` · ₹${(chosen.price*qty).toLocaleString('en-IN')}` : ''}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function ProductCard({ product, lang, index, cart, onAdd, onQty }: { product: Product; lang: Lang; index: number; cart: Cart; onAdd: (p:Product,q?:number,pack?:PackOption)=>void; onQty:(p:Product,q:number,pack?:PackOption)=>void }) {
-  const [selQty, setSelQty] = useState(1);
   const opts = packsOf(product);
   const [selPack, setSelPack] = useState(0);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const chosen: PackOption | undefined = opts ? opts[Math.min(selPack,opts.length-1)] : priceOf(product);
   const qty = cartQtyOf(cart, product, chosen);
-  const best = opts && opts.length>1 ? bestPackIdx(opts) : -1;
   return (
+    <>
     <article className="product-card">
       <a className="product-image" href={`#product/${productSlug(product)}`} aria-label={product.name}>
         {product.image ? <img src={product.image} alt={product.alt} loading="lazy" decoding="async" style={{ '--img-scale': IMAGE_SCALES[product.image] ?? 1 } as CSSProperties} /> : <div className="product-placeholder"><Sprout size={30} /><strong>{product.brand || (lang==='en'?product.category:product.categoryHindi)}</strong><span>{lang==='en'?'Photo on WhatsApp':'फोटो WhatsApp पर'}</span></div>}
       </a>
       <div className="product-card-body">
         <h3><a className="product-name-link" href={`#product/${productSlug(product)}`}>{lang === 'en' ? product.name : product.hindi}</a></h3>
-        {chosen ? <div className="price-row"><strong>₹{chosen.price.toLocaleString('en-IN')}</strong>{chosen.mrp && <s>₹{chosen.mrp.toLocaleString('en-IN')}</s>}{offPctOf(chosen)>0 && <span className="off-tag">{offPctOf(chosen)}% OFF</span>}{chosen.tag && <span className="off-tag guarantee-tag">{chosen.tag}</span>}<small>{lang==='en'?chosen.pack:chosen.packHi}</small></div> : null}
-        {opts && opts.length>1 && <div className="pack-row" role="group" aria-label={lang==='en'?'Pack size':'पैकिंग चुनें'}>
-          {opts.map((o,i)=><button type="button" key={o.pack} className={`pack-btn${i===selPack?' pack-active':''}`} onClick={()=>setSelPack(i)} aria-pressed={i===selPack}>{lang==='en'?o.pack:o.packHi}{i===best && <em>{lang==='en'?'Best value':'सबसे बचत'}</em>}</button>)}
-        </div>}
-        {opts && opts.length>1 && chosen && unitRateText(chosen,lang) && <div className="unit-rate">{unitRateText(chosen,lang)}{selPack===best ? (lang==='en'?' — sabse kam per-unit rate':' — सबसे कम प्रति-इकाई रेट') : ''}</div>}
-        <div className="size-row">
-          <label className="size-select">
-            <span>{lang === 'en' ? 'Qty' : 'मात्रा'}</span>
-            <select value={selQty} onChange={(e)=>setSelQty(Number(e.target.value))} aria-label="Quantity">
-              {[1,2,3,4,5,10].map(n=><option key={n} value={n}>{n}</option>)}
-            </select>
-          </label>
-          {!chosen && <span className="pack-note">{lang === 'en' ? 'Pack size: confirm on WhatsApp' : 'पैक साइज़: WhatsApp पर पक्का करें'}</span>}
+        {chosen ? <div className="price-row"><strong>₹{chosen.price.toLocaleString('en-IN')}</strong>{chosen.mrp && <s>₹{chosen.mrp.toLocaleString('en-IN')}</s>}{offPctOf(chosen)>0 && <span className="off-tag">{offPctOf(chosen)}% OFF</span>}{chosen.tag && <span className="off-tag guarantee-tag">{chosen.tag}</span>}</div>
+        : <div className="price-row"><span className="rate-wa">{lang==='en'?'Rate on WhatsApp':'रेट WhatsApp पर'}</span></div>}
+        <div className="pack-row pack-row-card">
+          {opts && opts.length>1
+            ? opts.map((o,i)=><button type="button" key={o.pack} className={`pack-btn${i===selPack?' pack-active':''}`} onClick={()=>setSelPack(i)} aria-pressed={i===selPack}>{lang==='en'?o.pack:o.packHi}</button>)
+            : <span className="pack-single">{chosen ? (lang==='en'?chosen.pack:chosen.packHi) : (lang==='en'?'Pack: confirm on WhatsApp':'पैक: WhatsApp पर पक्का करें')}</span>}
         </div>
-        {qty>0 ? <div className="qty-stepper"><button type="button" onClick={()=>onQty(product,qty-1,chosen)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1,chosen)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
-        : <button type="button" className="add-cart-btn" onClick={()=>onAdd(product,selQty,chosen)}><ShoppingCart size={16}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}</button>}
+        {qty>0 ? <div className="qty-stepper card-stepper"><button type="button" onClick={()=>onQty(product,qty-1,chosen)} aria-label="Kam karein"><Minus size={16}/></button><strong>{qty}</strong><button type="button" onClick={()=>onQty(product,qty+1,chosen)} aria-label="Badhaein"><Plus size={16}/></button><span>{lang==='en'?'in cart':'कार्ट में'}</span></div>
+        : <button type="button" className="add-cart-btn" onClick={()=>setSheetOpen(true)}><ShoppingCart size={16}/> {lang==='en'?'Add to Cart':'कार्ट में डालें'}</button>}
       </div>
     </article>
+    {sheetOpen && <AddSheet product={product} lang={lang} initialPack={selPack} onClose={()=>setSheetOpen(false)} onConfirm={(q,pack)=>{ if (opts && pack) setSelPack(Math.max(0,opts.indexOf(pack))); onAdd(product,q,pack); setSheetOpen(false); }} />}
+    </>
   );
 }
 
@@ -996,13 +1058,7 @@ function ProductsSection({ lang, query, setQuery, category, setCategory, crop, s
     const pd = photoFirst(a,b); if (pd) return pd;
     if (sort==='name') return a.name.localeCompare(b.name);
     if (sort==='category') return a.category.localeCompare(b.category)||a.name.localeCompare(b.name);
-    const priced = (priceOf(b)?1:0)-(priceOf(a)?1:0); if (priced) return priced;
-    const fd = (b.featured?1:0)-(a.featured?1:0); if (fd) return fd;
-    // December season: dawai/khaad before beej, especially aalu/sarso/gehu.
-    const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
-    const seasonCrop = (p:Product)=>productCrops(p).some(c=>SEASON_CROPS.includes(c))?0:1;
-    const sd = seasonCrop(a)-seasonCrop(b); if (sd) return sd;
-    return 0;
+    return seasonOrder(a,b);
   });
   useEffect(() => { setVisible(48); }, [query, category, crop, problem, sort]);
   return (
@@ -1172,7 +1228,7 @@ function ProductDetail({ product, lang, onAdd, onQty, cart }: { product: Product
             <div className="detail-actions"><a className="button button-dark" href={callLink()}><Phone size={17} /> {lang === 'en' ? 'Call the shop' : 'दुकान पर कॉल करें'}</a><EnquiryLink message={lang === 'en' ? product.message : product.messageHindi} className="button button-outline"><MessageCircle size={17} /> {lang === 'en' ? 'Ask on WhatsApp' : 'व्हाट्सऐप पर पूछें'}</EnquiryLink></div>
           </div>
         </div>
-        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort((a,b)=>photoFirst(a,b)||seasonalRank(a)-seasonalRank(b)).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} cart={cart} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
+        {(()=>{ const rel=allProducts.filter(p=>p.name!==product.name&&(productCrops(p).some(c=>productCrops(product).includes(c))||p.category===product.category)).sort(seasonOrder).slice(0,8); return rel.length?<div className="related"><h2>{lang==='en'?'Related products':'मिलते-जुलते उत्पाद'}</h2><div className="recent-row">{rel.map((pr,i)=><ProductCard key={pr.name} product={pr} lang={lang} index={i} cart={cart} onAdd={onAdd} onQty={onQty}/>)}</div></div>:null; })()}
         <EnquiryForm lang={lang} product={product} />
       </div>
     </section>
@@ -1475,13 +1531,13 @@ export default function App() {
           <ProductRail lang={lang} title="In season now — potato, mustard, wheat medicine" titleHi="अभी सीजन में — आलू झुलसा · सरसो माहू · गेहूं खरपतवार" items={seasonalProducts()} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
           <CategoryTiles lang={lang} category={category} onCategory={setCategory} />
           <ShopBy lang={lang} setCrop={setCrop} setProblem={setProblem} />
-          <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा दवाई" items={allProducts.filter(p=>p.category==='Crop Protection').sort(photoFirst).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
-          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={[...allProducts.filter(p=>p.featured),...seasonalProducts().filter(p=>!p.featured)].sort(photoFirst).slice(0,16)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
-          <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort((a,b)=>photoFirst(a,b)||((b.featured?1:0)-(a.featured?1:0))).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
+          <ProductRail lang={lang} title="Crop Protection" titleHi="फसल सुरक्षा दवाई" items={allProducts.filter(p=>p.category==='Crop Protection').sort(seasonOrder).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Crop Protection');scrollProducts();}} />
+          <ProductRail lang={lang} title="Best Sellers" titleHi="Best Seller उत्पाद" items={[...allProducts.filter(p=>p.featured),...seasonalProducts().filter(p=>!p.featured)].sort(seasonOrder).slice(0,16)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={scrollProducts} />
+          <ProductRail lang={lang} title="Spray Machines & Tools" titleHi="स्प्रे मशीन और औज़ार" items={allProducts.filter(p=>p.category==='Spray Machines & Tools').sort(seasonOrder).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Spray Machines & Tools');scrollProducts();}} />
           <BrandsRail lang={lang} setQuery={setQuery} />
           <FasalSalah lang={lang} />
           <ProductsSection lang={lang} query={query} setQuery={setQuery} category={category} setCategory={setCategory} crop={crop} setCrop={setCrop} problem={problem} setProblem={setProblem} cart={cart} onAdd={addToCart} onQty={setQty} />
-          <ProductRail lang={lang} title="Vegetable Seeds" titleHi="सब्जी बीज" items={allProducts.filter(p=>p.category==='Vegetable Seeds').sort(photoFirst).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Vegetable Seeds');scrollProducts();}} />
+          <ProductRail lang={lang} title="Vegetable Seeds" titleHi="सब्जी बीज" items={allProducts.filter(p=>p.category==='Vegetable Seeds').sort(seasonOrder).slice(0,12)} cart={cart} onAdd={addToCart} onQty={setQty} onSeeAll={()=>{setCategory('Vegetable Seeds');scrollProducts();}} />
           <RecentlyViewed lang={lang} slugs={recent} cart={cart} onAdd={addToCart} onQty={setQty} />
           <DeliverySection lang={lang} />
           <HowToOrder lang={lang} />
