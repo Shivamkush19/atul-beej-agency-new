@@ -1053,3 +1053,10 @@ img{max-width:100%}
 .sheet-qty-chips button{width:40px;height:40px;border-radius:999px;border:1.5px solid #cfe0cb;background:#fff;font:inherit;font-weight:800;color:#12351f;cursor:pointer}
 .sheet-qty-chips button.chip-active{background:#14532d;border-color:#14532d;color:#fff}
 .sheet-confirm{margin-top:20px;padding:14px;font-size:15.5px;border-radius:13px}
+
+/* Out of Stock (26 Dec 2026, Atul) */
+.product-image{position:relative}
+.stock-badge{position:absolute;top:10px;left:10px;z-index:2;background:#b91c1c;color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.02em}
+.product-out .product-image img{opacity:.55;filter:grayscale(.4)}
+.add-cart-btn.out-btn{background:#e5e7eb;color:#6b7280;cursor:not-allowed;box-shadow:none}
+.add-cart-btn.out-btn:hover{background:#e5e7eb;transform:none}
