@@ -306,7 +306,8 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   'Syngenta Ridomil Gold Fungicide': { price:274, mrp:275, pack:'100 g', packHi:'100 ग्राम' },
   'Bayer Antracol Propineb 70% WP': { price:283, mrp:350, pack:'250 g', packHi:'250 ग्राम' },
   'Bayer Aliette Fungicide 500g': { price:1532, pack:'500 g', packHi:'500 ग्राम' },
-  'BASF Lihocin Chlormequat Chloride': { price:223, pack:'100 ml', packHi:'100 ml' },
+  // Atul 26 Dec 2026: Lihocin sirf 1 litre ₹1100, ek hi pack, top par.
+  'BASF Lihocin Chlormequat Chloride': { price:1100, pack:'1 litre', packHi:'1 लीटर' },
   'Tata Rallis TAQAT Captan + Hexaconazole': { price:730, mrp:918, pack:'500 g', packHi:'500 ग्राम' },
   'Bayer Confidor Imidacloprid 17.8% SL': { price:414, mrp:520, pack:'100 ml', packHi:'100 ml' },
   'Tata Rallis Asataf Acephate 75% SP': { price:249, mrp:365, pack:'250 g', packHi:'250 ग्राम' },
@@ -449,7 +450,11 @@ function photoFirst(a: Product, b: Product) { return (b.image?1:0)-(a.image?1:0)
 // Order (26 Dec 2026, Atul): photo wale pehle, phir season ki dawai/khaad
 // (December: aalu, sarso, gehu), phir rate wale, phir featured.
 // Homepage rail, category aur catalog — sab mein yahi kram.
+// Atul 26 Dec 2026: Lihocin sabse top par rahega.
+const PINNED_TOP = ['BASF Lihocin Chlormequat Chloride'];
+function pinRank(pr: Product) { const i = PINNED_TOP.indexOf(pr.name); return i === -1 ? PINNED_TOP.length : i; }
 function seasonOrder(a: Product, b: Product) {
+  const pin = pinRank(a) - pinRank(b); if (pin) return pin;
   const pd = photoFirst(a,b); if (pd) return pd;
   const rd = seasonalRank(a) - seasonalRank(b); if (rd) return rd;
   const sc = (p:Product)=>productCrops(p).some(c=>SEASON_CROPS.includes(c))?0:1;
@@ -511,7 +516,8 @@ function seasonalProducts(): Product[] {
     pick('Mustard','keeda',['confidor','tafgor','alika','asataf','dominant','osheen','neem oil 1500']),
     pick('Wheat','kharpatwar',['kaiser','avtaar','axel-350','sacrip','2,4-d']),
   ];
-  const out: Product[] = [];
+  const pinned = PINNED_TOP.map(n => allProducts.find(pr => pr.name === n)).filter(Boolean) as Product[];
+  const out: Product[] = [...pinned];
   for (let i = 0; out.length < 18; i++) {
     let added = false;
     for (const g of groups) if (g[i] && !out.includes(g[i])) { out.push(g[i]); added = true; }
