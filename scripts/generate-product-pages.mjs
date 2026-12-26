@@ -114,6 +114,8 @@ function page(it) {
 <meta property="og:locale" content="hi_IN" />
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
@@ -207,6 +209,8 @@ const listHtml = `<!doctype html>
 <meta name="description" content="Buy pesticide, seeds, fertilizer and spray machine online from Atul Beej Agency, Kathfori, Firozabad. बीज, खाद, दवाई, स्प्रे मशीन ऑनलाइन ऑर्डर — WhatsApp 9758864035, call 8630883629. All India delivery, wholesale rate bhi." />
 <link rel="canonical" href="${SITE}/products/" /><meta name="robots" content="index, follow" />
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <style>body{margin:0;font-family:system-ui,sans-serif;background:#f4f7f2;color:#173b2f;line-height:1.6}main{max-width:820px;margin:0 auto;padding:16px}h1{font-size:24px}h2{font-size:18px;margin:22px 0 6px}a{color:#173b2f}li{margin:3px 0}</style>
 </head><body><main>
 <h1>Buy Online – अतुल बीज एजेंसी के सारे Product</h1>
@@ -340,6 +344,8 @@ const shell = ({ slugPath, title, desc, h1, intro, bodyHtml, faqs, schemaExtra }
 <meta property="og:image" content="${SITE}/icon-512.png" />
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
 <script type="application/ld+json">${JSON.stringify(crumbSchema)}</script>
