@@ -362,8 +362,10 @@ const PRICES: Record<string, { price:number; mrp?:number; pack:string; packHi:st
   // Atul 26 Dec 2026 haath ki rate list (confirm ki hui)
   'Indogulf Apache Humic Fulvic Granules': { price:699, pack:'1 kg', packHi:'1 किलो' },
   'UPL Total Herbicide': { price:479, pack:'500 g', packHi:'500 ग्राम' },
-  'NPK 0:0:50 Water Soluble Fertilizer': { price:250, pack:'400 g', packHi:'400 ग्राम' },
-  'NPK 0:52:34 Water Soluble Fertilizer': { price:400, pack:'400 g', packHi:'400 ग्राम' },
+  'Aries FertiMAX HD NPK 00:00:50': { price:350, pack:'400 g', packHi:'400 ग्राम' },
+  'Aries FertiMAX HD NPK 00:52:34': { price:450, pack:'400 g', packHi:'400 ग्राम' },
+  'Krishaj EKKA Acetamiprid 20% SP': { price:170, pack:'100 g', packHi:'100 ग्राम' },
+  'Alok Seeds Coriander Multicut AS-4': { price:180, pack:'500 g', packHi:'500 ग्राम' },
 };
 // Atul 26 Dec 2026: Krishna Agro website (Atul ki apni site) se rate + saari
 // packing. Pack chunne wala option inhi product par aata hai. JU Zinc EDTA aur
@@ -413,7 +415,8 @@ const IN_STOCK = new Set([
   'Indofil M-45 Mancozeb 75% WP','Uthane M-45 Mancozeb','UPL SAAF Carbendazim + Mancozeb',
   'Bayer Antracol Propineb 70% WP','PI Biovita Liquid Biostimulant','UPL Total Herbicide',
   'FMC Coragen Chlorantraniliprole','Indogulf Apache Humic Fulvic Granules',
-  'NPK 0:0:50 Water Soluble Fertilizer','NPK 0:52:34 Water Soluble Fertilizer','Samras',
+  'Aries FertiMAX HD NPK 00:00:50','Aries FertiMAX HD NPK 00:52:34','Samras',
+  'Krishaj EKKA Acetamiprid 20% SP','Alok Seeds Coriander Multicut AS-4',
   'BASF Lihocin Chlormequat Chloride','Hymatic Battery Sprayer 12V 8AH','PI Biovita X Granules',
 ]);
 function inStock(pr: Product) { return IN_STOCK.has(pr.name); }

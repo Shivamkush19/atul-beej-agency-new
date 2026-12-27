@@ -544,6 +544,32 @@
   }
  },
  {
+  "name": "Krishaj EKKA Acetamiprid 20% SP",
+  "hindi": "कृषाज EKKA एसिटामिप्रिड 20% SP",
+  "category": "Crop Protection",
+  "categoryHindi": "फसल सुरक्षा / दवाई",
+  "crop": "Field Crops",
+  "cropHindi": "खेत फसलें",
+  "crops": [
+   "Field Crops",
+   "Vegetables"
+  ],
+  "brand": "Krishaj",
+  "problem": "keeda",
+  "image": "/images/products/krishaj-ekka-acetamiprid.jpg",
+  "detail": {
+   "composition": "Acetamiprid 20% SP",
+   "kaam": "रस चूसने वाले कीटों के नियंत्रण के लिए कीटनाशक।",
+   "samasya": "सफेद मक्खी, माहू जैसे रस चूसने वाले कीट",
+   "istemal": "मात्रा और फसल लेबल के हिसाब से रखें। सही मात्रा के लिए दुकान पर WhatsApp करें।",
+   "savdhani": "लेबल के निर्देश पढ़ें, सुरक्षा उपकरण पहनें और मधुमक्खियों के सक्रिय समय छिड़काव से बचें।",
+   "kaamEn": "Insecticide for control of sucking pests.",
+   "samasyaEn": "Whitefly, aphids and other sucking pests",
+   "istemalEn": "Use crop and dose as per label. WhatsApp the shop for exact guidance.",
+   "savdhaniEn": "Read label directions, wear protective gear and avoid spraying when bees are active."
+  }
+ },
+ {
   "name": "Shighra Cucumber Seeds",
   "hindi": "शीघ्रा खीरा बीज",
   "category": "Vegetable Seeds",
@@ -1664,31 +1690,6 @@
    "samasyaEn": "Growth, fruit size",
    "istemalEn": "Spray at early stage of problem, cover both leaf sides. Morning/evening is better; avoid strong wind/heat.",
    "savdhaniEn": "Use only label dose — never guess. Wear gloves/mask, follow pre-harvest interval, avoid spraying on flowers when bees are active. WhatsApp the shop for exact dose."
-  }
- },
- {
-  "name": "Aries FertiMAX HD NPK",
-  "hindi": "एरीज फर्टीमैक्स HD NPK",
-  "category": "Fertilizers",
-  "categoryHindi": "खाद / उर्वरक",
-  "crop": "Field Crops",
-  "cropHindi": "खेत फसलें",
-  "crops": [
-   "Field Crops"
-  ],
-  "brand": "Aries",
-  "problem": "poshan",
-  "image": "/images/products/fertimax.jpg",
-  "detail": {
-   "composition": "NPK मिश्रित खाद",
-   "kaam": "नाइट्रोजन, फॉस्फोरस और पोटाश तीनों एक साथ देने वाली संतुलित खाद।",
-   "samasya": "संतुलित पोषण की कमी",
-   "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
-   "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
-   "kaamEn": "Balanced fertilizer giving N, P and K together.",
-   "samasyaEn": "Balanced nutrition deficiency",
-   "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
-   "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
   }
  },
  {
@@ -3351,6 +3352,31 @@
    "samasyaEn": "Coriander sowing with a good variety",
    "istemalEn": "Sowing: Rabi. Confirm seed rate and spacing from pack/shop; seed treatment is beneficial.",
    "savdhaniEn": "Check germination and purity on the seed bag. Saved hybrid seed will not give the same yield next year."
+  }
+ },
+ {
+  "name": "Alok Seeds Coriander Multicut AS-4",
+  "hindi": "आलोक सीड्स धनिया मल्टीकट AS-4",
+  "category": "Vegetable Seeds",
+  "categoryHindi": "सब्जी बीज",
+  "crop": "Coriander",
+  "cropHindi": "धनिया",
+  "crops": [
+   "Coriander"
+  ],
+  "brand": "Alok Seeds",
+  "problem": "beej",
+  "image": "/images/products/alok-coriander-multicut-as4.jpg",
+  "detail": {
+   "composition": "धनिया बीज, मल्टीकट किस्म AS-4",
+   "kaam": "हरी धनिया पत्ती के लिए मल्टीकट धनिया बीज।",
+   "samasya": "धनिया की बुवाई — पत्ती के लिए अच्छी किस्म",
+   "istemal": "बीज दर, दूरी और बुवाई का समय पैक/दुकान से पक्का करें।",
+   "savdhani": "बीज की थैली पर अंकुरण और शुद्धता देखें।",
+   "kaamEn": "Multicut coriander seed for green leaf harvest.",
+   "samasyaEn": "Coriander sowing for leaf production",
+   "istemalEn": "Confirm seed rate, spacing and sowing time from pack/shop.",
+   "savdhaniEn": "Check germination and purity on the seed pack."
   }
  },
  {
@@ -6909,8 +6935,8 @@
   }
  },
  {
-  "name": "NPK 0:52:34 Water Soluble Fertilizer",
-  "hindi": "NPK 0:52:34 घुलनशील खाद",
+  "name": "Aries FertiMAX HD NPK 00:52:34",
+  "hindi": "एरीज फर्टीमैक्स HD NPK 00:52:34",
   "category": "Fertilizers",
   "categoryHindi": "खाद / उर्वरक",
   "crop": "Field Crops",
@@ -6922,13 +6948,13 @@
   "problem": "poshan",
   "image": "/images/products/aries-fertimax-hd-npk-005234.jpg",
   "detail": {
-   "composition": "NPK 0:52:34",
-   "kaam": "नाइट्रोजन, फॉस्फोरस और पोटाश तीनों एक साथ देने वाली संतुलित खाद।",
-   "samasya": "संतुलित पोषण की कमी",
+   "composition": "NPK 00:52:34 (Mono Potassium Phosphate), 100% water soluble",
+   "kaam": "फॉस्फोरस और पोटाश देने वाली घुलनशील खाद — फूल-फल और दाना/कंद भरने के समय पोषण के लिए।",
+   "samasya": "फॉस्फोरस-पोटाश की कमी",
    "istemal": "मिट्टी जांच के हिसाब से मात्रा तय करें। बुवाई के समय या खड़ी फसल में लेबल/दुकान की सलाह अनुसार दें, सिंचाई के साथ असर अच्छा मिलता है।",
    "savdhani": "अधिक खाद से फसल और मिट्टी दोनों खराब होते हैं — संतुलित मात्रा ही दें।",
-   "kaamEn": "Balanced fertilizer giving N, P and K together.",
-   "samasyaEn": "Balanced nutrition deficiency",
+   "kaamEn": "Water-soluble phosphorus and potash fertilizer for flowering, fruiting and grain/tuber filling stages.",
+   "samasyaEn": "Phosphorus and potash deficiency",
    "istemalEn": "Decide quantity by soil test. Apply at sowing or in standing crop as per label/shop advice, preferably with irrigation.",
    "savdhaniEn": "Excess fertilizer harms crop and soil — use balanced quantity."
   }
@@ -8521,8 +8547,8 @@
   }
  },
  {
-  "name": "NPK 0:0:50 Water Soluble Fertilizer",
-  "hindi": "NPK 0:0:50 घुलनशील खाद",
+  "name": "Aries FertiMAX HD NPK 00:00:50",
+  "hindi": "एरीज फर्टीमैक्स HD NPK 00:00:50",
   "category": "Fertilizers",
   "categoryHindi": "खाद / उर्वरक",
   "crop": "Field Crops",
@@ -8530,19 +8556,20 @@
   "crops": [
    "Field Crops"
   ],
-  "brand": "",
+  "brand": "Aries",
   "problem": "poshan",
   "detail": {
-   "composition": "NPK 0:0:50",
-   "kaam": "पोटाश देने वाली घुलनशील खाद।",
+   "composition": "NPK 00:00:50 (Potassium Sulphate)",
+   "kaam": "पोटाश देने वाली खाद — फसल की मजबूती, रंग और गुणवत्ता के पोषण के लिए।",
    "samasya": "पोटाश की कमी",
    "istemal": "पैक पर दिए निर्देश और दुकान की सलाह के अनुसार उपयोग करें।",
    "savdhani": "मात्रा लेबल के हिसाब से रखें, सही जानकारी के लिए दुकान पर WhatsApp करें।",
-   "kaamEn": "Water soluble potash fertilizer.",
+   "kaamEn": "Potash fertilizer for crop strength, colour and quality nutrition.",
    "samasyaEn": "Potash deficiency",
    "istemalEn": "Use as per pack directions and shop advice.",
    "savdhaniEn": "Follow label dose; WhatsApp the shop for exact guidance."
-  }
+  },
+  "image": "/images/products/aries-fertimax-hd-npk-000050.jpg"
  },
  {
   "name": "Samras",
